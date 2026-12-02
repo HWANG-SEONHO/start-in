@@ -412,7 +412,30 @@ body.diag #flow{visibility:hidden}
 #flow{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 440px,#000 500px),linear-gradient(transparent 0,#000 26px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,transparent 440px,#000 500px),linear-gradient(transparent 0,#000 26px);mask-composite:intersect}
 .nd .l{font-size:20px!important;margin-top:12px!important}.nd .l small{font-size:16px!important}.nd .bd2{font-size:16px!important;height:30px!important;line-height:30px!important;border-radius:15px!important;top:-8px!important}
 </style>
-</head><body>
+<style id="m1202">
+/* 12-02 모션: 글자 흐림→또렷(blurtext), 칸 번호 굴림(counter), 진행 줄 빛(bordertrail), make식 점 격자(cursorgrid) */
+#ex h2 .bw{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);animation:bw .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.18s + var(--i)*.045s)}
+@keyframes bw{to{opacity:1;filter:blur(0);transform:none}}
+#ex .ls li{opacity:0;transform:translateX(-10px);animation:lsin .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.55s + var(--j)*.12s)}
+@keyframes lsin{to{opacity:1;transform:none}}
+#ex .no span.rl{display:inline-block;position:relative;overflow:hidden;height:1.2em;vertical-align:-.22em}
+#ex .no span.rl i{display:block;font-style:normal;line-height:1.2em;animation:rl .6s cubic-bezier(.3,1.4,.4,1) both}
+#ex .no span.rl i.o{position:absolute;left:0;top:0;animation:ro .45s cubic-bezier(.5,0,.8,.4) both}
+@keyframes rl{from{transform:translateY(110%)}to{transform:none}}
+@keyframes ro{to{transform:translateY(-110%);opacity:0}}
+#ex .pg{position:relative;height:2px;background:#1c2433;margin:12px 0 0;border-radius:2px;overflow:visible}
+#ex .pg s{position:absolute;left:0;top:0;bottom:0;width:var(--w0);background:#e9eef5;border-radius:2px;animation:pg .9s cubic-bezier(.2,.7,.2,1) .1s forwards}
+#ex .pg s:after{content:'';position:absolute;right:-1px;top:50%;width:46px;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#fff);box-shadow:0 0 8px 2px rgba(255,255,255,.35);border-radius:2px;opacity:0;animation:pgh 1.4s ease .1s}
+@keyframes pg{to{width:var(--w1)}}
+@keyframes pgh{0%,100%{opacity:0}20%,60%{opacity:1}}
+#dots{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(160,175,200,.16) 1.2px,transparent 1.6px);background-size:28px 28px;background-position:14px 6px}
+#dots:after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(233,238,245,.55) 1.3px,transparent 1.8px);background-size:28px 28px;background-position:14px 6px;-webkit-mask-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),#000,transparent 75%);mask-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),#000,transparent 75%)}
+#fc{position:relative;z-index:1}
+@property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
+#bub:before{content:'';position:absolute;inset:-1px;border-radius:12px;padding:1px;background:conic-gradient(from var(--ba),transparent 0 72%,rgba(255,255,255,.85) 86%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ba 3.6s linear infinite;pointer-events:none}
+@keyframes ba{to{--ba:360deg}}
+@media (prefers-reduced-motion:reduce){#bub:before{animation:none}#ex h2 .bw,#ex .ls li{animation:none;opacity:1;filter:none;transform:none}}
+</style></head><body>
 <div id="vp"><div id="stg">
  <header id="hd">
   <div class="r1"><h1>프로그램 <em>열 개</em>가 사람 없이 차례로 일을 넘겨받습니다</h1><div id="ttl" aria-label="자동화 파이프라인"><i>{</i> <b class="q">"</b>AUTOMATIC<b class="q">"</b><i class="c">:</i>PIPELINE <i>}</i><small>자동화 파이프라인</small></div><div class="ctr">
@@ -1044,4 +1067,17 @@ function bindNodes(){NODES.concat(SIDE).forEach(function(n){var e=ND[n.k];if(!e)
 addEventListener('resize',fit);fit();
 (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){buildMM();buildFlow();sampleWires();bindNodes();st0=performance.now();requestAnimationFrame(frame)});
 </script>
-</body></html>
+<script>/* 12-02 모션 연결 */
+(function(){
+var fl=document.getElementById('flow');if(fl&&!document.getElementById('dots')){var d=document.createElement('div');d.id='dots';fl.insertBefore(d,fl.firstChild);
+ document.addEventListener('pointermove',function(e){var r=fl.getBoundingClientRect(),k=r.width/1920||1;d.style.setProperty('--mx',((e.clientX-r.left)/k)+'px');d.style.setProperty('--my',((e.clientY-r.top)/k)+'px')},{passive:true})}
+var prevN=null;
+function words(el){var i=0,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),L=[],n;while(n=w.nextNode())L.push(n);
+ L.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var s=document.createElement('span');s.className='bw';s.style.setProperty('--i',i++);s.textContent=p;f.appendChild(s)});t.parentNode.replaceChild(f,t)})}
+function enh(){var ex=document.getElementById('ex');if(!ex)return;var h=ex.querySelector('h2');if(h&&!h.dataset.bw){h.dataset.bw=1;words(h)}
+ [].forEach.call(ex.querySelectorAll('.ls li'),function(li,j){li.style.setProperty('--j',j)});
+ var no=ex.querySelector('.no');if(no){var sp=no.querySelector('span'),cur=sp?sp.textContent:'';if(sp){sp.className='rl';sp.innerHTML=(prevN&&prevN!==cur?'<i class="o">'+prevN+'</i>':'')+'<i>'+cur+'</i>'}
+  var a=(parseInt(prevN||cur,10)||2),b=parseInt(cur,10)||2;var pg=document.createElement('div');pg.className='pg';pg.innerHTML='<s style="--w0:'+((a-1)/15*100)+'%;--w1:'+((b-1)/15*100)+'%"></s>';no.parentNode.insertBefore(pg,no.nextSibling);prevN=cur}}
+if(typeof showEx==='function'){var o=showEx;showEx=function(){var b=exS;o.apply(this,arguments);if(exS!==b)enh()}}
+})();
+</script></body></html>

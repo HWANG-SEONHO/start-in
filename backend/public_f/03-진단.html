@@ -126,7 +126,21 @@ body.emb{background:transparent!important;color:#eef2f7}.emb .vbg,.emb .vshade,.
 
 body.emb .slide[data-s="3"] .cv svg{width:auto;height:340px;max-width:100%;margin:0 auto}
 </style><style>/* 11-25 점 격자 정사각 */body.emb .dots{grid-template-columns:repeat(10,15px);gap:5px;justify-content:start}body.emb .dots i{width:15px;max-width:none}</style>
-</head>
+<style id="m1202">
+/* 12-02 모션: 제목 낱말 흐림→또렷(blurtext), 큰 숫자 자리 굴림(counter), 막대 빛 한 번 지나감(shimmersweep) */
+h2 .bw{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px)}
+.slide.on h2 .bw{animation:bw .75s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.3s + var(--i)*.05s)}
+@keyframes bw{to{opacity:1;filter:blur(0);transform:none}}
+.dg{display:inline-block;height:1.12em;margin:-.06em 0;overflow:hidden;vertical-align:top;line-height:1.12;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.dg s{display:flex;flex-direction:column;text-decoration:none;transform:translateY(0);transition:transform 1.3s cubic-bezier(.2,.9,.25,1.04);transition-delay:calc(.75s + var(--k)*.08s)}
+.dg s i{font-style:normal;height:1.12em;line-height:1.12}
+.slide.on .dg s{transform:translateY(calc(var(--n)*-1.12em))}
+.bar s{overflow:hidden}
+.bar s:after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.0),rgba(255,210,31,.55),transparent);opacity:0}
+.slide.on .bar:not(.g) s:after{animation:sw 1.1s ease 1.7s}
+@keyframes sw{0%{left:-40%;opacity:1}100%{left:110%;opacity:1}}
+@media (prefers-reduced-motion:reduce){h2 .bw{opacity:1;filter:none;transform:none;animation:none!important}.dg s{transition:none}}
+</style></head>
 <body>
 <video class="vbg" src="video/disk-macro-pingpong.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><i class="vshade" aria-hidden="true"></i>
 
@@ -416,5 +430,15 @@ body.emb .slide[data-s="3"] .cv svg{width:auto;height:340px;max-width:100%;margi
  else go(m?m[1]-1:0);
 })();
 </script>
-</body>
+<script>/* 12-02 모션 연결: 낱말 나누기·숫자 굴림 */
+(function(){
+function words(el){var i=0,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),L=[],n;while(n=w.nextNode())L.push(n);
+ L.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var s=document.createElement('span');s.className='bw';s.style.setProperty('--i',i++);s.textContent=p;f.appendChild(s)});t.parentNode.replaceChild(f,t)})}
+function roll(el){var k=0,w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),L=[],n;while(n=w.nextNode())L.push(n);
+ L.forEach(function(t){if(!/\d/.test(t.nodeValue))return;var f=document.createDocumentFragment();t.nodeValue.split('').forEach(function(c){if(/\d/.test(c)){var d=document.createElement('span');d.className='dg';d.setAttribute('aria-hidden','true');var h='';for(var x=0;x<=9;x++)h+='<i>'+x+'</i>';d.innerHTML='<s style="--n:'+c+';--k:'+(k++)+'">'+h+'</s>';f.appendChild(d)}else f.appendChild(document.createTextNode(c))});t.parentNode.replaceChild(f,t)});
+ el.setAttribute('aria-label',el.dataset.al)}
+[].forEach.call(document.querySelectorAll('.slide h2'),words);
+[].forEach.call(document.querySelectorAll('.big.num:not([data-count])'),function(e){e.dataset.al=e.textContent;roll(e)});
+})();
+</script></body>
 </html>
