@@ -414,8 +414,8 @@ body.diag #flow{visibility:hidden}
 </style>
 <style id="m1202">
 /* 12-02 모션: 글자 흐림→또렷(blurtext), 칸 번호 굴림(counter), 진행 줄 빛(bordertrail), make식 점 격자(cursorgrid) */
-#ex h2 .bw{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);animation:bw .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.18s + var(--i)*.045s)}
-@keyframes bw{to{opacity:1;filter:blur(0);transform:none}}
+#ex h2 .bw{display:inline;opacity:0;filter:blur(10px);transform:translateY(10px);animation:bw .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.18s + var(--i)*.045s)}
+@keyframes bw{to{opacity:1;filter:blur(0)}}
 #ex .ls li{opacity:0;transform:translateX(-10px);animation:lsin .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.55s + var(--j)*.12s)}
 @keyframes lsin{to{opacity:1;transform:none}}
 #ex .no span.rl{display:inline-block;position:relative;overflow:hidden;height:1.2em;vertical-align:-.22em}
@@ -431,6 +431,42 @@ body.diag #flow{visibility:hidden}
 #dots{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,rgba(160,175,200,.16) 1.2px,transparent 1.6px);background-size:28px 28px;background-position:14px 6px}
 #dots:after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(233,238,245,.55) 1.3px,transparent 1.8px);background-size:28px 28px;background-position:14px 6px;-webkit-mask-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),#000,transparent 75%);mask-image:radial-gradient(260px circle at var(--mx,-999px) var(--my,-999px),#000,transparent 75%)}
 #fc{position:relative;z-index:1}
+#ex h2 .wn{white-space:nowrap}
+.nd .bd2{transition:opacity .25s,transform .55s cubic-bezier(.34,1.7,.5,1),background-color .3s,color .3s!important}
+.wbeam{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:30;padding:1.5px;background:conic-gradient(from var(--wb),transparent 0 70%,color-mix(in srgb,var(--ac,#fff) 40%,transparent) 84%,#fff 92%,transparent 93%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:wbr 6s linear infinite,wbi 1.2s ease both;opacity:.85}
+@property --wb{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes wbr{to{--wb:360deg}}
+@keyframes wbi{from{opacity:0}to{opacity:.85}}
+.win.bg .wbeam{display:none}
+.nd.ok .c:before{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid color-mix(in srgb,var(--tile,#fff) 80%,#fff);pointer-events:none;animation:okr 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes okr{from{transform:scale(.92);opacity:.95}to{transform:scale(1.75);opacity:0}}
+/* 웹북 text-014 '문장에 빛을 긋다': 핵심 구절 아래 선이 차례로 그어짐 */
+#ex .ls .wn,#ex h2 .wn{background:linear-gradient(currentColor,currentColor) 0 100%/0% 2px no-repeat;padding-bottom:1px;animation:ul .8s cubic-bezier(.6,0,.2,1) forwards}
+#ex .ls .wn{animation-delay:calc(1s + var(--j)*.12s)}
+#ex h2 .wn{animation-delay:.85s}
+@keyframes ul{to{background-size:100% 2px}}
+/* 웹북 mograph-122 분할 플랩: 예약 창 큰 시계가 자리마다 뒤집힘 */
+.fclk{display:inline-flex;gap:4px;font:700 44px var(--mono);perspective:400px}
+.fclk .fc{position:relative;width:.78em;height:1.3em;border-radius:6px;background:#141c29;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.4);color:#eef2f7;transform-style:preserve-3d}
+.fclk .fc.sep{width:.34em;background:none;box-shadow:none;color:var(--sub)}
+.fclk .fc:after{content:'';position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#07090d;z-index:4}
+.fclk .fc.sep:after{display:none}
+.fclk .h,.fclk .f{position:absolute;left:0;right:0;height:50%;overflow:hidden;display:flex;justify-content:center;background:inherit;border-radius:inherit;backface-visibility:hidden}
+.fclk .sep .h,.fclk .sep .f{background:none}
+.fclk .t{top:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.fclk .b{bottom:0;border-top-left-radius:0;border-top-right-radius:0}
+.bigclk .fclk .h>span,.bigclk .fclk .f>span{position:absolute;left:0;right:0;height:1.3em;line-height:1.3em;text-align:center}
+.bigclk .fclk .t>span{top:0}.bigclk .fclk .b>span{bottom:0}
+.fclk .f{z-index:3;transition:transform .32s cubic-bezier(.22,.72,.18,1)}
+.fclk .f.t{transform-origin:50% 100%;transform:rotateX(0)}
+.fclk .f.b{transform-origin:50% 0;transform:rotateX(90deg)}
+.fclk .fc.go .f.t{transform:rotateX(-90deg)}
+.fclk .fc.go .f.b{transform:rotateX(0)}
+.fclk .fc.go .f.t{filter:brightness(.7)}
+.bigclk .fclk span{font-size:inherit;color:inherit;margin:0}
+.bigclk span.fclk{font:700 44px var(--mono);color:#eef2f7}
+#stg>iframe[aria-label="4-2 진단 분석"]{animation:dxin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes dxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @property --ba{syntax:'<angle>';inherits:false;initial-value:0deg}
 #bub:before{content:'';position:absolute;inset:-1px;border-radius:12px;padding:1px;background:conic-gradient(from var(--ba),transparent 0 72%,rgba(255,255,255,.85) 86%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ba 3.6s linear infinite;pointer-events:none}
 @keyframes ba{to{--ba:360deg}}
@@ -1078,6 +1114,16 @@ function enh(){var ex=document.getElementById('ex');if(!ex)return;var h=ex.query
  [].forEach.call(ex.querySelectorAll('.ls li'),function(li,j){li.style.setProperty('--j',j)});
  var no=ex.querySelector('.no');if(no){var sp=no.querySelector('span'),cur=sp?sp.textContent:'';if(sp){sp.className='rl';sp.innerHTML=(prevN&&prevN!==cur?'<i class="o">'+prevN+'</i>':'')+'<i>'+cur+'</i>'}
   var a=(parseInt(prevN||cur,10)||2),b=parseInt(cur,10)||2;var pg=document.createElement('div');pg.className='pg';pg.innerHTML='<s style="--w0:'+((a-1)/15*100)+'%;--w1:'+((b-1)/15*100)+'%"></s>';no.parentNode.insertBefore(pg,no.nextSibling);prevN=cur}}
-if(typeof showEx==='function'){var o=showEx;showEx=function(){var b=exS;o.apply(this,arguments);if(exS!==b)enh()}}
+function beam(){[].forEach.call(document.querySelectorAll('.wbeam'),function(b){b.remove()});var id=ST[step]&&ST[step].w,w=id&&document.getElementById(id);if(w){var b=document.createElement('i');b.className='wbeam';w.appendChild(b)}}
+if(typeof showEx==='function'){var o=showEx;showEx=function(){var b=exS;o.apply(this,arguments);if(exS!==b){enh();beam()}}}
+})();
+</script><script>/* 12-02 예약 시계 분할 플랩 연결 */
+(function(){var c=document.getElementById('c1');if(!c)return;var box=document.createElement('span');box.className='fclk';box.setAttribute('aria-hidden','true');c.parentNode.insertBefore(box,c);c.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';var cells=[],cur='';
+function face(k,ch){return '<span class="'+k+'"><span>'+ch+'</span></span>'}
+function build(t){box.innerHTML='';cells=[];t.split('').forEach(function(ch){var e=document.createElement('span');e.className='fc'+(ch===':'?' sep':'');e.dataset.c=ch;e.innerHTML=face('h t',ch)+face('h b',ch)+face('f t',ch)+face('f b',ch);box.appendChild(e);cells.push(e)})}
+function set(t){if(t.length!==cur.length){build(t);cur=t;return}t.split('').forEach(function(ch,i){var e=cells[i];if(e.dataset.c===ch)return;var old=e.dataset.c;e.dataset.c=ch;
+ e.children[0].firstChild.textContent=old;e.children[1].firstChild.textContent=ch;e.children[2].firstChild.textContent=old;e.children[3].firstChild.textContent=ch;
+ e.children[0].firstChild.textContent=ch;e.classList.remove('go');void e.offsetWidth;e.classList.add('go');clearTimeout(e._t);e._t=setTimeout(function(){e.children[1].firstChild.textContent=ch;e.children[2].firstChild.textContent=ch;e.classList.remove('go')},340)});cur=t}
+set(c.textContent);new MutationObserver(function(){set(c.textContent)}).observe(c,{childList:true,characterData:true,subtree:true});
 })();
 </script></body></html>
