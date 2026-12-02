@@ -404,6 +404,8 @@ body.pt #ex .ls li{font-size:15px}
 .nd.on .c:after{border-radius:50%!important;inset:-9px!important}
 .nd.hm .c{outline:2px dashed rgba(255,255,255,.55);outline-offset:6px}
 body.diag #flow{visibility:hidden}
+.win.bg{transition:none!important}
+#flow{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 440px,#000 500px),linear-gradient(transparent 0,#000 26px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,transparent 440px,#000 500px),linear-gradient(transparent 0,#000 26px);mask-composite:intersect}
 .nd .l{font-size:20px!important;margin-top:12px!important}.nd .l small{font-size:16px!important}.nd .bd2{font-size:16px!important;height:30px!important;line-height:30px!important;border-radius:15px!important;top:-8px!important}
 </style>
 </head><body>
@@ -942,7 +944,7 @@ function ring(x,y,r,col,al,lw){pkx.strokeStyle='rgba('+col+','+al.toFixed(3)+')'
  }
 
 /* 카메라: 앞 칸 → 이번 칸 */
-function camAt(k){return [965,372,.78]}
+function camAt(k){return [945,372,.78]}
 function camera(fu,hasWin){var fc=document.getElementById('fc'),B=camAt(step),A=hasWin||step===0?B:camAt(step-1),k=cl(fu/1.4),u=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
  var cx=A[0]+(B[0]-A[0])*u,cy=A[1]+(B[1]-A[1])*u,s=A[2]+(B[2]-A[2])*u-(A===B?0:.28*Math.sin(Math.PI*k));
  fc.style.transform='translate('+(1190-cx*s).toFixed(1)+'px,'+(359-cy*s).toFixed(1)+'px) scale('+s.toFixed(4)+')'}

@@ -141,6 +141,26 @@ body.pt #ex .nv{display:flex;gap:10px;margin-top:18px}
 .dots72 i,.cmp16 .p{transform:scale(calc(1 + var(--k,0) * .32));filter:brightness(calc(1 + var(--k,0) * .7));transition:transform .25s,filter .25s}
 @media(prefers-reduced-motion:reduce){.limit{transform:none!important}.limit .viz{transform:none!important}}
 </style>
+<style>/* 12-02 사용자: 노랑 줄이고 차분하게 — 노랑은 '한계.'·'하지 않을 것' 둘만, 주황은 뜻 있는 두 곳만 */
+#stg:after{display:none!important}
+.limit>b{color:#f1f4f8!important}
+.limit{background:#0c1119!important;border-color:#1f2836!important}
+.viz{background:#0a0f16!important;border-color:#1c2533!important}
+.alarm i{background:#ff7a2f!important;box-shadow:none!important;width:40px!important;height:40px!important}
+.alarm b{background:#4a5568!important;opacity:1!important;height:4px!important}
+.alarm em{border-color:#8793a3!important}
+.scope i{background:#c9d2de!important;opacity:.32}
+.scope b{background:#eef2f7!important}
+.dots72 i{background:#c9d2de!important}
+.dots72 i.x{background:transparent!important;border-color:#ff7a2f!important;opacity:.8}
+.cmp16 .p i{background:#3a4556!important}
+.cmp16 .p i+i{background:#e9eef5!important}
+.cmp16 .p.L i+i{background:#6b7789!important}
+#glow{display:none!important}
+.limit:before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.045),transparent 62%)!important}
+.limit:after{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 70%)!important}
+.dots72 i,.cmp16 .p{transform:scale(calc(1 + var(--k,0) * .16))!important;filter:brightness(calc(1 + var(--k,0) * .35))!important}
+</style>
 </head><body>
 <div id="vp"><div id="stg">
  <header id="hd">
@@ -245,7 +265,7 @@ document.addEventListener('mouseleave',function(){mx=my=-1;g.style.setProperty('
 function lerp(a,b,t){return a+(b-a)*t}
 function tick(){gx=lerp(gx,tgx,.08);gy=lerp(gy,tgy,.08);g.style.setProperty('--gx',gx.toFixed(1)+'px');g.style.setProperty('--gy',gy.toFixed(1)+'px');
  cards.forEach(function(c,i){var r=c.getBoundingClientRect(),inside=mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom,u=inside?(mx-r.left)/r.width-.5:0,v=inside?(my-r.top)/r.height-.5:0,S=st[i];
-  S.rx=lerp(S.rx,red?0:-v*5,.1);S.ry=lerp(S.ry,red?0:u*6,.1);S.px=lerp(S.px,red?0:u*10,.1);S.py=lerp(S.py,red?0:v*8,.1);S.on=lerp(S.on,inside?1:0,.12);
+  S.rx=lerp(S.rx,red?0:-v*2,.08);S.ry=lerp(S.ry,red?0:u*2.5,.08);S.px=lerp(S.px,red?0:u*5,.08);S.py=lerp(S.py,red?0:v*4,.08);S.on=lerp(S.on,inside?1:0,.12);
   c.style.setProperty('--rx',S.rx.toFixed(2)+'deg');c.style.setProperty('--ry',S.ry.toFixed(2)+'deg');c.style.setProperty('--px',S.px.toFixed(1)+'px');c.style.setProperty('--py',S.py.toFixed(1)+'px');c.style.setProperty('--on',S.on.toFixed(3));
   if(inside){c.style.setProperty('--mx',(mx-r.left).toFixed(0)+'px');c.style.setProperty('--my',(my-r.top).toFixed(0)+'px')}
   if(dirty)[].forEach.call(c.querySelectorAll('.dots72 i,.cmp16 .p'),function(d){var b=d.getBoundingClientRect(),dx=b.left+b.width/2-mx,dy=b.top+b.height/2-my,k=inside?Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/110):0;d.style.setProperty('--k',k.toFixed(2))})});
