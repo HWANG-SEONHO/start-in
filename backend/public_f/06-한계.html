@@ -128,7 +128,20 @@ body.pt #ex .nv{display:flex;gap:10px;margin-top:18px}
 @keyframes g16{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes s16{to{transform:scaleY(.9)}}
 @media(max-width:600px){.dots72{grid-template-columns:repeat(12,12px);grid-auto-rows:12px;gap:8px 10px}.dots72 i{width:12px;height:12px}.limit .viz{height:150px}.cmp16{gap:5px!important;padding:10px 8px 0!important}}
 @media(prefers-reduced-motion:reduce){.cmp16 .p i,.dots72 i{animation:none!important}}
-</style></head><body>
+</style><style>/* 12-02 사용자: 가만히 있다가 마우스로만 은은하게 */
+#stg:after{animation:none!important}
+.limits .viz,.limits .viz *,.limits .viz *::before,.limits .viz *::after{animation:none!important}
+.limits{perspective:1400px}
+.limit{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:border-color .5s,box-shadow .5s;will-change:transform}
+.limit:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,210,31,.11),transparent 62%);opacity:var(--on,0);transition:opacity .6s;z-index:0}
+.limit:after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,210,31,.55),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:var(--on,0);transition:opacity .6s}
+.limit>*{position:relative;z-index:1}
+.limit .viz{transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .2s linear}
+#glow{position:fixed;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,210,31,.06),rgba(255,122,47,.025) 40%,transparent 68%);transform:translate3d(var(--gx,50vw),var(--gy,50vh),0);opacity:var(--go,0);transition:opacity 1s}
+.dots72 i,.cmp16 .p{transform:scale(calc(1 + var(--k,0) * .32));filter:brightness(calc(1 + var(--k,0) * .7));transition:transform .25s,filter .25s}
+@media(prefers-reduced-motion:reduce){.limit{transform:none!important}.limit .viz{transform:none!important}}
+</style>
+</head><body>
 <div id="vp"><div id="stg">
  <header id="hd">
   <div class="kw">한계.</div>
@@ -223,5 +236,20 @@ function fit(){var W=innerWidth,H=innerHeight,st=$('stg'),ex=$('ex'),vp=$('vp'),
  else{if(ex.parentNode!==st)st.appendChild(ex);var s2=Math.min(W/1920,H/808);st.style.setProperty('--fit-scale',s2);st.style.left='';st.style.top='';st.style.transformOrigin='';st.style.transform='translate(-50%,-50%) scale('+s2+')';st.style.width='1920px';st.style.height='808px';ex.style.top=''}}
 addEventListener('resize',fit);fit();
 var m=/s=(\d+)/.exec(location.hash);go(m?+m[1]-1:0);requestAnimationFrame(frame);
+</script>
+<script>/* 12-02 마우스 은은 모션: 카드 기울기·빛·가까운 점 커짐 */
+(function(){var red=matchMedia('(prefers-reduced-motion: reduce)').matches,g=document.createElement('div');g.id='glow';document.body.appendChild(g);
+var cards=[].slice.call(document.querySelectorAll('.limit')),mx=-1,my=-1,dirty=false,st=cards.map(function(){return{rx:0,ry:0,px:0,py:0,on:0}}),gx=innerWidth/2,gy=innerHeight/2,tgx=gx,tgy=gy;
+addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;tgx=mx;tgy=my;g.style.setProperty('--go',1);dirty=true});
+document.addEventListener('mouseleave',function(){mx=my=-1;g.style.setProperty('--go',0);dirty=true});
+function lerp(a,b,t){return a+(b-a)*t}
+function tick(){gx=lerp(gx,tgx,.08);gy=lerp(gy,tgy,.08);g.style.setProperty('--gx',gx.toFixed(1)+'px');g.style.setProperty('--gy',gy.toFixed(1)+'px');
+ cards.forEach(function(c,i){var r=c.getBoundingClientRect(),inside=mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom,u=inside?(mx-r.left)/r.width-.5:0,v=inside?(my-r.top)/r.height-.5:0,S=st[i];
+  S.rx=lerp(S.rx,red?0:-v*5,.1);S.ry=lerp(S.ry,red?0:u*6,.1);S.px=lerp(S.px,red?0:u*10,.1);S.py=lerp(S.py,red?0:v*8,.1);S.on=lerp(S.on,inside?1:0,.12);
+  c.style.setProperty('--rx',S.rx.toFixed(2)+'deg');c.style.setProperty('--ry',S.ry.toFixed(2)+'deg');c.style.setProperty('--px',S.px.toFixed(1)+'px');c.style.setProperty('--py',S.py.toFixed(1)+'px');c.style.setProperty('--on',S.on.toFixed(3));
+  if(inside){c.style.setProperty('--mx',(mx-r.left).toFixed(0)+'px');c.style.setProperty('--my',(my-r.top).toFixed(0)+'px')}
+  if(dirty)[].forEach.call(c.querySelectorAll('.dots72 i,.cmp16 .p'),function(d){var b=d.getBoundingClientRect(),dx=b.left+b.width/2-mx,dy=b.top+b.height/2-my,k=inside?Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/110):0;d.style.setProperty('--k',k.toFixed(2))})});
+ dirty=false;requestAnimationFrame(tick)}
+requestAnimationFrame(tick)})();
 </script>
 </body></html>

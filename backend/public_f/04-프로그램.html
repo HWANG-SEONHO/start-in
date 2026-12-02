@@ -396,6 +396,16 @@ body.pt #ex .ls li{font-size:15px}
 /* 보조 글자도 배경에서 읽히도록 대비 보강 */
 #ttl i{color:#aab4c2}.mmn{color:#aab4c2}.nd .l small{color:#aab4c2}.gl{fill:#aab4c2}
 </style><style>body.diag #ex{visibility:hidden!important}</style><style>/* 11-25 말풍선은 흐름도 오른쪽 아래 빈 곳에 고정 */#bub{z-index:22}#bub:after{display:none}</style>
+<style>/* 12-02 make 모듈: 앱 색 원 */
+.nd .c{border-radius:50%!important;border:0!important;color:#fff!important;background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--tile) 72%,#fff) 0,var(--tile) 46%,color-mix(in srgb,var(--tile) 62%,#05070b) 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -10px 20px rgba(0,0,0,.28),0 14px 28px rgba(0,0,0,.55)!important;transition:filter .5s,box-shadow .4s,transform .3s}
+.nd .c svg{width:50px!important;height:50px!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))!important;color:#fff}
+.nd:not(.ok):not(.on) .c{filter:saturate(.18) brightness(.42)}
+.nd.on .c{box-shadow:inset 0 2px 0 rgba(255,255,255,.32),0 0 0 8px color-mix(in srgb,var(--tile) 22%,transparent),0 0 46px color-mix(in srgb,var(--tile) 55%,transparent),0 14px 28px rgba(0,0,0,.55)!important}
+.nd.on .c:after{border-radius:50%!important;inset:-9px!important}
+.nd.hm .c{outline:2px dashed rgba(255,255,255,.55);outline-offset:6px}
+body.diag #flow{visibility:hidden}
+.nd .l{font-size:20px!important;margin-top:12px!important}.nd .l small{font-size:16px!important}.nd .bd2{font-size:16px!important;height:30px!important;line-height:30px!important;border-radius:15px!important;top:-8px!important}
+</style>
 </head><body>
 <div id="vp"><div id="stg">
  <header id="hd">
@@ -517,11 +527,11 @@ function wire(a,b,dash,id){var x1=a.x+60,y1=a.y,x2=b.x-60,y2=b.y,d;
 function buildFlow(){var h='<text class="gl" x="40" y="60">매주 도는 흐름</text>';
  for(var i=1;i<NODES.length;i++)h+=wire(NODES[i-1],NODES[i],0,'fw'+i);
  h+=wire(SIDE[0],SIDE[1],0,'ws1');h+='<path id="ws2" d="M900 480 L900 362" fill="none" stroke="#2f3a4e" stroke-width="2.5" stroke-dasharray="7 7"/>';
- h+='<text class="gl" x="884" y="430" text-anchor="end">학습한 모델을 넘겨줌</text><text class="gl" x="610" y="640">미리 한 번 · 모델 만들기</text>';
+ h+='<text class="gl" x="884" y="468" text-anchor="end">학습한 모델을 넘겨줌</text><text class="gl" x="636" y="600" text-anchor="end">미리 한 번 · 모델 만들기</text>';
  h+='<path id="wx" d="M490 158 L490 238" fill="none" stroke="#2f3a4e" stroke-width="2.5" stroke-dasharray="7 7"/>';
  h+='<path id="wl" d="M1800 362 C1800 690,130 690,130 362" fill="none" stroke="#2f3a4e" stroke-width="2.5" stroke-dasharray="3 9"/><text class="gl" x="900" y="700" text-anchor="middle" id="wlt">다음 주 토요일 06:00 · 같은 흐름이 다시 돎</text>';
  for(i=1;i<NODES.length;i++){var a=NODES[i-1],b=NODES[i];h+='<text class="wl" id="wt'+i+'" x="'+((a.x+b.x)/2)+'" y="'+(a.y-14)+'" text-anchor="middle" opacity="0">'+a.b+'</text>'}
- h+='<g id="fun" transform="translate(990 300)"><circle r="19" fill="#07090d" stroke="#ff7a2f" stroke-width="2"/><path d="M-9 -7h18l-7 8v7l-4 2v-9z" fill="none" stroke="#ff7a2f" stroke-width="2" stroke-linejoin="round"/><path d="M0 22 V104" stroke="#ff7a2f" stroke-width="1.5" stroke-dasharray="3 4"/><text x="10" y="120" class="gl" style="fill:#ff7a2f">거르기 · 상위 12대만 통과</text></g>';
+ h+='<g id="fun" transform="translate(990 300)"><circle r="19" fill="#07090d" stroke="#ff7a2f" stroke-width="2"/><path d="M-9 -7h18l-7 8v7l-4 2v-9z" fill="none" stroke="#ff7a2f" stroke-width="2" stroke-linejoin="round"/><path d="M0 22 V132" stroke="#ff7a2f" stroke-width="1.5" stroke-dasharray="3 4"/><text x="10" y="150" class="gl" style="fill:#ff7a2f">거르기 · 상위 12대만 통과</text></g>';
  for(i=1;i<NODES.length;i++)h+='<circle id="dt'+i+'" r="5" fill="#ffd21f" opacity="0"/>';
  fl.innerHTML=h;
  NODES.concat(SIDE).forEach(function(n,i){var e=document.createElement('div');e.className='nd'+(n.hm?' hm':'')+(i<3?' click':'');e.setAttribute('data-k',n.k);e.style.left=n.x+'px';e.style.top=(n.y-54)+'px';e.innerHTML='<div class="c">'+svg(n.k,1.7)+(n.b?'<span class="bd2">'+n.b+'</span>':'')+'</div><div class="l">'+n.l+'<small>'+n.s+'</small></div>';document.getElementById('fc').appendChild(e);ND[n.k]=e;
@@ -906,7 +916,7 @@ function burst(x,y,t,col){if(!(t>=0)||t>1)return;var e=1-Math.pow(1-t,3);pkx.sav
  pkx.strokeStyle='rgba('+col+','+(.8*(1-t)).toFixed(3)+')';pkx.lineWidth=3*(1-t)+.5;pkx.beginPath();pkx.arc(x,y,56+70*e,0,7);pkx.stroke();
  for(var j=0;j<12;j++){var an=j/12*6.283+.3,d0=60+18*e,d1=60+62*e;pkx.strokeStyle='rgba('+col+','+(.9*(1-t)).toFixed(3)+')';pkx.lineWidth=2;pkx.beginPath();pkx.moveTo(x+Math.cos(an)*d0,y+Math.sin(an)*d0);pkx.lineTo(x+Math.cos(an)*d1,y+Math.sin(an)*d1);pkx.stroke()}
  pkx.restore()}
-function ring(x,y,r,col,al,lw){pkx.strokeStyle='rgba('+col+','+al.toFixed(3)+')';pkx.lineWidth=lw;pkx.beginPath();pkx.roundRect(x-70-r,y-70-r,140+2*r,140+2*r,24+r*.55);pkx.stroke()}
+function ring(x,y,r,col,al,lw){pkx.strokeStyle='rgba('+col+','+al.toFixed(3)+')';pkx.lineWidth=lw;pkx.beginPath();pkx.arc(x,y,r,0,7);pkx.stroke()}
  function wireGlow(P,u,col,alpha,width){if(u<=0||alpha<=0)return;var end=Math.min(1,u),n=Math.max(2,Math.ceil(end*80)),h=at(P,end),tail=at(P,Math.max(0,end-.055));pkx.save();pkx.globalCompositeOperation='lighter';pkx.beginPath();pkx.moveTo(P[0][0],P[0][1]);for(var i=1;i<=n;i++){var q=at(P,end*i/n);pkx.lineTo(q[0],q[1])}pkx.strokeStyle='rgba('+col+','+(alpha*.58)+')';pkx.lineWidth=2.2;pkx.lineCap='round';pkx.stroke();var g=pkx.createLinearGradient(tail[0],tail[1],h[0],h[1]);g.addColorStop(0,'rgba('+col+',0)');g.addColorStop(.55,'rgba('+col+','+(alpha*.45)+')');g.addColorStop(1,'rgba('+col+','+alpha+')');pkx.strokeStyle=g;pkx.lineWidth=width;pkx.beginPath();pkx.moveTo(tail[0],tail[1]);pkx.lineTo(h[0],h[1]);pkx.stroke();var rg=pkx.createRadialGradient(h[0],h[1],0,h[0],h[1],16);rg.addColorStop(0,'rgba(255,255,255,'+alpha+')');rg.addColorStop(.38,'rgba('+col+','+(alpha*.8)+')');rg.addColorStop(1,'rgba('+col+',0)');pkx.fillStyle=rg;pkx.beginPath();pkx.arc(h[0],h[1],16,0,7);pkx.fill();pkx.restore()}
  function flowFX(fu){pkx.clearRect(0,0,1920,718);var s=step,gt=performance.now()/1000;
   WR.forEach(function(w){var o=wOrd(w),el=document.getElementById(w[0]),P=WS[w[0]];if(!el||!P)return;var lit=o<s||s===ORD.all,act=o===s&&s!==ORD.all;el.setAttribute('stroke',lit?'#d5dce6':'#4a566c');el.style.opacity='';var run=lit||act&&fu>=FA;el.style.strokeDashoffset=run?(-(gt*30)%400).toFixed(1):'0';
@@ -932,7 +942,7 @@ function ring(x,y,r,col,al,lw){pkx.strokeStyle='rgba('+col+','+al.toFixed(3)+')'
  }
 
 /* 카메라: 앞 칸 → 이번 칸 */
-function camAt(k){var n=ST[k].n;if(n==='all'||n==='loop')return [965,380,.78];var p=POS[n];return [p.x,Math.max(300,Math.min(420,p.y+30)),1.3]}
+function camAt(k){return [965,372,.78]}
 function camera(fu,hasWin){var fc=document.getElementById('fc'),B=camAt(step),A=hasWin||step===0?B:camAt(step-1),k=cl(fu/1.4),u=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
  var cx=A[0]+(B[0]-A[0])*u,cy=A[1]+(B[1]-A[1])*u,s=A[2]+(B[2]-A[2])*u-(A===B?0:.28*Math.sin(Math.PI*k));
  fc.style.transform='translate('+(1190-cx*s).toFixed(1)+'px,'+(359-cy*s).toFixed(1)+'px) scale('+s.toFixed(4)+')'}
@@ -1006,7 +1016,7 @@ var EMB=window.parent!==window,INTRO=/[?&]intro=1/.test(location.search),inIntro
 function setIntro(on){inIntro=on;if(on&&!IF){IF=document.createElement('iframe');IF.src='04-방법-16장.html';IF.setAttribute('aria-label','4-1');IF.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#000;pointer-events:none';document.body.appendChild(IF)}
  if(IF){IF.style.display=on?'block':'none';if(on)try{IF.contentWindow.postMessage({k:'reset',to:0},'*')}catch(e){}}}
 var DXU=(/%EC%95%84%ED%8B%B0%ED%8C%A9%ED%8A%B8|아티팩트/.test(location.pathname)?'../':'')+'03-진단.html?emb=1',inDiag=false,DX=null,dxTo=0;
-function setDiag(on,to){inDiag=on;document.body.classList.toggle('diag',on);dxTo=to||0;if(on&&!DX){DX=document.createElement('iframe');DX.src=DXU;DX.setAttribute('aria-label','4-2 진단 분석');DX.style.cssText='position:fixed;left:0;right:0;top:186px;width:100%;height:calc(100% - 186px);border:0;z-index:55;background:transparent;pointer-events:none';document.body.appendChild(DX)}
+function setDiag(on,to){inDiag=on;document.body.classList.toggle('diag',on);dxTo=to||0;if(on&&!DX){DX=document.createElement('iframe');DX.src=DXU;DX.setAttribute('aria-label','4-2 진단 분석');DX.style.cssText='position:absolute;left:0;top:166px;width:1920px;height:642px;border:0;z-index:55;background:transparent;pointer-events:none';document.getElementById('stg').appendChild(DX)}
  if(DX){DX.style.display=on?'block':'none';if(on)try{DX.contentWindow.postMessage({k:'reset',to:dxTo},'*')}catch(e){}}}
 function nav(d){if(inDiag){try{DX.contentWindow.postMessage({k:d>0?'next':'prev'},'*')}catch(e){}return}
 if(inIntro){if(d>0){setIntro(false);go(0)}else if(EMB)parent.postMessage({edge:'start'},'*');return}
