@@ -3,8 +3,8 @@
 import mimetypes
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import FileResponse, RedirectResponse
 
 router = APIRouter()
 ROOT = (Path(__file__).resolve().parent.parent / 'public_f').resolve()
@@ -13,7 +13,10 @@ ROOT = (Path(__file__).resolve().parent.parent / 'public_f').resolve()
 @router.get('/f')
 @router.get('/f/')
 @router.get('/f/{relative_path:path}')
-async def public_file(relative_path: str = ''):
+async def public_file(request: Request, relative_path: str = ''):
+    # /f 로 들어오면 /f/ 로 보내야 상대 주소(영상·파비콘)가 /f/ 아래로 맞는다
+    if request.url.path == '/f':
+        return RedirectResponse('/f/', status_code=301)
     target = (ROOT / relative_path).resolve()
     if ROOT != target and ROOT not in target.parents:
         raise HTTPException(404, '파일을 찾을 수 없습니다.')
