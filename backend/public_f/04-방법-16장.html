@@ -755,6 +755,110 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
 .sv16 .rest .keep{fill:var(--o);font-size:22px;font-weight:900;letter-spacing:.1em}
 .sv16 .rest{opacity:0}.p.on .sv16 .rest{animation:rv .9s ease forwards 1.5s}
 
+.livebadge{position:absolute;left:2.6vw;bottom:2.4vh;z-index:6;font-family:var(--mono);font-size:clamp(11px,.9vw,14px);color:var(--sub);letter-spacing:.01em}
+.livebadge.on{color:#9fe3b0}.livebadge.rec{color:#c9b36a}
+.hint11{margin-top:1.2vh;font-size:clamp(12px,1vw,16px);color:#7a5200;text-align:center;font-weight:700}
+.btn2{cursor:pointer}
+
+/* ===== 4-2~4-16 머리 블록(11-22): 4-1과 같은 구성 — 큰 노란 단어 → 흰 제목(주황 핵심어) → 번호 문장 → 오른쪽 큰 그림 ===== */
+.p.hx{padding:11vh 4vw 12vh 0;flex-direction:row!important;align-items:stretch!important;justify-content:flex-start!important}
+.hxg{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);grid-template-rows:minmax(0,1fr);column-gap:clamp(24px,3vw,60px);align-self:stretch;margin-left:calc((100% - min(1320px,100vw))/2 + 5vw);width:calc(100% - ((100% - min(1320px,100vw))/2 + 5vw))}
+.hxg.stk{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);row-gap:2.4vh}
+.hxl{align-self:center;min-width:0}
+.hxg.stk .hxl{align-self:start;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);column-gap:3vw;align-items:end}
+.hxl .kick1{margin:0 0 1.6vh -2vw;font-size:min(6.4vw,11vh,104px);line-height:1;letter-spacing:.06em;font-weight:800;color:var(--y);position:relative;display:inline-flex;align-items:baseline;gap:.12em}
+.hxg.stk .hxl .kick1{margin-bottom:0}
+.hxl .kick1 .kt{position:relative;display:inline-block;color:transparent;font-weight:800}
+.hxl .kick1 .kt .logocv{position:absolute;pointer-events:none}
+.hxl .h1{margin:0;font-size:min(3.4vw,6vh,52px);line-height:1.2;font-weight:800;color:#fff;word-break:keep-all;letter-spacing:0}
+.hxl .h1 em{font-style:normal;color:var(--o)}
+.hxl .ls1{list-style:none;margin:3vh 0 0;padding:0;display:grid;gap:1.6vh;counter-reset:c;font-size:min(1.55vw,2.8vh,24px);line-height:1.5}
+.hxg.stk .hxl .ls1{margin:0}
+.hxl .ls1 li{display:grid;grid-template-columns:1.6em 1fr;color:#fff;word-break:keep-all;counter-increment:c;margin:0}
+.hxl .ls1 li::before{content:'#';color:#fff;font-weight:800}
+.pr4{position:relative;min-width:0;min-height:0}
+.in4{position:absolute;left:50%;top:50%;width:max-content;max-width:none;transform-origin:center center}
+body.hxon #cap{opacity:0!important;pointer-events:none}
+
+.hxr{min-width:0}
+.chip4{display:inline-flex;align-items:center;gap:.6em;margin:2.2vh 0 0;padding:.5em 1.1em;border:1px solid rgba(255,210,31,.65);border-radius:99px;background:rgba(255,210,31,.1);font-size:min(1.15vw,2.1vh,18px);color:#fff;font-weight:600}
+.chip4 b{color:var(--y);font-weight:900}
+.chip4.hum{border-color:rgba(255,122,47,.8);background:rgba(255,122,47,.14)}.chip4.hum b{color:var(--o)}
+.chip4 .tg{width:.62em;height:.62em;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(255,210,31,.7);animation:tgp 1.6s ease-out infinite}
+.chip4.hum .tg{background:var(--o)}
+@keyframes tgp{to{box-shadow:0 0 0 .9em rgba(255,210,31,0)}}
+.hxg.stk .hxl .hxr{align-self:end}
+#con{position:fixed;left:30vw;right:4vw;top:1.8vh;z-index:21;opacity:0;pointer-events:none;transition:opacity .5s}
+body.hxon #con,body.hxon #tick{opacity:1}
+#con .st{display:flex;align-items:center;gap:1.4em;font-size:clamp(11px,.85vw,14px);color:#cfd6e2;letter-spacing:.02em;margin-bottom:.9vh;white-space:nowrap}
+#con .st b{color:#fff}
+#con .st .led{width:.7em;height:.7em;border-radius:50%;background:#39e58c;box-shadow:0 0 .8em #39e58c;animation:ledb 1.4s ease-in-out infinite}
+@keyframes ledb{50%{opacity:.35}}
+#con ol{list-style:none;margin:0;padding:0;display:flex;align-items:flex-start}
+#con li{flex:1;position:relative;text-align:center;color:#6c778a;font-size:clamp(11px,.9vw,15px);font-weight:700;transition:color .4s}
+#con li i{display:block;width:1.5em;height:1.5em;margin:0 auto .35em;border-radius:50%;border:2px solid #3a4558;background:#0b0f16;position:relative;z-index:2;transition:all .4s}
+#con li::before{content:"";position:absolute;left:-50%;right:50%;top:.72em;height:2px;background:#27324a;z-index:1}
+#con li:first-child::before{display:none}
+#con li small{display:block;font-size:.78em;font-weight:600;letter-spacing:.04em;opacity:.85}
+#con li.done{color:#e7eaf0}
+#con li.done i{border-color:var(--y);background:var(--y);box-shadow:0 0 .7em rgba(255,210,31,.5)}
+#con li.done::before,#con li.cur::before{background:linear-gradient(90deg,transparent 0 20%,var(--y) 50%,transparent 80%) 0 0/200% 100%;animation:flow 1.6s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+#con li.cur{color:#fff}
+#con li.cur i{border-color:#fff;background:var(--y);box-shadow:0 0 0 0 rgba(255,210,31,.8);animation:curp 1.4s ease-out infinite}
+@keyframes curp{to{box-shadow:0 0 0 .9em rgba(255,210,31,0)}}
+#con li.hu small{color:var(--o)}
+#con li.hu.done i,#con li.hu.cur i{background:var(--o);border-color:var(--o)}
+#tick{position:fixed;right:6vw;bottom:3.4vh;width:min(46vw,860px);height:3vh;z-index:21;overflow:hidden;opacity:0;transition:opacity .5s;pointer-events:none;font:600 clamp(11px,.85vw,14px)/3vh Consolas,'D2Coding','Malgun Gothic',monospace;color:#cfd6e2;white-space:nowrap;text-align:right}
+#tick b{color:var(--y)}
+#tick i{font-style:normal;color:#39e58c}
+#tick span{display:block;animation:tk .5s ease both}
+@keyframes tk{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+
+.livebadge{display:none!important}
+.p.hx{padding-top:14vh}
+.p.hx .vbg{filter:brightness(.82) saturate(.9);opacity:1}
+.p.hx .vshade{background:linear-gradient(90deg,rgba(6,8,12,.95) 0%,rgba(6,8,12,.88) 36%,rgba(6,8,12,.62) 100%)}
+#con::before{content:"";position:absolute;left:-2vw;right:-2vw;top:-2.2vh;bottom:-1vh;background:linear-gradient(180deg,rgba(6,8,12,.92),rgba(6,8,12,.55) 70%,rgba(6,8,12,0));z-index:-1}
+#con .st span+span{padding-left:1.4em;border-left:1px solid #3a4558}
+#con .st .cu{color:var(--y);font-variant-numeric:tabular-nums}
+#tick::before{content:"";position:absolute;left:-2vw;right:-1vw;top:-.6vh;bottom:-.8vh;background:rgba(6,8,12,.72);z-index:-1;border-radius:6px}
+
+iframe.hero4{opacity:.4;filter:blur(1px) saturate(.85)}
+.hero4{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:1}
+.pr4.hh .in4{display:none!important}
+.pr4.hh.keep .in4{display:flex!important;left:auto;right:1%;top:auto;bottom:2%;transform-origin:right bottom;z-index:3;background:rgba(7,9,13,.82);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.65)}
+
+.p>iframe.hero4{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;border:0;pointer-events:none}
+.p.hhero .vshade{background:linear-gradient(90deg,rgba(6,8,12,.95) 0%,rgba(6,8,12,.88) 30%,rgba(6,8,12,.42) 58%,rgba(6,8,12,.1) 100%)}
+.p.hhero.hxfit .vshade{background:linear-gradient(180deg,rgba(6,8,12,.9) 0%,rgba(6,8,12,.55) 38%,rgba(6,8,12,.1) 70%)}
+
+.stp4{display:flex;flex-wrap:wrap;gap:.7em;margin-top:2vh}
+.stp4 span{position:relative;padding:.4em .9em;border-radius:99px;border:1px solid rgba(255,255,255,.3);color:#aab3c2;background:rgba(7,9,13,.55);font-size:min(1.05vw,1.9vh,16px);font-weight:700;animation:stp 7.2s ease-in-out infinite}
+.stp4 span+span::before{content:"\2192";position:absolute;left:-1.05em;top:50%;transform:translateY(-52%);color:#6c778a;font-weight:400}
+@keyframes stp{0%,4%{color:#aab3c2;border-color:rgba(255,255,255,.3);background:rgba(7,9,13,.55)}8%,30%{color:#07090d;border-color:var(--y);background:var(--y)}36%,100%{color:#aab3c2;border-color:rgba(255,255,255,.3);background:rgba(7,9,13,.55)}}
+.p.hhero.stkp .vshade{background:linear-gradient(180deg,rgba(6,8,12,.94) 0%,rgba(6,8,12,.78) 36%,rgba(6,8,12,.14) 68%)}
+.pr4.hh.keep .in4{transform-origin:right bottom}
+
+.eng4{display:none!important;position:absolute;right:1%;bottom:2%;width:min(58%,590px);z-index:4;background:rgba(7,9,13,.88);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 18px 12px;box-shadow:0 24px 70px rgba(0,0,0,.7);font-size:min(1.02vw,1.9vh,16px);color:#e7eaf0}
+.eng4.hum{border-color:rgba(255,122,47,.7)}
+.eng4 .eh{display:flex;align-items:center;gap:.7em;margin-bottom:.9em;padding-bottom:.7em;border-bottom:1px solid rgba(255,255,255,.14)}
+.eng4 .eh b{font-size:1.12em;color:#fff}.eng4 .eh span{margin-left:auto;font:600 .85em Consolas,'D2Coding',monospace;color:#8b95a3}
+.eng4 .led{width:.7em;height:.7em;border-radius:50%;background:#39e58c;box-shadow:0 0 .8em #39e58c;animation:ledb 1.4s ease-in-out infinite}
+.eng4.hum .led{background:var(--o);box-shadow:0 0 .8em var(--o)}
+.eng4 .er{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(2.5em,.7fr) auto 1.2em;align-items:center;gap:.8em;padding:.32em 0;color:#7d8798;transition:color .3s}
+.eng4 .er .bar{height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.eng4 .er .bar s{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff,var(--y));transition:width 0s}
+.eng4 .er .ev{font:700 .88em Consolas,'D2Coding',monospace;color:#6c778a;min-width:3em;text-align:right}
+.eng4 .er .ek{opacity:0;color:#39e58c;font-weight:900}
+.eng4 .er.run{color:#fff}.eng4 .er.run .bar s{width:100%;transition:width 1.1s linear}.eng4 .er.run .ev{color:var(--y)}
+.eng4 .er.dn{color:#d8dde6}.eng4 .er.dn .bar s{width:100%;background:rgba(255,210,31,.55)}.eng4 .er.dn .ek{opacity:1}.eng4 .er.dn .ev{color:var(--y)}
+.eng4.hum .er.dn .ek{color:var(--o)}
+.eng4 .ef{margin-top:.8em;padding-top:.7em;border-top:1px solid rgba(255,255,255,.14);font-size:.88em;color:#aab3c2}
+.pr4.hh.keep~.eng4{}
+.pr4.hh.keep .eng4{right:auto;left:0}
+
+.bgsel{position:absolute;top:10px;right:12px;z-index:60;display:flex;gap:6px;align-items:center;font:12px/1 sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 8px;border-radius:8px}.bgsel b{cursor:pointer;padding:4px 8px;border:1px solid #888;border-radius:5px;font-weight:600}.bgsel b.on{background:#ffd21f;color:#000;border-color:#ffd21f}
 </style></head><body>
 <div id="hd"><b>04 방법</b><span id="pg"></span></div>
 <div id="cap"></div>
@@ -777,7 +881,7 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
     <div class="c1x"><s>1</s><span><i class="c1b2">{</i></span></div>
     <div class="c1x"><s>2</s><span>  <i class="c1k">"id"</i><i class="c1b2">:</i> <i class="c1n">5</i><i class="c1b2">,</i></span></div>
     <div class="c1x"><s>3</s><span>  <i class="c1k">"name"</i><i class="c1b2">:</i> <i class="c1t">"Reallocated_Sector_Ct"</i><i class="c1b2">,</i></span></div>
-    <div class="c1x c1h"><s>4</s><span>  <i class="c1k">"raw"</i><i class="c1b2">:</i> <i class="c1b2">{</i> <i class="c1k">"value"</i><i class="c1b2">:</i> <em class="c1z"><u style="--a:18.4s">9384</u></em> <i class="c1b2">}</i></span></div>
+    <div class="c1x c1h"><s>4</s><span>  <i class="c1k">"raw"</i><i class="c1b2">:</i> <i class="c1b2">{</i> <i class="c1k">"value"</i><i class="c1b2">:</i> <em class="c1z"><u style="--a:11.2s">9384</u></em> <i class="c1b2">}</i></span></div>
     <div class="c1x"><s>5</s><span><i class="c1b2">}</i></span></div>
    </div>
   </div>
@@ -798,10 +902,10 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
  <div class="cd2" style="--i:2;--c:#ff7a2f"><code>smart_197_raw</code><b class="cu" data-to="13264" data-dp="0" data-d="5.2">0</b><span>대기 중 불량 칸</span></div></div></section>
 
 <section class="p p3v"><video class="vbg" src="video/rack-hall.mp4" muted loop playsinline preload="metadata"></video><i class="vshade"></i>
- <div class="w3"><div class="win term cron"><div class="bar"><i></i><i></i><i></i><span>crontab -e</span></div><div class="body" style="--st:.4s;--d0:.5s"><div class="ln dim"># 매주 월요일 03:00 전송</div><div class="ln"><span style="color:var(--y)">0 3 * * 1</span>  /opt/agent/send_smart.sh</div></div></div><div class="wheel"><svg viewBox="-260 -260 520 520"><circle class="wr" r="210"/><circle class="wr2" r="168"/>
-  <text class="wdl mon" x="0.0" y="-168.0">월</text><text class="wdl" x="131.3" y="-104.7">화</text><text class="wdl" x="163.8" y="37.4">수</text><text class="wdl" x="72.9" y="151.4">목</text><text class="wdl" x="-72.9" y="151.4">금</text><text class="wdl" x="-163.8" y="37.4">토</text><text class="wdl" x="-131.3" y="-104.7">일</text>
+ <div class="w3"><div class="win term cron"><div class="bar"><i></i><i></i><i></i><span>crontab -e</span></div><div class="body" style="--st:.4s;--d0:.5s"><div class="ln dim"># 매주 토요일 06:00 전송</div><div class="ln"><span style="color:var(--y)">0 6 * * 6</span>  /opt/agent/send_smart.sh</div></div></div><div class="wheel"><svg viewBox="-260 -260 520 520"><circle class="wr" r="210"/><circle class="wr2" r="168"/>
+  <text class="wdl mon" x="0.0" y="-168.0">토</text><text class="wdl" x="131.3" y="-104.7">일</text><text class="wdl" x="163.8" y="37.4">월</text><text class="wdl" x="72.9" y="151.4">화</text><text class="wdl" x="-72.9" y="151.4">수</text><text class="wdl" x="-163.8" y="37.4">목</text><text class="wdl" x="-131.3" y="-104.7">금</text>
   <g class="hand3"><circle cx="0" cy="-210" r="12"/></g><circle class="pls" cx="0" cy="-210" r="12"/>
-  <text class="wt1" y="-14" text-anchor="middle">매주 월요일</text><text class="wt2" y="48" text-anchor="middle">03:00</text></svg></div>
+  <text class="wt1" y="-14" text-anchor="middle">매주 토요일</text><text class="wt2" y="48" text-anchor="middle">06:00</text></svg></div>
   <div class="lane3"><i class="pk3"></i></div>
   <svg class="srv3" viewBox="0 0 160 200"><rect x="10" y="10" width="140" height="180" rx="12"/><g class="sl"><rect x="28" y="34" width="104" height="30" rx="5"/><rect x="28" y="78" width="104" height="30" rx="5"/><rect x="28" y="122" width="104" height="30" rx="5"/></g><circle cx="42" cy="49" r="4"/><circle cx="42" cy="93" r="4"/><circle cx="42" cy="137" r="4"/><text x="80" y="182" text-anchor="middle">중앙 서버</text></svg></div>
  <div class="wds"><div class="wd"><i></i><b>5/4</b></div><div class="wd"><i></i><b>5/11</b></div><div class="wd"><i></i><b>5/18</b></div><div class="wd"><i></i><b>5/25</b></div><div class="wd"><i></i><b>6/1</b></div><div class="wd"><i></i><b>6/8</b></div><div class="wd"><i></i><b>6/15</b></div><div class="wd"><i></i><b>6/22</b></div></div></section>
@@ -810,12 +914,12 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
  <g class="sv" style="--i:0"><rect x="40" y="60" width="150" height="52" rx="6"/><circle cx="62" cy="86" r="5"/><text x="80" y="91">서버 1</text><path class="ln" id="ln0" d="M190 86 C 330 86, 360 270, 470 270"/><circle class="dot" r="5"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite"><mpath href="#ln0"/></animateMotion></circle></g><g class="sv" style="--i:1"><rect x="40" y="136" width="150" height="52" rx="6"/><circle cx="62" cy="162" r="5"/><text x="80" y="167">서버 2</text><path class="ln" id="ln1" d="M190 162 C 330 162, 360 270, 470 270"/><circle class="dot" r="5"><animateMotion dur="2.6s" begin="0.35s" repeatCount="indefinite"><mpath href="#ln1"/></animateMotion></circle></g><g class="sv" style="--i:2"><rect x="40" y="212" width="150" height="52" rx="6"/><circle cx="62" cy="238" r="5"/><text x="80" y="243">서버 3</text><path class="ln" id="ln2" d="M190 238 C 330 238, 360 270, 470 270"/><circle class="dot" r="5"><animateMotion dur="2.6s" begin="0.70s" repeatCount="indefinite"><mpath href="#ln2"/></animateMotion></circle></g><g class="sv" style="--i:3"><rect x="40" y="288" width="150" height="52" rx="6"/><circle cx="62" cy="314" r="5"/><text x="80" y="319">서버 4</text><path class="ln" id="ln3" d="M190 314 C 330 314, 360 270, 470 270"/><circle class="dot" r="5"><animateMotion dur="2.6s" begin="1.05s" repeatCount="indefinite"><mpath href="#ln3"/></animateMotion></circle></g><g class="sv" style="--i:4"><rect x="40" y="364" width="150" height="52" rx="6"/><circle cx="62" cy="390" r="5"/><text x="80" y="395">서버 5</text><path class="ln" id="ln4" d="M190 390 C 330 390, 360 270, 470 270"/><circle class="dot" r="5"><animateMotion dur="2.6s" begin="1.40s" repeatCount="indefinite"><mpath href="#ln4"/></animateMotion></circle></g><g class="sv" style="--i:5"><rect x="40" y="440" width="150" height="52" rx="6"/><circle cx="62" cy="466" r="5"/><text x="80" y="471">서버 6</text><path class="ln" id="ln5" d="M190 466 C 330 466, 360 270, 470 270"/><circle class="dot" r="5"><animateMotion dur="2.6s" begin="1.75s" repeatCount="indefinite"><mpath href="#ln5"/></animateMotion></circle></g>
  <g class="api"><rect x="470" y="232" width="170" height="76" rx="10"/><text x="555" y="266" text-anchor="middle">API</text><text class="s" x="555" y="292" text-anchor="middle">POST /ingest</text></g>
  <path class="ln" id="pa" d="M640 270 L770 270"/><circle class="dot" r="5"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#pa"/></animateMotion></circle>
- <g class="db"><path d="M770 238 v64 a60 22 0 0 0 120 0 v-64"/><ellipse cx="830" cy="238" rx="60" ry="22"/><text x="830" y="350" text-anchor="middle">Postgres</text></g>
+ <g class="db"><path d="M770 238 v64 a60 22 0 0 0 120 0 v-64"/><ellipse cx="830" cy="238" rx="60" ry="22"/><text x="830" y="350" text-anchor="middle">SQLite</text></g>
  </svg><div class="win term logw"><div class="bar"><i></i><i></i><i></i><span>api · access log</span></div><div class="body" style="--st:.7s;--d0:1s"><div class="lg" style="--i:0"><span>POST /ingest</span> 200 &nbsp;ZL2JXWPR &nbsp;2024-06-22</div><div class="lg" style="--i:1"><span>POST /ingest</span> 200 &nbsp;ZL230M0M &nbsp;2024-06-22</div><div class="lg" style="--i:2"><span>POST /ingest</span> 200 &nbsp;ZL29ATBN &nbsp;2024-06-22</div><div class="lg" style="--i:3"><span>POST /ingest</span> 200 &nbsp;ZLW17WFY &nbsp;2024-06-22</div><div class="lg" style="--i:4"><span>POST /ingest</span> 200 &nbsp;ZHZ39HP6 &nbsp;2024-06-22</div><div class="lg" style="--i:5"><span>POST /ingest</span> 200 &nbsp;ZGG57V4B &nbsp;2024-06-22</div></div></div></div></section>
 
 <section class="p p5v"><video class="vbg" src="video/server-room-1080.mp4" muted loop playsinline preload="metadata"></video><i class="vshade"></i>
  <div class="row5v">
-  <div class="win dbt t5"><div class="bar"><i></i><i></i><i></i><span>postgres · smart_weekly</span></div><div class="body"><table><thead><tr><th>날짜</th><th>시리얼</th><th class="n">smart_5</th><th class="n">smart_187</th><th class="n">smart_197</th></tr></thead><tbody><tr style="--i:0"><td>06-08</td><td>ZL2JXWPR</td><td class="n">0</td><td class="n">10</td><td class="n">0</td></tr><tr style="--i:1"><td>06-15</td><td>ZL2JXWPR</td><td class="n">2,448</td><td class="n">11</td><td class="n">0</td></tr><tr style="--i:2"><td>06-22</td><td>ZL2JXWPR</td><td class="n">9,384</td><td class="n">640</td><td class="n">13,264</td></tr><tr style="--i:3"><td>06-22</td><td>ZL230M0M</td><td class="n">176</td><td class="n">2,169</td><td class="n">480</td></tr><tr style="--i:4"><td>06-22</td><td>ZL29ATBN</td><td class="n">4,512</td><td class="n">22</td><td class="n">368</td></tr><tr style="--i:5"><td>06-22</td><td>ZLW17WFY</td><td class="n">0</td><td class="n">41</td><td class="n">9,280</td></tr></tbody></table></div></div>
+  <div class="win dbt t5"><div class="bar"><i></i><i></i><i></i><span>sqlite · smart_weekly</span></div><div class="body"><table><thead><tr><th>날짜</th><th>시리얼</th><th class="n">smart_5</th><th class="n">smart_187</th><th class="n">smart_197</th></tr></thead><tbody><tr style="--i:0"><td>06-08</td><td>ZL2JXWPR</td><td class="n">0</td><td class="n">10</td><td class="n">0</td></tr><tr style="--i:1"><td>06-15</td><td>ZL2JXWPR</td><td class="n">2,448</td><td class="n">11</td><td class="n">0</td></tr><tr style="--i:2"><td>06-22</td><td>ZL2JXWPR</td><td class="n">9,384</td><td class="n">640</td><td class="n">13,264</td></tr><tr style="--i:3"><td>06-22</td><td>ZL230M0M</td><td class="n">176</td><td class="n">2,169</td><td class="n">480</td></tr><tr style="--i:4"><td>06-22</td><td>ZL29ATBN</td><td class="n">4,512</td><td class="n">22</td><td class="n">368</td></tr><tr style="--i:5"><td>06-22</td><td>ZLW17WFY</td><td class="n">0</td><td class="n">41</td><td class="n">9,280</td></tr></tbody></table></div></div>
   <div class="arr"><i></i></div>
   <div class="win c5"><div class="bar"><i></i><i></i><i></i><span>ZL2JXWPR · 3주 추이</span></div><div class="body"><svg viewBox="0 0 660 400" class="chart"><line class="gl" x1="60" x2="620" y1="330" y2="330"/><text class="gt" x="50" y="335" text-anchor="end">0</text><line class="gl" x1="60" x2="620" y1="234" y2="234"/><text class="gt" x="50" y="239" text-anchor="end">5,000</text><line class="gl" x1="60" x2="620" y1="137" y2="137"/><text class="gt" x="50" y="142" text-anchor="end">10,000</text><text class="gt" x="90" y="372" text-anchor="middle">06-08</text><text class="gt" x="330" y="372" text-anchor="middle">06-15</text><text class="gt" x="570" y="372" text-anchor="middle">06-22</text><path class="cl" d="M90 330 L330 283 L570 149" pathLength="1" stroke="#ffffff" style="--d:1.4s"/><circle class="cp" cx="90" cy="330" r="7" fill="#ffffff" style="--d:1.7999999999999998s"/><circle class="cp" cx="330" cy="283" r="7" fill="#ffffff" style="--d:2.15s"/><circle class="cp" cx="570" cy="149" r="7" fill="#ffffff" style="--d:2.5s"/><text class="cv" x="558" y="183" text-anchor="end" fill="#ffffff" style="--d:3.6s">smart_5 9,384</text><path class="cl" d="M90 330 L330 330 L570 318" pathLength="1" stroke="#ffd21f" style="--d:1.9s"/><circle class="cp" cx="90" cy="330" r="7" fill="#ffd21f" style="--d:2.3s"/><circle class="cp" cx="330" cy="330" r="7" fill="#ffd21f" style="--d:2.65s"/><circle class="cp" cx="570" cy="318" r="7" fill="#ffd21f" style="--d:3.0s"/><text class="cv" x="558" y="302" text-anchor="end" fill="#ffd21f" style="--d:3.9s">smart_187 640</text><path class="cl" d="M90 330 L330 330 L570 74" pathLength="1" stroke="#ff7a2f" style="--d:2.4s"/><circle class="cp" cx="90" cy="330" r="7" fill="#ff7a2f" style="--d:2.8s"/><circle class="cp" cx="330" cy="330" r="7" fill="#ff7a2f" style="--d:3.15s"/><circle class="cp" cx="570" cy="74" r="7" fill="#ff7a2f" style="--d:3.5s"/><text class="cv" x="558" y="58" text-anchor="end" fill="#ff7a2f" style="--d:4.2s">smart_197 13,264</text></svg></div></div>
  </div></section>
@@ -877,7 +981,7 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
 
 <section class="p p12"><div class="bgimg" style="background-image:url(img04/desk-approve.png);filter:blur(4px);opacity:.5"></div><i></i>
  <div class="row12"><div class="chip12 rv" style="--d:.3s"><b>승인됨 ✓</b><span>ZL2JXWPR</span></div><div class="arr" style="width:7vw"><i></i></div>
-  <div class="phone"><i class="pr r1"></i><i class="pr r2"></i><div class="scr"><div class="lk">월요일</div>
+  <div class="phone"><i class="pr r1"></i><i class="pr r2"></i><div class="scr"><div class="lk">토요일</div>
    <div class="nb" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd21f" stroke-width="1.8" stroke-linecap="round"><path d="M6 17V11a6 6 0 1 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><div><b>점검 승인됨 · ZL2JXWPR</b><span>담당자에게 알림</span></div></div>
    <div class="nb" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg><div><b>점검 요청서 메일 발송</b><span>메일</span></div></div></div></div><div class="note12 rv" style="--d:3.6s">알림 방식은<br>고객사 도구에<br>맞춥니다</div></div></section>
 
@@ -888,8 +992,8 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
    <circle r="6" fill="#fff"><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#pp13"/></animateMotion></circle>
    <circle r="6" fill="#ffd21f"><animateMotion dur="1.4s" begin="1.75s" repeatCount="indefinite"><mpath href="#pp13"/></animateMotion></circle>
    <circle r="6" fill="#ff7a2f"><animateMotion dur="1.4s" begin="2.1s" repeatCount="indefinite"><mpath href="#pp13"/></animateMotion></circle></svg>
-  <svg class="db13" viewBox="0 0 200 252"><path class="cy" d="M20 50 v130 a80 30 0 0 0 160 0 v-130"/><path class="cy" d="M20 95 a80 30 0 0 0 160 0"/><path class="cy" d="M20 140 a80 30 0 0 0 160 0"/><ellipse class="cy" cx="100" cy="50" rx="80" ry="30"/><ellipse class="fl13" cx="100" cy="50" rx="80" ry="30"/><text x="100" y="246" text-anchor="middle">Postgres</text></svg></div>
-  <div class="win dbt tb13"><div class="bar"><i></i><i></i><i></i><span>postgres · checks</span></div><div class="body"><table><thead><tr><th>id</th><th>payload</th></tr></thead><tbody><tr class="new" style="--i:3.2"><td>ZL2JXWPR</td><td>{"id": "ZL2JXWPR", "memo": "점검 승인"}</td></tr></tbody></table></div></div></div></section>
+  <svg class="db13" viewBox="0 0 200 252"><path class="cy" d="M20 50 v130 a80 30 0 0 0 160 0 v-130"/><path class="cy" d="M20 95 a80 30 0 0 0 160 0"/><path class="cy" d="M20 140 a80 30 0 0 0 160 0"/><ellipse class="cy" cx="100" cy="50" rx="80" ry="30"/><ellipse class="fl13" cx="100" cy="50" rx="80" ry="30"/><text x="100" y="246" text-anchor="middle">SQLite</text></svg></div>
+  <div class="win dbt tb13"><div class="bar"><i></i><i></i><i></i><span>sqlite · checks</span></div><div class="body"><table><thead><tr><th>id</th><th>payload</th></tr></thead><tbody><tr class="new" style="--i:3.2"><td>ZL2JXWPR</td><td>{"id": "ZL2JXWPR", "memo": "점검 승인"}</td></tr></tbody></table></div></div></div></section>
 
 <section class="p p14"><div class="aur"><i></i><i></i></div>
  <div class="c14"><div class="win term dk t14"><div class="bar"><i></i><i></i><i></i><span>~/proto_disk</span></div>
@@ -899,7 +1003,7 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
    <div class="ln ok" style="--i:2"> <i>✔</i> Container proto_disk-api-1   Started</div>
    <div class="ln ok" style="--i:3"> <i>✔</i> Container proto_disk-web-1   Started</div></div></div>
   <div class="row14">
-   <div class="ct" style="--i:0;--c:#ffffff"><b>db</b><span>Postgres</span><em>Healthy</em></div><div class="arr"><i></i></div>
+   <div class="ct" style="--i:0;--c:#ffffff"><b>db</b><span>SQLite</span><em>Healthy</em></div><div class="arr"><i></i></div>
    <div class="ct" style="--i:1;--c:#ffd21f"><b>api</b><span>:8000</span><em>Started</em></div><div class="arr"><i></i></div>
    <div class="ct" style="--i:2;--c:#ff7a2f"><b>web</b><span>:3000</span><em>Started</em></div><div class="arr"><i></i></div>
    <div class="win bw"><div class="bar"><i></i><i></i><i></i><span>localhost:3000</span></div><div class="body"><div class="mb"><s style="--w:72%;--d:4.6s"></s></div><div class="mb"><s style="--w:53%;--d:4.8s"></s></div><div class="mb"><s style="--w:50%;--d:5s"></s></div></div></div></div></div></section>
@@ -909,7 +1013,7 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
 
 <section class="p p16"><div class="aur"><i></i><i></i></div>
  <svg class="sv16" viewBox="0 0 1160 420">
-  <g class="srcA"><rect x="0" y="30" width="330" height="130" rx="16"/><g transform="translate(26 62)" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="0" y="0" width="64" height="64" rx="6"/><path d="M0 16h64M0 48h64M16 0v64M48 0v64"/></g><text class="t1" x="106" y="84">예행 · Backblaze 기록</text><text class="t2" x="106" y="112">날짜별로 흘려 넣음</text><text class="t3" x="106" y="138">analysis/replay.py</text></g>
+  <g class="srcA"><rect x="0" y="30" width="330" height="130" rx="16"/><g transform="translate(26 62)" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="0" y="0" width="64" height="64" rx="6"/><path d="M0 16h64M0 48h64M16 0v64M48 0v64"/></g><text class="t1" x="106" y="84">예행 · 과거 기록</text><text class="t2" x="106" y="112">날짜별로 흘려 넣음</text><text class="t3" x="106" y="138">analysis/replay.py</text></g>
   <g class="srcB"><rect x="0" y="260" width="330" height="130" rx="16"/><g transform="translate(26 292)" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="0" width="60" height="64" rx="6"/><path d="M2 21h60M2 42h60"/><circle cx="14" cy="10" r="2" fill="currentColor"/><circle cx="14" cy="31" r="2" fill="currentColor"/><circle cx="14" cy="52" r="2" fill="currentColor"/></g><text class="t1" x="106" y="314">도입 · 서버 에이전트</text><text class="t2" x="106" y="342">매주 전송</text><text class="t3" x="106" y="368">smartctl -j -A</text></g>
   <path class="pa" id="pa16" d="M330 95 C 400 95, 390 210, 470 210"/><path class="pb" id="pb16" d="M330 325 C 400 325, 390 210, 470 210"/>
   <circle class="da" r="6"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#pa16"/></animateMotion></circle><circle class="db" r="6"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#pb16"/></animateMotion></circle>
@@ -923,7 +1027,7 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
 </div>
 <script>
 var EMB=window.parent!==window;if(EMB)document.documentElement.classList.add('emb');
-var HOOK={};var STEPS=[["읽기", ""], ["읽기", "나온 건 숫자 열 개와 온도입니다"], ["읽기", "매주 자동으로 읽습니다"], ["읽기", "서버들이 중앙 서버로 보냅니다"], ["읽기", "날짜와 함께 쌓입니다"], ["모델", "학습은 과거, 시험은 가장 뒤 한 주"], ["모델", "같은 1% 점검, 단순 규칙의 두 배"], ["모델", "디스크마다 고장 확률을 매깁니다"], ["자동화", "확률이 높은 디스크를 경고로 띄웁니다"], ["자동화", "경고마다 이유와 점검 요청서를 씁니다"], ["자동화", "담당자가 사람 눈으로 승인합니다"], ["자동화", "승인되면 알림이 나갑니다"], ["자동화", "누가 무엇을 승인했는지 기록이 남습니다"], ["배포", "명령 한 줄로 전체가 뜹니다"], ["배포", "경고 하나가 처음부터 기록까지 흐릅니다"], ["배포", "고객사 장비가 달라도 입구만 바꿉니다"]],TAGS={},N=16,idx=0,last=0,timers=[];
+var HOOK={};var STEPS=[["읽기", ""], ["읽기", "나온 건 숫자 열 개와 온도입니다"], ["읽기", "매주 자동으로 읽습니다"], ["읽기", "서버들이 중앙 서버로 보냅니다"], ["읽기", "날짜와 함께 쌓입니다"], ["모델", "학습은 과거, 시험은 가장 뒤 한 주"], ["모델", "같은 1% 점검, 단순 규칙의 두 배"], ["모델", "디스크마다 위험 점수를 매깁니다"], ["자동화", "점수가 높은 디스크를 점검 대상으로 띄웁니다"], ["자동화", "경고마다 이유와 점검 요청서를 씁니다"], ["자동화", "담당자가 사람 눈으로 승인합니다"], ["자동화", "승인되면 알림이 나갑니다"], ["자동화", "누가 무엇을 승인했는지 기록이 남습니다"], ["배포", "매주 정해진 때, 사람 없이 한 바퀴가 돕니다"], ["배포", "경고 하나가 처음부터 기록까지 흐릅니다"], ["배포", "고객사 장비가 달라도 입구만 바꿉니다"]],TAGS={},N=16,idx=0,last=0,timers=[];
 var strip=document.getElementById('strip'),panels=[].slice.call(strip.querySelectorAll('.p')),cap=document.getElementById('cap'),pg=document.getElementById('pg'),dots=document.getElementById('dots');
 function ramp(t){var a=[255,255,255],b=[255,210,31],c=[255,122,47],u,f,g;if(t<.4){u=t/.4;f=a;g=b}else{u=(t-.4)/.6;f=b;g=c}return 'rgb('+f.map(function(v,i){return Math.round(v+(g[i]-v)*u)}).join(',')+')'}
 for(var i=0;i<N;i++){var d=document.createElement('i');d.style.setProperty('--c',ramp(i/(N-1)));dots.appendChild(d)}
@@ -941,7 +1045,7 @@ function activate(n,instant){
  if(p.classList.contains('p8')){var rows=[].slice.call(p.querySelectorAll('.rk')),perm=[4,0,6,2,5,1,3],hh=rows[0].offsetHeight;
   rows.forEach(function(r,i){r.style.transition='none';r.style.translate='0 '+((perm[i]-i)*hh)+'px'});
   timers.push(setTimeout(function(){rows.forEach(function(r){r.style.transition='translate 1.1s cubic-bezier(.65,0,.25,1)';r.style.translate='0 0'})},2000))}
- var chip=p.querySelector('.run em');if(chip){var TX=['13,264','→ 200','저장됨','72.08%','경고','승인됨','기록됨'],TM=[200,1030,1860,2690,3520,4350,5180];
+ var chip=p.querySelector('.run em');if(chip){var TX=window.LIVE_TX||['13,264','→ 200','저장됨','72.08%','경고','승인됨','기록됨'],TM=[200,1030,1860,2690,3520,4350,5180];
   var lp=function(){TX.forEach(function(t,i){timers.push(setTimeout(function(){chip.textContent=t},TM[i]))})};
   timers.push(setTimeout(function(){lp();timers.push(setInterval(lp,6400))},1600))}
  panels.forEach(function(q,i){[].forEach.call(q.querySelectorAll('video'),function(v){if(i===n){v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})});
@@ -1063,6 +1167,115 @@ function makeGlitch(wrap,logo,mode){
   }
 
 var G1=makeGlitch(document.querySelector('.p1v .kick1 .kt'),document.querySelector('.p1v .kick1 .kt'),'kick');
+
+/* ===== 4-2~4-16 머리 블록 만들기 ===== */
+var HX={
+ 1:['상태.','디스크는 <em>이미</em> 자기 상태를 적어 두고 있습니다',['온도·불량 칸·읽기 오류가 디스크 안에 기록됩니다.','프로그램이 그 기록을 가져옵니다.'],'a'],
+ 2:['예약.','정해진 시각에 <em>알아서</em> 시작합니다',['토요일 새벽 6시가 되면 스스로 시작합니다.','사람이 버튼을 누르지 않습니다.'],'a'],
+ 3:['보내기.','서버들이 <em>중앙 서버</em>로 알아서 보냅니다',['서버 6대가 숫자를 한곳으로 보냅니다.','받았다는 답(200)이 오면 끝납니다.'],'a'],
+ 4:['쌓기.','받은 기록이 <em>날짜별</em>로 쌓입니다',['숫자가 매주 한 줄씩 쌓입니다.','지난주와 바로 비교합니다.'],'a'],
+ 5:['학습.','<em>과거</em>로 배우고 마지막 한 주로 시험합니다',['지난 기록으로 고장 징조를 배웁니다.','마지막 한 주는 시험에만 씁니다.'],'a'],
+ 6:['비교.','같은 점검 수로 <em>두 배</em> 더 찾습니다',['점검 1%로 단순 규칙은 792건 중 238건.','프로그램은 같은 조건에서 502건입니다.'],'a'],
+ 7:['점수.','디스크마다 <em>위험 점수</em>를 매깁니다',['500대를 한꺼번에 채점합니다.','위험한 순서로 줄을 세웁니다.'],'a'],
+ 8:['점검.','점검할 디스크를 <em>대신 골라</em> 올립니다',['점수 높은 디스크를 점검 대상으로 올립니다.','왜 골랐는지 이유도 적습니다.'],'a'],
+ 9:['설명.','경고마다 <em>점검 요청서</em>를 자동으로 씁니다',['이유와 근거를 담은 요청서를 씁니다.','교체 지시가 아닌 점검 요청입니다.'],'a'],
+ 10:['승인.','마지막 결정은 <em>사람</em>이 합니다',['요청서를 본 담당자가 승인합니다.','사람이 하는 일은 버튼 한 번입니다.'],'h'],
+ 11:['알림.','승인하면 <em>알림</em>이 자동으로 나갑니다',['승인하면 알림이 자동으로 만들어집니다.','알림 주소만 넣으면 메신저로 갑니다.'],'a'],
+ 12:['기록.','누가 무엇을 승인했는지 <em>저절로</em> 남습니다',['점수와 승인이 모두 기록으로 쌓입니다.','누가 언제 눌렀는지 찾아봅니다.'],'a'],
+ 13:['반복.','이 모든 과정이 <em>매주 한 바퀴</em> 돕니다',['읽기부터 요청서까지 사람 없이 돕니다.','다음 주에도 같은 순서로 돕니다.'],'a'],
+ 14:['한눈에.','경고 하나의 <em>전체 여정</em>입니다',['읽기·보내기·쌓기·점수·점검·승인·기록.','사람 손이 가는 곳은 승인 하나뿐입니다.'],'a'],
+ 15:['확장.','고객사가 달라도 <em>입구</em>만 바꾸면 됩니다',['예행에서는 과거 기록을 흘려 넣었습니다.','도입하면 고객사 서버가 같은 입구로 보냅니다.'],'']
+};
+var HXG={};
+var HXSTK={1:1,2:1,3:1,4:1,5:1,7:1,8:1,9:1,13:1,14:1,15:1};
+panels.forEach(function(p,i){
+ var h=HX[i]; if(!h)return;
+ var kids=[].slice.call(p.children).filter(function(e){return !(e.matches('video.vbg,.vshade,.hud,.bgimg')||(e.previousElementSibling&&e.previousElementSibling.classList.contains('bgimg')&&e.tagName==='I'))});
+ var cs=getComputedStyle(p);
+ var g=document.createElement('div');g.className='hxg'+(HXSTK[i]?' stk':'');
+ var l=document.createElement('div');l.className='hxl';
+ l.innerHTML='<p class="kick1 rv" style="--d:.1s"><span class="kt" data-t="'+h[0]+'">'+h[0]+'</span></p><h2 class="h1 rv" style="--d:.3s">'+h[1]+'</h2><div class="hxr"><ol class="ls1">'+h[2].map(function(t){return '<li class="rv" style="--d:.8s"><span>'+t+'</span></li>'}).join('')+'</ol>'+(h[3]==='a'?'<p class="chip4 rv" style="--d:1.2s"><i class="tg"></i><b>자동</b> 실행</p>':h[3]==='h'?'<p class="chip4 hum rv" style="--d:1.2s"><i class="tg"></i><b>사람</b>이 승인</p>':'')+'</div>';
+ var r=document.createElement('div');r.className='pr4';
+ var n=document.createElement('div');n.className='in4';
+ n.style.display='flex';n.style.flexDirection=cs.flexDirection;n.style.gap=cs.gap==='normal'?'0':cs.gap;n.style.alignItems=cs.alignItems;n.style.justifyContent=cs.justifyContent;n.style.flexWrap=cs.flexWrap;
+ kids.forEach(function(k){n.appendChild(k)});
+ r.appendChild(n);g.appendChild(l);g.appendChild(r);p.appendChild(g);p.classList.add('hx');
+ [].slice.call(p.querySelectorAll(':scope>video.vbg,:scope>.vshade,:scope>.bgimg')).forEach(function(e){if(e.classList.contains('bgimg')&&e.nextElementSibling&&e.nextElementSibling.tagName==='I')e.nextElementSibling.remove();e.remove()});
+ var BGP={"2": ["p49809", "p4733", "p197486"], "3": ["p1844", "p28975", "p66810"], "4": ["p14900", "p12716", "p2151"], "5": ["p23008", "p23759", "p141056"], "6": ["p1310", "p69625", "p215475"], "7": ["p204306", "p122881", "p31251"], "8": ["p81241", "x6450803", "p197489"], "9": ["p12543", "p40813", "x4941455"], "10": ["p107240", "p8256", "p107243"], "11": ["p8252", "p69952", "p1035"], "12": ["p202987", "p107425", "p86866"], "13": ["p846", "p49375", "p111281"], "14": ["p88921", "p88223", "p3639"], "15": ["p91744", "p220942", "p21985"], "16": ["p3593", "p1383", "p36510"]};var bv=document.createElement('video');bv.className='vbg';bv.src='video/bg/'+BGP[i+1][0]+'.mp4';var BRI={"p49809":0.16,"p1035":0.27,"p107240":0.6,"p107243":0.47,"p107425":0.28,"p111281":0.74,"p122881":0.35,"p12543":0.25,"p12716":0.69,"p1310":0.25,"p1383":0.31,"p141056":0.36,"p14900":0.7,"p18241":0.3,"p1844":0.26,"p192281":0.3,"p197486":0.21,"p197489":0.27,"p202987":0.47,"p204306":0.77,"p2151":0.56,"p215475":0.24,"p21985":1.0,"p220942":0.4,"p22609":0.3,"p23008":0.26,"p23759":0.64,"p28975":0.21,"p289855":0.2,"p31251":1.0,"p34608":0.2,"p3593":0.27,"p3639":0.27,"p36510":0.41,"p40813":0.33,"p4733":0.87,"p49375":0.47,"p58013":0.41,"p59291":0.31,"p66810":0.35,"p69625":0.26,"p69952":0.25,"p81241":0.3,"p8252":0.2,"p8256":0.24,"p846":0.28,"p86866":0.43,"p88223":0.26,"p88921":0.36,"p91744":0.4,"x4941455":0.48,"x6450803":0.31};function setBri(k){bv.style.setProperty('filter','brightness('+BRI[k]+') saturate(.85)','important')}setBri(BGP[i+1][0]);bv.muted=true;bv.loop=true;bv.playsInline=true;bv.preload="metadata";bv.setAttribute('aria-hidden','true');
+ var sel=document.createElement('div');sel.className='bgsel';sel.innerHTML='배경 '+BGP[i+1].map(function(k,n){return '<b data-k="'+k+'">'+(n+1)+'</b>'}).join('');sel.addEventListener('click',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k)return;bv.src='video/bg/'+k+'.mp4';setBri(k);bv.play().catch(function(){});[].forEach.call(sel.querySelectorAll('b'),function(x){x.classList.toggle('on',x===e.target)})});sel.firstChild&&sel.querySelector('b').classList.add('on');p.appendChild(sel);
+ var bs=document.createElement('i');bs.className='vshade';p.insertBefore(bs,p.firstChild);p.insertBefore(bv,p.firstChild);
+ HXG[i]=makeGlitch(l.querySelector('.kt'),l.querySelector('.kt'),'kick');
+ 
+});
+function hxFit(){panels.forEach(function(p,i){var r=p.querySelector('.pr4'),n=p.querySelector('.in4');if(!r||!n)return;
+ if(r.classList.contains('keep')){n.style.transform='none';var kw=n.offsetWidth,kh=n.offsetHeight;if(kw&&kh){n.style.transform='scale('+Math.min(1,r.clientWidth*.54/kw,r.clientHeight*.66/kh).toFixed(3)+')'}return}
+ n.style.transform='translate(-50%,-50%)';var w=n.offsetWidth,h=n.offsetHeight,aw=r.clientWidth,ah=r.clientHeight;if(!w||!h||!aw||!ah)return;
+ var sc=Math.min(1,aw/w,ah/h);n.style.transform='translate(-50%,-50%) scale('+sc.toFixed(3)+')';n.dataset.sc=sc.toFixed(2)})}
+addEventListener('resize',hxFit);setTimeout(hxFit,300);setTimeout(hxFit,1500);setTimeout(hxFit,4000);
+/* ===== 관제 띠(자동 6단계·사람 1단계)와 실행 로그 ===== */
+var STEPN=[['읽기','자동'],['보내기','자동'],['쌓기','자동'],['점수','자동'],['점검 요청','자동'],['승인','사람'],['기록','자동']];
+var STEPMAP=[0,0,0,1,2,3,3,3,4,4,5,5,6,-1,-1,-1];
+var conEl=document.createElement('div');conEl.id='con';
+conEl.innerHTML='<div class="st"><i class="led"></i><b>Fiexr 자동 점검 시스템</b><span>가동 중</span><span id="conS"></span></div><ol>'+STEPN.map(function(t,i){return '<li data-s="'+i+'"'+(t[1]==='사람'?' class="hu"':'')+'><i></i>'+t[0]+'<small>'+t[1]+'</small></li>'}).join('')+'</ol>';
+document.body.appendChild(conEl);
+var tickEl=document.createElement('div');tickEl.id='tick';document.body.appendChild(tickEl);
+function nfk(v){return (+v).toLocaleString('en-US')}
+function liveLines(){var S=window.LIVE_SNAPSHOT||{},j=(S.jobs&&S.jobs[S.jobs.length-1])||{},ig=j.ingest||{},sc=j.score||{},rq=j.requests||{};
+ return ['읽기 완료 · 파일 '+nfk(ig.files||2)+'개 · 기록 '+nfk(ig.records||1147)+'줄','보내기 완료 · 서버가 받았다고 답함(200)','쌓기 완료 · 날짜별 표 '+nfk(ig.monitor_rows||474)+'줄 갱신','점수 계산 완료 · '+nfk(sc.devices||S.n||1146)+'대','점검 요청서 '+nfk(rq.created||12)+'건 작성 · 대상 '+nfk(sc.flagged||12)+'대','승인 대기 · 사람의 확인을 기다림','기록 저장 · 누가·언제·무엇을']}
+var tickT=0,tickIv=null;
+function conSet(n){var st=STEPMAP[n];[].forEach.call(conEl.querySelectorAll('li'),function(li,i){li.classList.toggle('done',st<0||i<st);li.classList.toggle('cur',st>=0&&i===st)});
+ var S=window.LIVE_SNAPSHOT||{},j=(S.jobs&&S.jobs[S.jobs.length-1])||{},sc=j.score||{};
+ var ig=j.ingest||{},rq=j.requests||{};document.getElementById('conS').innerHTML='<span>읽은 기록 <b class="cu" data-to="'+(ig.records||1147)+'" data-dp="0" data-d="0.1">0</b>줄</span><span>점수 낸 디스크 <b class="cu" data-to="'+(sc.devices||S.n||1146)+'" data-dp="0" data-d="0.4">0</b>대</span><span>점검 요청서 <b class="cu" data-to="'+(rq.created||12)+'" data-dp="0" data-d="0.7">0</b>건</span><span>사람이 한 일 <b>승인 1번</b></span>';[].forEach.call(conEl.querySelectorAll('.cu'),countUp);
+ clearInterval(tickIv);tickT=0;var L=liveLines(),k=Math.max(0,st);
+ function put(){var t=tickT++,m=('0'+Math.floor(t*2.4/60)).slice(-2),sec=('0'+Math.floor(t*2.4%60)).slice(-2),idx=(k+t)%L.length;
+  tickEl.innerHTML='<span><i>+'+m+':'+sec+'</i> <b>'+STEPN[idx][0]+'</b> · '+L[idx]+'</span>'}
+ put();tickIv=setInterval(put,2400);
+ clearInterval(conEl._cy);
+ if(st<0){var c=0;conEl._cy=setInterval(function(){[].forEach.call(conEl.querySelectorAll('li'),function(li,i){li.classList.toggle('cur',i===c%7);li.classList.toggle('done',i!==c%7)});c++},1100)}}
+/* ===== 보스급 히어로(hero/sNN/index.html)를 장면 오른쪽에 크게 ===== */
+/* ===== 엔진 패널: 이 장면에서 프로그램 안쪽이 하는 일(실제 코드 흐름 기준)을 한 단계씩 돌려 보여 줌 ===== */
+var ENG={
+ 1:['디스크 상태 수집기','smartctl',[['디스크 찾는 중','6대'],['상태표 읽는 중','20여 항목'],['고장 신호 숫자 고르는 중','3개'],['온도 함께 적는 중','41℃']]],
+ 2:['일정 관리자','crontab',[['일정 확인 — 토 06:00',''],['수집기 깨우는 중',''],['서버 6대 차례로 실행','6/6'],['실행 기록 남기는 중','']]],
+ 3:['전송기','POST /records',[['서버 6대 연결','6/6'],['형식 검사','장비·날짜·숫자'],['중복 기록 걸러내기','0건'],['저장소에 기록 → 200','{rec}줄']]],
+ 4:['저장소','DB',[['날짜별 표에 한 줄 추가','{rec}줄'],['지난주와 차이 계산','1주·4주'],['점수용 표 갱신','{rows}줄'],['색인 정리','']]],
+ 5:['학습 엔진','features.py · train.py',[['기록 정렬 — 디스크·날짜순',''],['고장 뒤 기록 빼기',''],['정답표 붙이기 — 7일 안 고장','1/0'],['건강한 5%에 가중치 20',''],['시간 순서로 학습·시험 나누기',''],['모델 학습','LightGBM']]],
+ 6:['비교기','check_calibration.py',[['단순 규칙 적용 — 고장 5번 칸',''],['모델 점수 적용',''],['점검 수 1%로 맞추기',''],['찾은 고장 세기','238 : 502']]],
+ 7:['점수 엔진','pipeline.py',[['메모리 확인 (4GiB 이상)','통과'],['변화량 특징 계산','{n}대'],['모델 적용','{n}대'],['위험 점수 정렬',''],['상위 {fl}대 표시','']]],
+ 8:['점검 대상 선정기','export_disks.py',[['상위 1% 경계 계산',''],['이유 후보 고르기','대기·오프라인·재할당'],['점검 대상 확정','{fl}대']]],
+ 9:['요청서 작성기','export_story.py',[['근거 숫자 모으기',''],['전체 중 위치 비교','상위 1%'],['문장 조립','규칙'],['요청서 저장','{req}건']]],
+ 10:['승인 관문','사람이 누르는 단계',[['승인 대기','{req}건'],['담당자 확인 중',''],['승인 → 상태 변경',''],['알림 요청 만들기','']],1],
+ 11:['알림기','webhook',[['승인 감지',''],['알림 문구 만들기',''],['메신저·메일로 전달','2채널'],['전달 기록 남기기','']]],
+ 12:['기록기','GET /events',[['이벤트 만들기 — 누가·언제·무엇',''],['저장소에 쓰기',''],['언제든 조회','GET /events']]],
+ 13:['가동 총괄','docker compose',[['저장소·서비스·분석 켜기','3개'],['입력 파일 확인','{files}개'],['점수 계산','{n}대'],['요청서 만들기','{req}건'],['감시 점검','경고 0건']]],
+ 14:['일곱 단계 연결','읽기 → 기록',[['읽기 → 보내기',''],['보내기 → 쌓기',''],['쌓기 → 점수',''],['점수 → 점검',''],['점검 → 승인',''],['승인 → 기록','']]],
+ 15:['입구 어댑터','POST /records',[['예행: 과거 기록 날짜별 재생',''],['도입: 서버 에이전트 전송',''],['같은 입구로 합류',''],['이후 단계는 그대로','']]]
+};
+function engFill(t){var S=window.LIVE_SNAPSHOT||{},j=(S.jobs&&S.jobs[S.jobs.length-1])||{},ig=j.ingest||{},sc=j.score||{},rq=j.requests||{};
+ return t.replace('{n}',nfk(sc.devices||S.n||1146)).replace('{fl}',nfk(sc.flagged||12)).replace('{rec}',nfk(ig.records||1147)).replace('{rows}',nfk(ig.monitor_rows||474)).replace('{req}',nfk(rq.created||12)).replace('{files}',nfk(ig.files||2))}
+panels.forEach(function(p,i){var e=ENG[i],r=p.querySelector('.pr4');if(!e||!r)return;
+ var d=document.createElement('div');d.className='eng4'+(e[3]?' hum':'');
+ d.innerHTML='<div class="eh"><i class="led"></i><b>'+e[0]+'</b><span>'+e[1]+'</span></div>'+e[2].map(function(st){return '<div class="er"><span class="el">'+engFill(st[0])+'</span><span class="bar"><s></s></span><span class="ev">'+engFill(st[1])+'</span><span class="ek">✓</span></div>'}).join('')+'<div class="ef">'+(e[3]?'사람이 확인하는 단계':'자동 실행 중 · 사람 손 0번')+'</div>';
+ r.appendChild(d)});
+function engRun(n){var p=panels[n],d=p&&p.querySelector('.eng4');if(!d)return;var rows=[].slice.call(d.querySelectorAll('.er')),STEP=1300;
+ function once(){rows.forEach(function(r){r.classList.remove('run','dn')});
+  rows.forEach(function(r,k){timers.push(setTimeout(function(){r.classList.add('run')},400+k*STEP));timers.push(setTimeout(function(){r.classList.remove('run');r.classList.add('dn')},400+k*STEP+1150))});
+  timers.push(setTimeout(once,400+rows.length*STEP+2200))}
+ once()}
+var STORY={
+ 1:['디스크에 묻기','숫자 받기','골라 쓰기'],2:['시각 도착','자동 시작','디스크 읽기'],3:['서버 6대','중앙 서버','저장소'],
+ 4:['새 기록','날짜 붙이기','표에 쌓기'],5:['과거 읽기','패턴 배우기','마지막 주 시험'],6:['점검 1% 열기','고장 세기','비교하기'],
+ 7:['500대 채점','점수 매기기','순위 세우기'],8:['높은 점수 순','대상 정하기','이유 적기'],9:['근거 모으기','문장 쓰기','요청서 완성'],
+ 10:['요청서 도착','사람이 확인','승인 버튼'],11:['승인 기록','알림 만들기','메신저 전달'],12:['점수·승인','기록 저장','언제든 조회'],
+ 13:['읽기','점수·요청서','감시·결과'],14:['읽기부터 기록까지','일곱 단계','사람은 승인만'],15:['입구 연결','같은 길','같은 결과']
+};
+panels.forEach(function(p,i){var st=STORY[i],hr=p.querySelector('.hxr');if(!st||!hr)return;
+ if(0)hr.insertAdjacentHTML('beforeend','<div class="stp4 rv" style="--d:1.6s">'+st.map(function(t,k){return '<span style="animation-delay:'+(k*2.4)+'s">'+t+'</span>'}).join('')+'</div>');
+ if(HXSTK[i])p.classList.add('stkp')});
+function heroSync(n){panels.forEach(function(p,i){var f=p.querySelector(':scope>iframe.hero4');if(!f)return;
+ if(i===n){if(!f.getAttribute('src'))f.setAttribute('src',f.dataset.src);var go=function(){try{f.contentWindow.postMessage({k:'enter'},'*')}catch(e){}};f.addEventListener('load',go,{once:true});go()}
+ else{try{f.contentWindow&&f.contentWindow.postMessage({k:'leave'},'*')}catch(e){}if(Math.abs(i-n)>1&&f.getAttribute('src'))f.removeAttribute('src')}})}
+var _act0=activate;activate=function(n,instant){document.body.classList.toggle('hxon',n>0);var r=_act0(n,instant);if(n>0)conSet(n);if(n>0)engRun(n);heroSync(n);setTimeout(hxFit,50);return r};
 
 /* 히어로: opendue 복제본(webbook 022)의 점 지구 코드를 그대로 옮김. 바꾼 것은 요소 찾기·멈춤 조건뿐 */
 var PX=(function(){
@@ -1194,8 +1407,8 @@ var PX=(function(){
     /* 날짜는 하루씩 올라가고(06-08 → 06-22, 15일), 개수도 그 사이에 점점 올라가며 칸이 그만큼 채워진다. 실제 측정은 06-08·06-15·06-22 세 날(0·2,448·9,384)뿐이고, 사이 날은 올라가는 중간값이다 */
     const VAL=[0,2448,9384];
     const ease=x=>x<0?0:x>1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
-    const T0=6.8, N=14, D0=7;
-    const DUR0=1.8, DUR1=.26, RATIO=Math.pow(DUR1/DUR0,1/(N-1));   /* 첫 날은 1.8초, 마지막 날은 0.26초: 갈수록 빨라진다 */
+    const T0=3.0, N=14, D0=7;
+    const DUR0=1.2, DUR1=.2, RATIO=Math.pow(DUR1/DUR0,1/(N-1));   /* 첫 날은 1.2초, 마지막 날은 0.2초: 갈수록 빨라진다. 3초에 시작해 약 11초에 끝남(발표 약 15초 안) */
     const TC=[T0];for(let i=0;i<N;i++)TC.push(TC[i]+DUR0*Math.pow(RATIO,i));   /* 하루에 0.8초. 06-08(3.0초)부터 06-22(14.2초)까지. 원통에는 06-01~06-30 전부 있다(행 번호 = 날짜-1) */
     const wt=PNL.querySelector('.dr2 .wd .wt'), cnt=PNL.querySelector('.dr2 .wc .cn'), dl=[...wt.children];
     let lastSel=-1, LH=0;
@@ -1259,7 +1472,11 @@ HOOK[1]=function(p,after){var old=p.querySelector('.cx');if(old)old.remove();
 HOOK[2]=function(p,after){var w=p.querySelectorAll('.wd');[].forEach.call(w,function(e,i){e.classList.remove('lit');e.style.setProperty('--c',ramp(i/(w.length-1)));after(function(){e.classList.add('lit')},1500+i*2200)})};
 HOOK[10]=function(p,after){var card=p.querySelector('.ap2'),cur=p.querySelector('.cur2'),btn=p.querySelector('.btn2');card.classList.remove('done');cur.style.transition='none';cur.style.opacity=0;cur.style.left='92%';cur.style.top='92%';cur.offsetWidth;
  after(function(){var o=p.getBoundingClientRect(),b=btn.getBoundingClientRect();cur.style.transition='left 1.9s cubic-bezier(.4,0,.2,1),top 1.9s cubic-bezier(.4,0,.2,1),opacity .4s';cur.style.opacity=1;cur.style.left=(b.left-o.left+b.width*.55)+'px';cur.style.top=(b.top-o.top+b.height*.45)+'px'},1500);
- after(function(){card.classList.add('done')},3600)};
+ };
 
+Object.keys(HXG).forEach(function(k){var i=+k,old=HOOK[i];HOOK[i]=function(p,after,timers){if(old)old(p,after,timers);after(function(){HXG[i].hit()},1100)}});
 if(EMB){parent.postMessage({ready:1},'*')}else{var m=location.hash.match(/#p=(\d+)/);go(m?+m[1]-1:0,true)}   /* 사이트 안에 들어 있을 땐 부모가 04에 들어올 때 보내는 reset으로만 시작한다(미리 돌다가 들어오는 순간 지워지고 다시 생기는 현상 방지) */
-</script></body></html>
+</script>
+<script src="live-snapshot.js"></script>
+<script src="live.js"></script>
+</body></html>
