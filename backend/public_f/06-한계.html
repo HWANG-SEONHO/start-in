@@ -1,275 +1,82 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>한계</title>
+<title>06 한계</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
 <style>
-:root{--bg:#07090d;--ink:#eef2f7;--sub:#8b95a3;--dim:#5b6575;--y:#ffd21f;--o:#ff7a2f;--ui:#0e1520;--mono:Consolas,'D2Coding','Malgun Gothic',monospace}
+:root{--bg:#07090d;--ink:#f1f4f8;--sub:#9aa4b2;--dim:#5b6575;--line:#1a212c;--y:#ffd21f;--o:#ff7a2f}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;overflow:hidden;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink)}
-#vp{position:fixed;inset:0;background:#000;overflow:hidden}
-#stg{position:absolute;left:50%;top:50%;width:1920px;height:808px;background:var(--bg);overflow:hidden;transform-origin:center center}
-#stg:before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/28px 28px;pointer-events:none}
-#hd{position:absolute;left:40px;right:40px;top:18px;height:64px;display:flex;align-items:center;gap:24px;z-index:20}
-#hd .kw{font-size:56px;font-weight:900;color:var(--y);letter-spacing:-.02em;line-height:1}
-#hd h1{font-size:28px;font-weight:700;line-height:1.3;white-space:nowrap}
-#hd h1 em{font-style:normal;color:var(--y)}
-#tabs{margin-left:auto;display:flex;border:1px solid #2c374a;border-radius:10px;overflow:hidden}
-#tabs button{background:transparent;border:0;color:var(--sub);font:700 15px inherit;font-family:inherit;padding:0 16px;height:44px;cursor:pointer}
-#tabs button:hover{color:var(--y)}
-.scn{display:flex;align-items:center;padding:0 6px 0 10px;font:800 20px var(--mono);color:var(--y)}
-.scc{display:flex;align-items:center;padding-right:10px;font:600 13px var(--mono);color:var(--sub)}
-#re{border:1px solid #2c374a;background:transparent;color:var(--ink);font:700 15px inherit;font-family:inherit;padding:0 16px;height:44px;border-radius:10px;cursor:pointer}
-/* 설명판 */
-#ex{position:absolute;left:0;top:92px;width:470px;bottom:0;z-index:21;padding:22px 44px 26px 40px;background:#07090d;display:flex;flex-direction:column}
-#ex .in{display:flex;flex-direction:column;height:100%;animation:exin .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes exin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#ex .no{font:800 15px var(--mono);color:var(--y);letter-spacing:.04em;display:flex;align-items:center;gap:10px}
-#ex .no i{flex:1;height:1px;background:#2c374a}
-#ex h2{font-size:36px;font-weight:800;line-height:1.32;letter-spacing:-.02em;margin:18px 0 22px;word-break:keep-all}
-#ex h2 em{font-style:normal;color:var(--o)}
-#ex p{font-size:21px;line-height:1.72;color:#c9d2de;word-break:keep-all}
-#ex p b{color:#fff}
-#ex .so{margin-top:auto;padding-top:18px;border-top:1px solid #1f2a3c;display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:baseline}
-#ex .so dt{font-size:15px;font-weight:700;color:var(--y)}
-#ex .so dd{font-size:18px;line-height:1.55;color:#fff;font-weight:700;word-break:keep-all}
-#ex .nv{display:none}
-/* 그림 자리 */
-.sc{position:absolute;left:470px;top:92px;right:0;bottom:0;opacity:0;pointer-events:none;transition:opacity .5s}
-.sc.on{opacity:1}
-/* 6-1 경보 */
-#g1{position:absolute;left:70px;top:40px;display:grid;grid-template-columns:repeat(10,54px);gap:10px}
-.dk{width:54px;height:54px;border-radius:10px;border:2px solid #2a3446;display:grid;place-items:center;transition:all .45s;opacity:0;transform:scale(.6)}
-.dk svg{width:30px;height:30px;color:#3a4558;transition:color .45s}
-.dk.al{opacity:1;transform:none;border-color:var(--y);background:rgba(255,210,31,.06)}.dk.al svg{color:var(--y)}
-.dk.ok{opacity:1;transform:none;border-color:#2f3a4e;background:transparent}.dk.ok svg{color:#4d586b}
-.dk.bad{opacity:1;transform:none;border-color:var(--o);background:rgba(255,122,47,.18);box-shadow:0 0 0 6px rgba(255,122,47,.14),0 0 30px rgba(255,122,47,.4)}.dk.bad svg{color:var(--o)}
-.big1{position:absolute;left:870px;top:70px;width:500px}
-.big1 .lb{font-size:22px;font-weight:700;color:var(--sub)}
-.big1 .nm{font:900 150px/1 'Noto Sans KR',sans-serif;letter-spacing:-.03em;margin:6px 0 4px;transition:color .4s}
-.big1 .nm small{font-size:54px;font-weight:800;margin-left:6px}
-.big1 .ds{font-size:20px;line-height:1.6;color:#c9d2de}
-.big1 .row{display:flex;gap:30px;margin-top:26px}
-.big1 .row div{font-size:17px;color:var(--sub)}.big1 .row b{display:block;font:800 36px var(--mono);color:var(--ink)}
-.q1{position:absolute;left:870px;width:540px;top:470px;display:flex;align-items:center;gap:16px;background:#0f1724;border:1px solid #2c374a;border-left:4px solid var(--y);border-radius:10px;padding:16px 22px;opacity:0;transform:translateY(12px);transition:all .5s}
-.q1.on{opacity:1;transform:none}
-.q1 svg{width:30px;height:30px;color:var(--y);flex:none}
-.q1 small{display:block;font-size:13.5px;color:var(--sub);margin-bottom:3px}
-.q1 b{font-size:21px}
-/* 6-2 찾은 것·놓친 것 */
-#c2{position:absolute;left:60px;top:40px}
-.lg2{position:absolute;left:900px;top:40px;width:470px}
-.lg2 .t{font-size:20px;color:var(--sub);font-weight:700;margin-bottom:18px}
-.lg2 .t b{color:var(--ink);font:800 34px var(--mono);margin-right:6px}
-.it2{display:grid;grid-template-columns:22px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-top:1px solid #1d2738;opacity:.25;transition:opacity .5s}
-.it2.on{opacity:1}
-.it2 i{width:18px;height:18px;border-radius:50%}
-.it2 span{font-size:19px;font-weight:700}.it2 span small{display:block;font-size:14px;color:var(--sub);font-weight:500;margin-top:2px}
-.it2 b{font:800 40px var(--mono);text-align:right}.it2 b small{font-size:17px;color:var(--sub);margin-left:6px}
-.nt2{margin-top:18px;font-size:16px;line-height:1.65;color:#aeb7c4;opacity:0;transition:opacity .5s}.nt2.on{opacity:1}
-/* 6-3 검증표(시험 실행 창) */
-.win{position:absolute;left:60px;top:34px;width:1310px;height:640px;background:var(--ui);border:1px solid #2a3548;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column}
-.tb{height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#151e2c;border-bottom:1px solid #243046;flex:none}
-.tb .ap{width:22px;height:22px;border-radius:6px;background:#e9eef5;display:grid;place-items:center;color:#07090d}.tb .ap svg{width:15px;height:15px}
-.tb b{font-size:15px}.tb small{font-size:13px;color:var(--sub)}.tb .sp{flex:1}.tb .ctl{color:#6b768a;font-size:14px;letter-spacing:6px}
-.mn{height:32px;display:flex;gap:20px;align-items:center;padding:0 16px;font-size:14px;color:#aeb7c4;border-bottom:1px solid #1d2738;flex:none}
-.mn .auto{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--y);font-weight:700}.mn .auto i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 8px var(--y)}
-.sm3{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid #1d2738;flex:none}
-.sm3 div{flex:1;border:1px solid #26324a;border-radius:9px;padding:10px 14px;font-size:14px;color:var(--sub)}
-.sm3 b{display:block;font:800 30px var(--mono);color:var(--ink)}
-.sm3 .y b{color:var(--y)}.sm3 .o b{color:var(--o)}
-.rw{display:grid;grid-template-columns:44px 1fr 330px;gap:14px;align-items:center;padding:0 22px;height:58px;border-bottom:1px solid #18212f;opacity:.28;transition:opacity .3s}
-.rw.on,.rw.dn{opacity:1}.rw.on{background:rgba(255,210,31,.06)}
-.rw .st{width:30px;height:30px;border-radius:50%;border:2px solid #39465c;display:grid;place-items:center;font-weight:900;font-size:15px}
-.rw.on .st{border-color:var(--y);border-top-color:transparent;animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.rw.pass .st{background:#e9eef5;border-color:#e9eef5;color:#07090d}
-.rw.todo .st{border-color:var(--y);color:var(--y);border-style:dashed}
-.rw.fail .st{border-color:var(--o);color:var(--o);background:rgba(255,122,47,.12)}
-.rw .nm{font-size:17px;font-weight:700}.rw .nm small{display:block;font-size:14px;color:var(--sub);font-weight:500;margin-top:2px}
-.rw .rs{font:700 14.5px var(--mono);text-align:right;color:#c9d2de}
-.rw.todo .rs{color:var(--y)}.rw.fail .rs{color:var(--o)}
-.sb{height:30px;display:flex;align-items:center;gap:22px;padding:0 14px;margin-top:auto;background:#111926;border-top:1px solid #1d2738;font-size:13.5px;color:#9aa4b2;flex:none}.sb .r{margin-left:auto}
-/* 휴대폰 세로 */
-@media(min-width:601px){html,body{overflow:hidden}#vp{position:fixed;inset:0}#stg{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) scale(var(--fit-scale,1))!important;transform-origin:center center!important;width:1920px!important;height:808px!important;min-height:0!important;padding:0!important;margin:0!important}#hd{position:absolute;left:40px;right:40px;top:44px;height:70px}#hd .kw{font-size:56px}#hd h1{font-size:28px}#ex{display:none!important}.limits{top:160px;left:40px;right:40px;transform:none;grid-auto-rows:270px}}
-body.pt #ex{position:absolute;left:0;right:0;bottom:0;width:auto;padding:18px 16px 16px;border-top:1px solid #1f2a3c;overflow:auto}
-body.pt #ex h2{font-size:23px;margin:10px 0 12px}body.pt #ex p{font-size:16px;line-height:1.7}
-body.pt #ex .so{margin-top:16px}body.pt #ex .so dd{font-size:15px}body.pt #ex .in{height:auto}
-body.pt #ex .nv{display:flex;gap:10px;margin-top:18px}
-#ex .nv button{flex:1;height:48px;border:1px solid #2c374a;border-radius:10px;background:#0e1520;color:var(--ink);font-size:16px;font-weight:700;font-family:inherit}
-#ex .nv button.y{background:var(--y);color:#07090d;border-color:var(--y)}
-#tabs,.scn,.scc,#re,.sc{display:none!important}html,body{overflow:auto}#vp{position:static;min-height:100vh;overflow:auto}#stg{position:relative;left:auto;top:auto;transform:none!important;margin:auto;width:min(100%,1200px);height:auto;min-height:100vh;padding:28px 40px;background:#07090d}#stg:before{display:none}#hd{position:relative;inset:auto;height:auto;margin-bottom:28px}#hd .kw{font-size:24px}#hd h1{font-size:25px;white-space:normal}#ex{display:none!important;position:relative;left:auto;top:auto;width:auto;padding:0;background:transparent}#ex .in{height:auto;animation:none}#ex .no{color:var(--sub)}#ex h2{font-size:28px;margin:10px 0 8px}#ex p{display:none}#ex .so{display:none}#ex .nv{display:none}.limits{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0;position:absolute;left:520px;right:72px;top:50%;transform:translateY(-50%)}.limit{border:1px solid #263144;border-radius:10px;padding:24px;background:#0d131d;min-height:190px;display:flex;flex-direction:column;justify-content:center}.limit b{display:block;color:var(--y);font-size:28px;margin-bottom:6px}.limit span{color:#c9d2de;line-height:1.6;font-size:20px} @media(max-width:600px){#stg{padding:22px 16px}.limits{position:static;transform:none;grid-template-columns:1fr;margin-top:24px}.limit{padding:14px;min-height:0}#hd{margin-bottom:20px;display:block;height:auto}#hd .kw{font-size:38px;margin-bottom:8px}#hd h1{font-size:21px;white-space:normal}}
-
-@media(min-width:601px){html,body{overflow:hidden}#vp{position:fixed;inset:0}#stg{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) scale(var(--fit-scale,1))!important;transform-origin:center center!important;width:1920px!important;height:808px!important;min-height:0!important;padding:0!important;margin:0!important}#hd{top:54px}#hd .kw{font-size:56px}#hd h1{font-size:28px}#ex{display:none!important}.limits{top:50%;left:520px;right:72px}}
-
-@media(max-width:600px){html,body{height:auto;min-height:100%}body{min-height:100vh}}
-
-@media(min-width:601px){#hd{position:absolute;left:40px;right:40px;top:44px;height:70px} .limits{top:160px;left:40px;right:40px;transform:none;grid-auto-rows:270px}}
-/* 한계 카드의 은은한 움직임 */
-#stg:after{content:"";position:absolute;inset:-20%;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 18% 24%,rgba(255,210,31,.075),transparent 38%),radial-gradient(ellipse at 82% 75%,rgba(66,133,244,.075),transparent 42%);animation:ambient 12s ease-in-out infinite alternate}.limits{z-index:1}.limit{position:relative;overflow:hidden;animation:cardin .65s cubic-bezier(.2,.7,.2,1) both}.limit:nth-child(2){animation-delay:.13s}.limit:nth-child(3){animation-delay:.26s}.limit:nth-child(4){animation-delay:.39s}.limit b,.limit>span:not(.viz){position:relative;z-index:1}.limit>b{color:#ffe05a}.limit>span:not(.viz){color:#d8e0ea}
-.viz{height:142px;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px;position:relative;z-index:1;border:1px solid #263144;border-radius:9px;background:linear-gradient(135deg,rgba(255,255,255,.025),transparent 60%),#0a1019}.alarm i{width:48px;height:48px;border-radius:50%;background:#ff7a2f;box-shadow:0 0 0 9px rgba(255,122,47,.12),0 0 38px rgba(255,122,47,.38);animation:blink 1.8s ease-in-out infinite}.alarm b{width:110px;height:12px;border-radius:5px;background:#ff7a2f!important;opacity:.75;animation:blink 1.8s ease-in-out infinite .1s}.alarm em{width:42px;height:42px;border:3px solid #6c7889;border-radius:7px;margin-left:38px;position:relative}.alarm em:after{content:"";position:absolute;inset:-9px;border:1px dashed #6c7889;border-radius:10px;opacity:.6}
-.gridviz{display:grid;grid-template-columns:repeat(36,12px);grid-auto-rows:12px;gap:7px;width:100%;align-content:center;justify-content:center;padding:8px}.gridviz i{width:12px;height:12px;border-radius:50%;background:#ffd21f;box-shadow:0 0 8px rgba(255,210,31,.14);animation:dotdim 3.2s ease-in-out infinite}.gridviz i:nth-child(3n){animation-delay:.5s}.gridviz i:nth-child(5n){animation-delay:1.1s}.gridviz i:nth-child(4),.gridviz i:nth-child(11),.gridviz i:nth-child(14){background:#283448;box-shadow:none;animation:none}
-.scope{height:36px;width:84%;margin:15px 0;border:1px solid #39465c;border-radius:9px;background:repeating-linear-gradient(135deg,#111a27 0 9px,#273246 9px 11px)}.scope i{display:block;width:42%;height:100%;border-radius:8px 0 0 8px;background:linear-gradient(90deg,#ffd21f,#ff9b3d);animation:fillrange 3.6s ease-in-out infinite alternate}.scope b{position:absolute;top:auto;bottom:38px;left:42%;width:2px;height:48px;background:#8793a3}
-.compare{height:104px;align-items:stretch;border-bottom:1px solid #39465c;gap:5px;padding:12px 16px 0}.compare i,.compare b{display:block;width:auto;flex:1;border-radius:3px 3px 0 0;position:relative;background:#dce3ec!important;animation:barone 3.4s ease-in-out infinite alternate}.compare i{height:68%;align-self:flex-end}.compare b{height:90%;align-self:flex-end;background:#ffd21f!important;animation-name:bartwo}.compare i:nth-child(3n),.compare b:nth-child(3n){background:#596577!important}.compare i:nth-child(4n),.compare b:nth-child(4n){height:42%}.compare i:nth-child(5n),.compare b:nth-child(5n){height:78%}
-@keyframes cardin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes ambient{from{transform:translate(-1%,0) scale(1)}to{transform:translate(1%,1%) scale(1.04)}}@keyframes blink{50%{opacity:.48;filter:brightness(.8)}}@keyframes dotdim{50%{opacity:.45;transform:scale(.82)}}@keyframes fillrange{to{width:72%}}@keyframes barone{to{height:90%}}@keyframes bartwo{to{height:48%}}
-@media(max-width:600px){.limits{grid-template-columns:1fr!important;width:100%;max-width:100%;gap:14px}.limit{min-width:0}.limit b{font-size:22px}.limit span:not(.viz){font-size:16px}}@media(prefers-reduced-motion:reduce){#stg:after,.limit,.viz *{animation:none!important;transition:none!important}}
-@media(min-width:601px){.limit{padding:22px 26px;justify-content:flex-start}.limit .viz{height:142px;flex:none;margin-bottom:13px}}
-@media(max-width:600px){.limit{padding:16px;justify-content:flex-start}.limit .viz{height:128px;flex:none;margin-bottom:12px}.gridviz{grid-template-columns:repeat(9,15px);grid-auto-rows:15px;gap:7px}.gridviz i{width:15px;height:15px}.scope{width:88%}.compare{height:90px}.compare i,.compare b{width:46px}}
-</style><style>/* 11-25 한계 카드: 글이 카드 안에 다 들어가게, 그림은 카드 폭 전체 */
-@media(min-width:601px){.limits{top:150px!important;grid-auto-rows:300px!important;gap:16px!important}.limit{padding:20px 26px!important}.limit .viz{height:118px!important;margin-bottom:14px!important}.limit>b{font-size:26px!important;margin-bottom:6px}.limit>span:not(.viz){font-size:18px!important;line-height:1.55!important}}
-.dots72{display:grid!important;grid-template-columns:repeat(24,14px);grid-auto-rows:14px;gap:10px 14px;align-content:center;justify-content:center}
-.dots72 i{width:14px;height:14px;border-radius:50%;background:#ffd21f;box-shadow:0 0 10px rgba(255,210,31,.25);animation:dotdim 3.2s ease-in-out infinite}
-.dots72 i.x{background:transparent;border:2px solid #ff7a2f;opacity:.55;box-shadow:none;animation:none}
-.cmp16{align-items:flex-end!important;gap:10px!important;padding:14px 18px 0!important;border-bottom:1px solid #39465c}
-.cmp16 .p{display:flex;gap:3px;align-items:flex-end;height:100%;flex:1;max-width:34px}
-.cmp16 .p i{flex:1;border-radius:3px 3px 0 0;background:#8b97a8;transform-origin:bottom;animation:g16 1.1s cubic-bezier(.2,.7,.2,1) var(--d) both,s16 2.8s ease-in-out calc(var(--d) + 1.1s) infinite alternate}
-.cmp16 .p i+i{background:#ffd21f}
-.cmp16 .p.L i+i{background:#a8891a}
-@keyframes g16{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes s16{to{transform:scaleY(.9)}}
-@media(max-width:600px){.dots72{grid-template-columns:repeat(12,12px);grid-auto-rows:12px;gap:8px 10px}.dots72 i{width:12px;height:12px}.limit .viz{height:150px}.cmp16{gap:5px!important;padding:10px 8px 0!important}}
-@media(prefers-reduced-motion:reduce){.cmp16 .p i,.dots72 i{animation:none!important}}
-</style><style>/* 12-02 사용자: 가만히 있다가 마우스로만 은은하게 */
-#stg:after{animation:none!important}
-.limits .viz,.limits .viz *,.limits .viz *::before,.limits .viz *::after{animation:none!important}
-.limits{perspective:1400px}
-.limit{position:relative;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:border-color .5s,box-shadow .5s;will-change:transform}
-.limit:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,210,31,.11),transparent 62%);opacity:var(--on,0);transition:opacity .6s;z-index:0}
-.limit:after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,210,31,.55),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:var(--on,0);transition:opacity .6s}
-.limit>*{position:relative;z-index:1}
-.limit .viz{transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .2s linear}
-#glow{position:fixed;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,210,31,.06),rgba(255,122,47,.025) 40%,transparent 68%);transform:translate3d(var(--gx,50vw),var(--gy,50vh),0);opacity:var(--go,0);transition:opacity 1s}
-.dots72 i,.cmp16 .p{transform:scale(calc(1 + var(--k,0) * .32));filter:brightness(calc(1 + var(--k,0) * .7));transition:transform .25s,filter .25s}
-@media(prefers-reduced-motion:reduce){.limit{transform:none!important}.limit .viz{transform:none!important}}
-</style>
-<style>/* 12-02 사용자: 노랑 줄이고 차분하게 — 노랑은 '한계.'·'하지 않을 것' 둘만, 주황은 뜻 있는 두 곳만 */
-#stg:after{display:none!important}
-.limit>b{color:#f1f4f8!important}
-.limit{background:#0c1119!important;border-color:#1f2836!important}
-.viz{background:#0a0f16!important;border-color:#1c2533!important}
-.alarm i{background:#ff7a2f!important;box-shadow:none!important;width:40px!important;height:40px!important}
-.alarm b{background:#4a5568!important;opacity:1!important;height:4px!important}
-.alarm em{border-color:#8793a3!important}
-.scope i{background:#c9d2de!important;opacity:.32}
-.scope b{background:#eef2f7!important}
-.dots72 i{background:#c9d2de!important}
-.dots72 i.x{background:transparent!important;border-color:#ff7a2f!important;opacity:.8}
-.cmp16 .p i{background:#3a4556!important}
-.cmp16 .p i+i{background:#e9eef5!important}
-.cmp16 .p.L i+i{background:#6b7789!important}
-#glow{display:none!important}
-.limit:before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.045),transparent 62%)!important}
-.limit:after{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 70%)!important}
-.dots72 i,.cmp16 .p{transform:scale(calc(1 + var(--k,0) * .16))!important;filter:brightness(calc(1 + var(--k,0) * .35))!important}
-</style>
-</head><body>
-<div id="vp"><div id="stg">
- <header id="hd">
-  <div class="kw">한계.</div>
-  <h1>아직 모르는 것, 그리고<br><em>하지 않을 것</em></h1>
-  <div id="tabs"><button id="pv" type="button" aria-label="앞 칸">◀</button><span class="scn" id="scn">6-1</span><span class="scc" id="scc">1 / 3</span><button id="nx" type="button">다음 칸 ▶</button></div>
-  <button id="re" type="button">다시 실행</button>
- </header>
-
- <div class="sc" id="s1">
-  <div id="g1"></div>
-  <div class="big1"><div class="lb" id="b1l">점수가 높아 경보를 받은 디스크</div><div class="nm" id="b1n">0</div><div class="ds" id="b1d">점검 목록에 오른 디스크입니다.</div>
-   <div class="row"><div><b id="b1a">—</b>점검해 보니 정상</div><div><b id="b1b">—</b>실제 고장</div></div></div>
-  <div class="q1" id="q1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 16h6"/></svg><div><small>점검 요청서 #13 · 마지막 줄 (자동으로 붙음)</small><b>“이 목록은 점검 순서이며<br>교체 지시가 아닙니다.”</b></div></div>
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+#stg{position:absolute;left:50%;top:50%;width:1920px;height:808px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;overflow:hidden}
+/* 왼쪽: 큰 단어 */
+.hd{position:absolute;left:96px;top:118px;width:520px}
+.kw{font-size:132px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--y)}
+.kw i{font-style:normal;color:var(--y)}
+.sub{margin-top:34px;font-size:34px;font-weight:700;line-height:1.42;color:var(--ink);letter-spacing:-.02em}
+.sub em{font-style:normal;color:var(--y)}
+.note{margin-top:30px;font-size:19px;line-height:1.7;color:var(--sub);max-width:420px}
+.rail{position:absolute;left:96px;bottom:92px;font-size:15px;color:var(--dim);letter-spacing:.02em}
+/* 오른쪽: 네 줄 */
+.ls{position:absolute;left:700px;right:96px;top:96px;bottom:96px;display:grid;grid-template-rows:repeat(4,1fr);border-top:1px solid var(--line)}
+.it{position:relative;display:grid;grid-template-columns:64px 1fr 300px;align-items:center;column-gap:28px;border-bottom:1px solid var(--line);padding:0 8px;transition:opacity .5s ease}
+.it:before{content:"";position:absolute;left:0;top:-1px;height:1px;width:var(--w,0%);background:rgba(241,244,248,.55);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.it .n{font-size:17px;font-weight:700;color:var(--dim);letter-spacing:.04em;align-self:center}
+.it h3{font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.it p{margin-top:8px;font-size:19px;line-height:1.6;color:var(--sub);text-wrap:pretty}
+.it .f{justify-self:end;text-align:right;font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink);transform:translateX(var(--fx,0px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.it .f small{font-size:22px;font-weight:700;margin-left:4px;color:var(--sub)}
+.it .f.o{color:var(--o)}
+.it .f s{text-decoration:none;font-size:22px;font-weight:700;color:var(--sub);margin:0 6px}
+.it .f u{display:block;text-decoration:none;font-size:15px;font-weight:500;color:var(--dim);margin-top:10px;letter-spacing:0}
+/* 마우스: 올린 줄만 또렷, 나머지는 살짝 흐리게 */
+.ls.hov .it{opacity:.42}
+.ls.hov .it.on{opacity:1}
+.it.on{--w:100%;--fx:-8px}
+/* 처음 한 번만 조용히 */
+.it{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+.it:nth-child(2){animation-delay:.08s}.it:nth-child(3){animation-delay:.16s}.it:nth-child(4){animation-delay:.24s}
+.hd{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 휴대폰: 세로로 */
+body.pt{overflow:auto}
+body.pt #stg{position:static;transform:none;width:auto;height:auto;padding:36px 20px 48px}
+body.pt .hd,body.pt .ls,body.pt .rail{position:static;width:auto}
+body.pt .kw{font-size:64px}
+body.pt .sub{font-size:24px;margin-top:18px}
+body.pt .note{font-size:16px;margin-top:16px}
+body.pt .ls{margin-top:32px;display:block}
+body.pt .it{grid-template-columns:36px 1fr;row-gap:10px;padding:22px 0}
+body.pt .it h3{font-size:21px}
+body.pt .it p{font-size:16px}
+body.pt .it .f{grid-column:2;justify-self:start;text-align:left;font-size:36px}
+body.pt .rail{margin-top:28px}
+</style></head><body>
+<div id="stg">
+ <div class="hd">
+  <div class="kw">한계<i>.</i></div>
+  <div class="sub">아직 모르는 것, 그리고<br><em>하지 않을 것</em></div>
+  <p class="note">확인한 것만 말하고,<br>못 한 것은 숙제로 둡니다.</p>
  </div>
-
- <div class="sc" id="s2">
-  <canvas id="c2" width="1560" height="1000" style="width:780px;height:500px"></canvas>
-  <div class="lg2"><div class="t"><b>792</b>건 · 시험 기간에 실제로 고장 난 디스크</div>
-   <div class="it2" id="i2a"><i style="background:#e9eef5"></i><span>단순 규칙이 미리 찾음<small>같은 점검 1%</small></span><b id="n2a">0<small>30.1%</small></b></div>
-   <div class="it2" id="i2b"><i style="background:var(--y)"></i><span>모델이 미리 찾음<small>같은 점검 1%</small></span><b id="n2b" style="color:var(--y)">0<small>63.4%</small></b></div>
-   <div class="it2" id="i2c"><i style="border:2px solid var(--o)"></i><span>모델도 놓침<small>점검 1% 밖에 있던 고장</small></span><b id="n2c" style="color:var(--o)">0<small>36.6%</small></b></div>
-   <div class="nt2" id="nt2">두 배를 찾았다는 말은 맞지만, <b style="color:#fff">셋 중 하나는 여전히 미리 알지 못합니다.</b></div>
-  </div>
- </div>
-
- <div class="sc" id="s3">
-  <div class="win">
-   <div class="tb"><span class="ap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><b>검증표</b><small>— 우리가 확인한 것과 아직 못 한 것</small><span class="sp"></span><span class="ctl">—▢✕</span></div>
-   <div class="mn"><span>파일</span><span>검사</span><span>보기</span><span>도움말</span><span class="auto"><i></i>하나씩 다시 확인</span></div>
-   <div class="sm3"><div><b id="k3a">0</b>확인함</div><div class="y"><b id="k3b">0</b>아직 못 함</div><div class="o"><b id="k3c">0</b>이기지 못함</div></div>
-   <div id="rows3"></div>
-   <div class="sb"><span>근거 <b style="color:#fff">실험 기록 그대로</b></span><span class="r" id="e3">확인 중</span></div>
-  </div>
- </div>
-
- <div id="ex" aria-live="polite"></div><section class="limits"><article class="limit"><span class="viz alarm" aria-hidden="true"><i></i><b></b><em></em></span><b>경보는 교체 지시가 아님</b><span>경보 디스크 중 실제 고장은 약 2%임. 교체 여부는 점검 결과를 보고 담당자가 판단함.</span></article><article class="limit"><span class="viz dots72" aria-hidden="true"><i style="animation-delay:1.73s"></i><i style="animation-delay:1.19s"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i style="animation-delay:2.93s"></i><i class="x"></i><i style="animation-delay:0.14s"></i><i style="animation-delay:2.58s"></i><i class="x"></i><i style="animation-delay:0.87s"></i><i class="x"></i><i class="x"></i><i style="animation-delay:0.43s"></i><i style="animation-delay:0.35s"></i><i style="animation-delay:0.93s"></i><i class="x"></i><i style="animation-delay:2.45s"></i><i style="animation-delay:0.54s"></i><i style="animation-delay:1.74s"></i><i style="animation-delay:1.92s"></i><i style="animation-delay:1.12s"></i><i style="animation-delay:1.64s"></i><i class="x"></i><i class="x"></i><i style="animation-delay:0.19s"></i><i style="animation-delay:0.18s"></i><i style="animation-delay:0.62s"></i><i style="animation-delay:2.04s"></i><i style="animation-delay:1.28s"></i><i style="animation-delay:0.94s"></i><i style="animation-delay:1.76s"></i><i class="x"></i><i class="x"></i><i class="x"></i><i style="animation-delay:1.36s"></i><i style="animation-delay:0.90s"></i><i class="x"></i><i class="x"></i><i style="animation-delay:2.38s"></i><i style="animation-delay:2.10s"></i><i style="animation-delay:0.73s"></i><i style="animation-delay:1.72s"></i><i class="x"></i><i style="animation-delay:1.58s"></i><i class="x"></i><i style="animation-delay:2.63s"></i><i class="x"></i><i style="animation-delay:2.19s"></i><i class="x"></i><i class="x"></i><i style="animation-delay:0.86s"></i><i style="animation-delay:2.94s"></i><i style="animation-delay:0.35s"></i><i style="animation-delay:1.25s"></i><i style="animation-delay:2.27s"></i><i style="animation-delay:0.46s"></i><i class="x"></i><i class="x"></i><i style="animation-delay:1.47s"></i><i class="x"></i><i class="x"></i><i style="animation-delay:0.12s"></i><i style="animation-delay:2.00s"></i><i style="animation-delay:2.29s"></i><i style="animation-delay:1.72s"></i><i style="animation-delay:2.63s"></i><i style="animation-delay:0.94s"></i><i style="animation-delay:2.09s"></i></span><b>미리 찾지 못한 고장도 있음</b><span>실제 고장 792건 중 모델은 502건, 단순 규칙은 238건을 찾았음. 모델도 290건을 놓쳤음.</span></article><article class="limit"><span class="viz scope" aria-hidden="true"><i></i><b></b></span><b>검증 범위에 한계가 있음</b><span>시간 순서 시험 네 번에서 모두 이겼음. 오차 범위는 어림 계산이며 자료를 줄여 쓴 영향과 종류별 성능은 미확인임.</span></article><article class="limit"><span class="viz cmp16" aria-hidden="true"><span class="p W" style="--d:0.00s"><i style="height:49%"></i><i style="height:83%"></i></span><span class="p D" style="--d:0.07s"><i style="height:63%"></i><i style="height:63%"></i></span><span class="p L" style="--d:0.14s"><i style="height:82%"></i><i style="height:48%"></i></span><span class="p D" style="--d:0.21s"><i style="height:62%"></i><i style="height:62%"></i></span><span class="p W" style="--d:0.28s"><i style="height:32%"></i><i style="height:66%"></i></span><span class="p L" style="--d:0.35s"><i style="height:66%"></i><i style="height:32%"></i></span><span class="p D" style="--d:0.42s"><i style="height:56%"></i><i style="height:56%"></i></span><span class="p L" style="--d:0.49s"><i style="height:79%"></i><i style="height:45%"></i></span><span class="p L" style="--d:0.56s"><i style="height:86%"></i><i style="height:52%"></i></span><span class="p D" style="--d:0.63s"><i style="height:69%"></i><i style="height:69%"></i></span><span class="p W" style="--d:0.70s"><i style="height:32%"></i><i style="height:66%"></i></span><span class="p D" style="--d:0.77s"><i style="height:49%"></i><i style="height:49%"></i></span><span class="p L" style="--d:0.84s"><i style="height:87%"></i><i style="height:53%"></i></span><span class="p D" style="--d:0.91s"><i style="height:70%"></i><i style="height:70%"></i></span><span class="p L" style="--d:0.98s"><i style="height:73%"></i><i style="height:39%"></i></span><span class="p L" style="--d:1.05s"><i style="height:84%"></i><i style="height:50%"></i></span></span><b>다른 자료에서 우세하지 않았음</b><span>공개 슈퍼컴퓨터 작업 기록 비교 결과는 3승 6무 7패였음.</span></article></section>
-</div></div>
+ <section class="ls" id="ls">
+  <article class="it"><span class="n">01</span><div><h3>경보는 교체 지시가 아님</h3><p>경보 디스크 중 실제 고장은 약 2%임. 교체 여부는 점검 결과를 보고 담당자가 판단함.</p></div><div class="f"><small>약</small>2<small>%</small><u>경보 중 실제 고장</u></div></article>
+  <article class="it"><span class="n">02</span><div><h3>미리 찾지 못한 고장도 있음</h3><p>실제 고장 792건 중 모델은 502건, 단순 규칙은 238건을 찾았음. 모델도 290건을 놓쳤음.</p></div><div class="f o">290<small>건</small><u>모델도 놓친 고장</u></div></article>
+  <article class="it"><span class="n">03</span><div><h3>검증 범위에 한계가 있음</h3><p>시간 순서 시험 네 번에서 모두 이겼음. 오차 범위는 어림 계산이며 자료를 줄여 쓴 영향과 종류별 성능은 미확인임.</p></div><div class="f"><span style="font-size:44px">네 번</span><small>모두 승</small><u>시간 순서 시험</u></div></article>
+  <article class="it"><span class="n">04</span><div><h3>다른 자료에서 우세하지 않았음</h3><p>공개 슈퍼컴퓨터 작업 기록 비교 결과는 3승 6무 7패였음.</p></div><div class="f">3<small>승</small> 6<small>무</small> 7<small>패</small><u>공개 자료 비교</u></div></article>
+ </section>
+</div>
 <script>
-var cl=function(x){return x<0?0:x>1?1:x},ez=function(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},nf=function(n){return Number(n).toLocaleString('en-US')};
-function $(i){return document.getElementById(i)}
-var ST=[
- {l:'경보',h:'경보는 <em>교체 지시</em>가 아닙니다',p:'점수가 높아 경보를 받은 디스크라도 <b>실제로 고장 나는 것은 약 2%</b>입니다. 나머지는 점검해 보면 멀쩡합니다. 그래서 프로그램은 “바꾸라”가 아니라 <b>“이 순서로 먼저 보라”</b>고만 말합니다.',so:'교체 여부는 점검 결과를 보고 담당자가 판단합니다'},
- {l:'놓친 것',h:'두 배를 찾았지만 <em>놓친 고장</em>도 있습니다',p:'시험 기간에 실제 고장 난 디스크는 <b>792건</b>. 같은 1%만 점검했을 때 모델은 <b>502건</b>을 미리 찾았고, 단순 규칙은 238건이었습니다. 그래도 <b>290건</b>은 모델도 미리 알지 못했습니다.',so:'모든 고장을 미리 막는다고 말하지 않습니다'},
- {l:'검증',h:'확인한 것만 말하고, <em>남은 숙제</em>는 숙제로',p:'시간 순서로 나눈 시험 네 번에서 모델이 모두 이겼습니다. 하지만 오차 범위는 어림 계산뿐이고, 자료를 줄여 쓴 영향과 디스크 종류별 성능은 아직 확인하지 못했습니다. 다른 데이터에서는 <b>뚜렷이 이기지 못했습니다</b>.',so:'다음 단계는 남은 세 가지를 확인하는 일입니다'}
-];
-var step=0,st0=performance.now(),sfw=0;function lt(){return (performance.now()-st0)/1000+sfw}
-function go(n){step=Math.max(0,Math.min(ST.length-1,n));st0=performance.now();sfw=0;KC={};try{history.replaceState(null,'','#s='+(step+1))}catch(e){}showEx()}
-window.__step=function(n){go(n-1)};window.__seek=function(s){sfw=s-(performance.now()-st0)/1000;KC={}};
-var KC={};function once(k,v){if(KC[k]===v)return false;KC[k]=v;return true}
-function showEx(){var s=ST[step];$('ex').innerHTML='<div class="in"><div class="no">6-'+(step+1)+' · '+s.l+'<i></i>'+(step+1)+' / '+ST.length+'</div><h2>'+s.h+'</h2><p>'+s.p+'</p><dl class="so"><dt>그래서</dt><dd>'+s.so+'</dd></dl><div class="nv"><button type="button" onclick="nav(-1)">◀ 앞 칸</button><button type="button" class="y" onclick="nav(1)">다음 칸 ▶</button></div></div>';
- $('scn').textContent='6-'+(step+1);$('scc').textContent=(step+1)+' / '+ST.length;[1,2,3].forEach(function(i){$('s'+i).classList.toggle('on',i===step+1)})}
-/* 6-1: 경보 100칸 → 실제 고장 2칸 */
-var DK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="11" r="1"/></svg>';
-var ORD1=[],BAD=[37,72];(function(){var h='';for(var i=0;i<100;i++){h+='<div class="dk" id="d'+i+'">'+DK+'</div>';ORD1.push(i)}$('g1').innerHTML=h;
- var sd=7;for(var i=99;i>0;i--){sd=(sd*9301+49297)%233280;var j=Math.floor(sd/233280*(i+1)),t=ORD1[i];ORD1[i]=ORD1[j];ORD1[j]=t}})();
-function f1(u){var k=Math.min(100,Math.floor(cl((u-.4)/1.8)*100)),ph=u<2.8?0:1;if(!once('s1',k+'/'+ph))return;
- ORD1.forEach(function(d,i){var e=$('d'+d);e.className='dk'+(i<k?(ph&&BAD.indexOf(d)>=0?' bad':ph?' ok':' al'):'')});
- $('b1n').innerHTML=ph?'<span style="color:var(--o)"><small style="margin:0 8px 0 0">약</small>2</span><small>개</small>':k+'<small>개</small>';
- $('b1l').textContent=ph?'그중 실제로 고장 난 디스크':'점수가 높아 경보를 받은 디스크';
- $('b1d').innerHTML=ph?'100개를 점검하면 <b style="color:#fff">약 2개</b>가 진짜 고장입니다.':'점검 목록에 오른 디스크 100개라고 해 봅시다.';
- $('b1a').textContent=ph?'약 98':'—';$('b1b').textContent=ph?'약 2':'—';$('q1').classList.toggle('on',u>3.8)}
-/* 6-2: 고장 792건 */
-var c2=$('c2'),x2=c2.getContext('2d');x2.setTransform(2,0,0,2,0,0);var COL=36,TOT=792,A=238,Bm=502;
-function f2(u){var all=Math.floor(cl((u-.3)/1.3)*TOT),na=Math.floor(cl((u-1.9)/1.2)*A),nb=A+Math.floor(cl((u-3.5)/1.2)*(Bm-A)),miss=u>5.0;
- if(!once('s2',all+'/'+na+'/'+nb+'/'+miss))return;x2.clearRect(0,0,780,500);
- for(var i=0;i<all;i++){var cx=10+(i%COL)*21.4,cy=10+Math.floor(i/COL)*21.4;x2.beginPath();x2.arc(cx,cy,7.2,0,7);
-  if(i<na){x2.fillStyle='#e9eef5';x2.fill()}else if(i<nb&&u>=3.5){x2.fillStyle='#ffd21f';x2.fill()}else{if(miss&&i>=Bm){x2.strokeStyle='#ff7a2f';x2.lineWidth=2;x2.stroke()}else{x2.fillStyle='#1d2636';x2.fill()}}}
- $('i2a').classList.toggle('on',u>=1.9);$('i2b').classList.toggle('on',u>=3.5);$('i2c').classList.toggle('on',miss);$('nt2').classList.toggle('on',u>=5.6);
- $('n2a').innerHTML=nf(na)+'<small>30.1%</small>';$('n2b').innerHTML=nf(u>=3.5?nb:0)+'<small>63.4%</small>';$('n2c').innerHTML=(miss?290:0)+'<small>36.6%</small>'}
-/* 6-3: 검증표 */
-var RW=[
- ['pass','시간 순서로 나눠 시험','앞 기간으로 배우고, 뒤 기간으로 시험 (미래를 미리 보지 않음)','통과'],
- ['pass','시험 네 번 모두 모델이 이김','기간 3개 + 마지막 8주 · 모델 60.2~64.3%','단순 규칙 30.1~36.4%'],
- ['pass','학습에 안 쓴 뒤 반년치 자료','배울 때 쓰지 않은 반년치에서도 모델이 이김','통과'],
- ['todo','오차 범위','어림 계산만: 모델 60.0~66.8% 대 26.9~33.3% (안 겹침)','정식 계산 아직'],
- ['todo','자료를 줄여 쓴 영향','건강한 디스크 5%만, 일주일에 한 번 기록만 사용','실험 안 함'],
- ['todo','디스크 종류별 성능','53종 중 19종은 고장이 5건도 안 됨','말할 수 없음'],
- ['fail','다른 공개 데이터','슈퍼컴퓨터 작업 기록 16칸 비교','3승 6무 7패']];
-$('rows3').innerHTML=RW.map(function(r,i){return '<div class="rw" id="r3_'+i+'"><span class="st" id="t3_'+i+'"></span><div class="nm">'+r[1]+'<small>'+r[2]+'</small></div><div class="rs" id="v3_'+i+'"></div></div>'}).join('');
-function f3(u){var k=Math.floor((u-.5)/.75),ins=((u-.5)%.75)<.45;if(!once('s3',k+'/'+ins))return;var c={pass:0,todo:0,fail:0};
- RW.forEach(function(r,i){var e=$('r3_'+i),dn=i<k||(i===k&&!ins),on=i===k&&ins;e.className='rw'+(dn?' dn '+r[0]:on?' on':'');$('t3_'+i).textContent=dn?(r[0]==='pass'?'✓':r[0]==='todo'?'…':'✕'):'';$('v3_'+i).textContent=dn?r[3]:on?'확인 중…':'';if(dn)c[r[0]]++});
- $('k3a').textContent=c.pass;$('k3b').textContent=c.todo;$('k3c').textContent=c.fail;$('e3').textContent=k>=RW.length?'확인 끝 · 숙제 3개 남음':'확인 중'}
-function frame(){var u=lt();if(step===0)f1(u);else if(step===1)f2(u);else f3(u);requestAnimationFrame(frame)}
-
 var EMB=window.parent!==window;
-function nav(d){if(EMB){parent.postMessage({edge:d>0?'end':'start'},'*');return}var n=step+d;if(n<0){if(EMB)parent.postMessage({edge:'start'},'*');return}if(n>ST.length-1){if(EMB)parent.postMessage({edge:'end'},'*');return}go(n)}
-addEventListener('message',function(e){var d=e.data||{};if(d.k==='next')nav(1);else if(d.k==='prev')nav(-1);else if(d.k==='reset')go(d.to>=ST.length?ST.length-1:0)});
-$('pv').onclick=function(){nav(-1)};$('nx').onclick=function(){nav(1)};$('re').onclick=function(){go(step)};
-addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nav(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();nav(-1)}else if(EMB&&/^[1-6]$/.test(e.key)){parent.postMessage({digit:+e.key},'*')}});
-function fit(){var W=innerWidth,H=innerHeight,st=$('stg'),ex=$('ex'),vp=$('vp'),pt=W<H&&W<900;document.body.classList.toggle('pt',pt);
- if(pt){if(ex.parentNode!==vp)vp.appendChild(ex);var s=W/1450;st.style.left='0';st.style.top='0';st.style.transformOrigin='0 0';st.style.transform='translate('+(-470*s).toFixed(1)+'px,0) scale('+s.toFixed(4)+')';ex.style.top=Math.ceil(808*s+4)+'px'}
- else{if(ex.parentNode!==st)st.appendChild(ex);var s2=Math.min(W/1920,H/808);st.style.setProperty('--fit-scale',s2);st.style.left='';st.style.top='';st.style.transformOrigin='';st.style.transform='translate(-50%,-50%) scale('+s2+')';st.style.width='1920px';st.style.height='808px';ex.style.top=''}}
+function fit(){var W=innerWidth,H=innerHeight,pt=W<760&&W<H;document.body.classList.toggle('pt',pt);if(!pt)document.getElementById('stg').style.setProperty('--s',Math.min(W/1920,H/808))}
 addEventListener('resize',fit);fit();
-var m=/s=(\d+)/.exec(location.hash);go(m?+m[1]-1:0);requestAnimationFrame(frame);
-</script>
-<script>/* 12-02 마우스 은은 모션: 카드 기울기·빛·가까운 점 커짐 */
-(function(){var red=matchMedia('(prefers-reduced-motion: reduce)').matches,g=document.createElement('div');g.id='glow';document.body.appendChild(g);
-var cards=[].slice.call(document.querySelectorAll('.limit')),mx=-1,my=-1,dirty=false,st=cards.map(function(){return{rx:0,ry:0,px:0,py:0,on:0}}),gx=innerWidth/2,gy=innerHeight/2,tgx=gx,tgy=gy;
-addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;tgx=mx;tgy=my;g.style.setProperty('--go',1);dirty=true});
-document.addEventListener('mouseleave',function(){mx=my=-1;g.style.setProperty('--go',0);dirty=true});
-function lerp(a,b,t){return a+(b-a)*t}
-function tick(){gx=lerp(gx,tgx,.08);gy=lerp(gy,tgy,.08);g.style.setProperty('--gx',gx.toFixed(1)+'px');g.style.setProperty('--gy',gy.toFixed(1)+'px');
- cards.forEach(function(c,i){var r=c.getBoundingClientRect(),inside=mx>=r.left&&mx<=r.right&&my>=r.top&&my<=r.bottom,u=inside?(mx-r.left)/r.width-.5:0,v=inside?(my-r.top)/r.height-.5:0,S=st[i];
-  S.rx=lerp(S.rx,red?0:-v*2,.08);S.ry=lerp(S.ry,red?0:u*2.5,.08);S.px=lerp(S.px,red?0:u*5,.08);S.py=lerp(S.py,red?0:v*4,.08);S.on=lerp(S.on,inside?1:0,.12);
-  c.style.setProperty('--rx',S.rx.toFixed(2)+'deg');c.style.setProperty('--ry',S.ry.toFixed(2)+'deg');c.style.setProperty('--px',S.px.toFixed(1)+'px');c.style.setProperty('--py',S.py.toFixed(1)+'px');c.style.setProperty('--on',S.on.toFixed(3));
-  if(inside){c.style.setProperty('--mx',(mx-r.left).toFixed(0)+'px');c.style.setProperty('--my',(my-r.top).toFixed(0)+'px')}
-  if(dirty)[].forEach.call(c.querySelectorAll('.dots72 i,.cmp16 .p'),function(d){var b=d.getBoundingClientRect(),dx=b.left+b.width/2-mx,dy=b.top+b.height/2-my,k=inside?Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/110):0;d.style.setProperty('--k',k.toFixed(2))})});
- dirty=false;requestAnimationFrame(tick)}
-requestAnimationFrame(tick)})();
+/* 마우스: 올린 줄만 또렷 */
+var ls=document.getElementById('ls'),its=[].slice.call(ls.children);
+its.forEach(function(it){it.addEventListener('mouseenter',function(){ls.classList.add('hov');its.forEach(function(x){x.classList.toggle('on',x===it)})})});
+ls.addEventListener('mouseleave',function(){ls.classList.remove('hov');its.forEach(function(x){x.classList.remove('on')})});
+/* 부모(발표 사이트)와 키 주고받기: 한 장짜리라 앞·뒤는 부모에게 넘김 */
+function nav(d){if(EMB)parent.postMessage({edge:d>0?'end':'start'},'*')}
+addEventListener('message',function(e){var d=e.data||{};if(d.k==='next')nav(1);else if(d.k==='prev')nav(-1)});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nav(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();nav(-1)}else if(EMB&&/^[1-6]$/.test(e.key)){parent.postMessage({digit:+e.key},'*')}});
+if(EMB)parent.postMessage({ready:1},'*');
 </script>
 </body></html>
