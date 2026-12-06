@@ -35,7 +35,8 @@
       .rule { width:36px; margin-top:17px; }
     }
     @media(prefers-reduced-motion: reduce) { html:not(.motion-on) #flare { filter:brightness(1.55); } }
-  </style>
+  .rule{display:none!important}
+</style>
 </head>
 <body>
   <main class="scene" aria-label="첫 화면 배경으로 쓰는 태양 홍채 플레어">
@@ -107,8 +108,8 @@ void main() {
   vec2 openDir = -dir;
   float streamLum = 0.0;
   float colAngle  = ang;
-  for (int k = 0; k < 2; k++) {
-    float si  = (k == 0) ? si0 : si1;
+  for (int k = 0; k < 4; k++) {
+    float si  = si0 - 1.0 + float(k);
     float siw = mod(si, streamCount);
     float h   = hash11(siw + 1.0);
     float h2  = hash11(siw + 53.0);

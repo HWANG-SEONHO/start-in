@@ -760,7 +760,7 @@ tbody tr{opacity:0}.p.on tbody tr{animation:lnin .5s ease forwards;animation-del
 .hint11{margin-top:1.2vh;font-size:clamp(12px,1vw,16px);color:#7a5200;text-align:center;font-weight:700}
 .btn2{cursor:pointer}
 
-/* ===== 4-2~4-16 머리 블록(11-22): 4-1과 같은 구성 — 큰 노란 단어 → 흰 제목(주황 핵심어) → 번호 문장 → 오른쪽 큰 그림 ===== */
+/* ===== 4-2~4-16 머리 블록(11-22): 4-1과 같은 구성 — 큰 노란 단어 · 흰 제목(주황 핵심어) · 번호 문장 · 오른쪽 큰 그림 ===== */
 .p.hx{padding:11vh 4vw 12vh 0;flex-direction:row!important;align-items:stretch!important;justify-content:flex-start!important}
 .hxg{display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,.66fr);grid-template-rows:minmax(0,1fr);column-gap:clamp(24px,3vw,60px);align-self:stretch;margin-left:calc((100% - min(1320px,100vw))/2 + 5vw);width:calc(100% - ((100% - min(1320px,100vw))/2 + 5vw))}
 .hxg.stk{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);row-gap:2.4vh}
@@ -859,6 +859,11 @@ iframe.hero4{opacity:.4;filter:blur(1px) saturate(.85)}
 .pr4.hh.keep .eng4{right:auto;left:0}
 
 .bgsel{position:absolute;top:10px;right:12px;z-index:60;display:flex;gap:6px;align-items:center;font:12px/1 sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 8px;border-radius:8px}.bgsel b{cursor:pointer;padding:4px 8px;border:1px solid #888;border-radius:5px;font-weight:600}.bgsel b.on{background:#ffd21f;color:#000;border-color:#ffd21f}
+
+/* 12-05 사용자: 배경 영상 30% 더 어둡게(검은 바탕 위 투명도) */
+video.vbg{opacity:.15!important}
+/* 12-05: 누를 수 없는 장식 화살표라 뺌(다른 장면에도 없음) */
+#next{display:none!important}
 </style></head><body>
 <div id="hd"><b>04 방법</b><span id="pg"></span></div>
 <div id="cap"></div>
@@ -881,7 +886,7 @@ iframe.hero4{opacity:.4;filter:blur(1px) saturate(.85)}
     <div class="c1x"><s>1</s><span><i class="c1b2">{</i></span></div>
     <div class="c1x"><s>2</s><span>  <i class="c1k">"id"</i><i class="c1b2">:</i> <i class="c1n">5</i><i class="c1b2">,</i></span></div>
     <div class="c1x"><s>3</s><span>  <i class="c1k">"name"</i><i class="c1b2">:</i> <i class="c1t">"Reallocated_Sector_Ct"</i><i class="c1b2">,</i></span></div>
-    <div class="c1x c1h"><s>4</s><span>  <i class="c1k">"raw"</i><i class="c1b2">:</i> <i class="c1b2">{</i> <i class="c1k">"value"</i><i class="c1b2">:</i> <em class="c1z"><u style="--a:11.2s">9384</u></em> <i class="c1b2">}</i></span></div>
+    <div class="c1x c1h"><s>4</s><span>  <i class="c1k">"raw"</i><i class="c1b2">:</i> <i class="c1b2">{</i> <i class="c1k">"value"</i><i class="c1b2">:</i> <em class="c1z"><u style="--a:9.8s">9384</u></em> <i class="c1b2">}</i></span></div>
     <div class="c1x"><s>5</s><span><i class="c1b2">}</i></span></div>
    </div>
   </div>
@@ -987,7 +992,7 @@ iframe.hero4{opacity:.4;filter:blur(1px) saturate(.85)}
 
 <section class="p p13"><video class="vbg" src="video/rack-closeup-loop.mp4" muted loop playsinline preload="metadata"></video><i class="vshade"></i>
  <div class="c13"><div class="top13">
-  <div class="win term t13"><div class="bar"><i></i><i></i><i></i><span>api</span></div><div class="body" style="--st:.8s;--d0:.5s"><div class="ln"><b style="color:var(--y)">POST /checks</b></div><div class="ln dim">{"id": "ZL2JXWPR", "memo": "점검 승인"}</div><div class="ln">→ 200</div></div></div>
+  <div class="win term t13"><div class="bar"><i></i><i></i><i></i><span>api</span></div><div class="body" style="--st:.8s;--d0:.5s"><div class="ln"><b style="color:var(--y)">POST /checks</b></div><div class="ln dim">{"id": "ZL2JXWPR", "memo": "점검 승인"}</div><div class="ln">응답 200</div></div></div>
   <svg class="pipe13" viewBox="0 0 300 40"><path id="pp13" d="M0 20 L300 20"/>
    <circle r="6" fill="#fff"><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#pp13"/></animateMotion></circle>
    <circle r="6" fill="#ffd21f"><animateMotion dur="1.4s" begin="1.75s" repeatCount="indefinite"><mpath href="#pp13"/></animateMotion></circle>
@@ -1038,14 +1043,14 @@ function clearT(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});
 function typeEl(el){var t=el.dataset.t,d=+el.dataset.d||0,cps=+el.dataset.cps||26,k=0,inc=cps>40?2:1;el.textContent='';el.classList.remove('done');
  timers.push(setTimeout(function(){var iv=setInterval(function(){k+=inc;el.textContent=t.slice(0,k);if(k>=t.length){clearInterval(iv);el.classList.add('done')}},1000/cps*inc);timers.push(iv)},d))}
 function countUp(el){var to=+el.dataset.to,dp=+el.dataset.dp,d=(+el.dataset.d||0)*1000,t0=null;el.textContent=dp?(0).toFixed(dp):'0';
- timers.push(setTimeout(function(){function f(ts){if(t0===null)t0=ts;var u=Math.min(1,(ts-t0)/1500),e=1-Math.pow(1-u,3);el.textContent=dp?(to*e).toFixed(dp):Math.round(to*e).toLocaleString('en-US');if(u<1)requestAnimationFrame(f)}requestAnimationFrame(f)},d))}
+ timers.push(setTimeout(function(){var fm=function(v){return dp?v.toFixed(dp):Math.round(v).toLocaleString('en-US')};function f(ts){if(t0===null)t0=ts;var u=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-u,2);el.textContent=fm(to*.88*e);if(u<1)requestAnimationFrame(f);else{var un=dp?Math.pow(10,-dp):1,vs=[to*.94,to*.97,to*.985,to-4*un,to-3*un,to-2*un,to-un,to,to+un,to],iv=[70,95,130,200,430,110,90,80,120,300],acc=0;vs.forEach(function(q,i){acc+=iv[i];timers.push(setTimeout(function(){el.textContent=fm(q)},acc))})}}requestAnimationFrame(f)},d))}
 function activate(n,instant){
  clearT();panels.forEach(function(p,i){p.classList.toggle('on',i===n)});
  var p=panels[n];p.querySelectorAll('.typ,.tx').forEach(typeEl);p.querySelectorAll('.cu').forEach(countUp);
  if(p.classList.contains('p8')){var rows=[].slice.call(p.querySelectorAll('.rk')),perm=[4,0,6,2,5,1,3],hh=rows[0].offsetHeight;
   rows.forEach(function(r,i){r.style.transition='none';r.style.translate='0 '+((perm[i]-i)*hh)+'px'});
   timers.push(setTimeout(function(){rows.forEach(function(r){r.style.transition='translate 1.1s cubic-bezier(.65,0,.25,1)';r.style.translate='0 0'})},2000))}
- var chip=p.querySelector('.run em');if(chip){var TX=window.LIVE_TX||['13,264','→ 200','저장됨','72.08%','경고','승인됨','기록됨'],TM=[200,1030,1860,2690,3520,4350,5180];
+ var chip=p.querySelector('.run em');if(chip){var TX=window.LIVE_TX||['13,264','응답 200','저장됨','72.08%','경고','승인됨','기록됨'],TM=[200,1030,1860,2690,3520,4350,5180];
   var lp=function(){TX.forEach(function(t,i){timers.push(setTimeout(function(){chip.textContent=t},TM[i]))})};
   timers.push(setTimeout(function(){lp();timers.push(setInterval(lp,6400))},1600))}
  panels.forEach(function(q,i){[].forEach.call(q.querySelectorAll('video'),function(v){if(i===n){v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})});
@@ -1237,18 +1242,18 @@ function conSet(n){var st=STEPMAP[n];[].forEach.call(conEl.querySelectorAll('li'
 var ENG={
  1:['디스크 상태 수집기','smartctl',[['디스크 찾는 중','6대'],['상태표 읽는 중','20여 항목'],['고장 신호 숫자 고르는 중','3개'],['온도 함께 적는 중','41℃']]],
  2:['일정 관리자','crontab',[['일정 확인 — 토 06:00',''],['수집기 깨우는 중',''],['서버 6대 차례로 실행','6/6'],['실행 기록 남기는 중','']]],
- 3:['전송기','POST /records',[['서버 6대 연결','6/6'],['형식 검사','장비·날짜·숫자'],['중복 기록 걸러내기','0건'],['저장소에 기록 → 200','{rec}줄']]],
+ 3:['전송기','POST /records',[['서버 6대 연결','6/6'],['형식 검사','장비·날짜·숫자'],['중복 기록 걸러내기','0건'],['저장소에 기록 · 200','{rec}줄']]],
  4:['저장소','DB',[['날짜별 표에 한 줄 추가','{rec}줄'],['지난주와 차이 계산','1주·4주'],['점수용 표 갱신','{rows}줄'],['색인 정리','']]],
  5:['학습 엔진','features.py · train.py',[['기록 정렬 — 디스크·날짜순',''],['고장 뒤 기록 빼기',''],['정답표 붙이기 — 7일 안 고장','1/0'],['건강한 5%에 가중치 20',''],['시간 순서로 학습·시험 나누기',''],['모델 학습','LightGBM']]],
  6:['비교기','check_calibration.py',[['단순 규칙 적용 — 고장 5번 칸',''],['모델 점수 적용',''],['점검 수 1%로 맞추기',''],['찾은 고장 세기','238 : 502']]],
  7:['점수 엔진','pipeline.py',[['메모리 확인 (4GiB 이상)','통과'],['변화량 특징 계산','{n}대'],['모델 적용','{n}대'],['위험 점수 정렬',''],['상위 {fl}대 표시','']]],
  8:['점검 대상 선정기','export_disks.py',[['상위 1% 경계 계산',''],['이유 후보 고르기','대기·오프라인·재할당'],['점검 대상 확정','{fl}대']]],
  9:['요청서 작성기','export_story.py',[['근거 숫자 모으기',''],['전체 중 위치 비교','상위 1%'],['문장 조립','규칙'],['요청서 저장','{req}건']]],
- 10:['승인 관문','사람이 누르는 단계',[['승인 대기','{req}건'],['담당자 확인 중',''],['승인 → 상태 변경',''],['알림 요청 만들기','']],1],
+ 10:['승인 관문','사람이 누르는 단계',[['승인 대기','{req}건'],['담당자 확인 중',''],['승인 후 상태 변경',''],['알림 요청 만들기','']],1],
  11:['알림기','webhook',[['승인 감지',''],['알림 문구 만들기',''],['메신저·메일로 전달','2채널'],['전달 기록 남기기','']]],
  12:['기록기','GET /events',[['이벤트 만들기 — 누가·언제·무엇',''],['저장소에 쓰기',''],['언제든 조회','GET /events']]],
  13:['가동 총괄','docker compose',[['저장소·서비스·분석 켜기','3개'],['입력 파일 확인','{files}개'],['점수 계산','{n}대'],['요청서 만들기','{req}건'],['감시 점검','경고 0건']]],
- 14:['일곱 단계 연결','읽기 → 기록',[['읽기 → 보내기',''],['보내기 → 쌓기',''],['쌓기 → 점수',''],['점수 → 점검',''],['점검 → 승인',''],['승인 → 기록','']]],
+ 14:['일곱 단계 연결','읽기 · 기록',[['읽기 · 보내기',''],['보내기 · 쌓기',''],['쌓기 · 점수',''],['점수 · 점검',''],['점검 · 승인',''],['승인 · 기록','']]],
  15:['입구 어댑터','POST /records',[['예행: 과거 기록 날짜별 재생',''],['도입: 서버 에이전트 전송',''],['같은 입구로 합류',''],['이후 단계는 그대로','']]]
 };
 function engFill(t){var S=window.LIVE_SNAPSHOT||{},j=(S.jobs&&S.jobs[S.jobs.length-1])||{},ig=j.ingest||{},sc=j.score||{},rq=j.requests||{};
@@ -1388,23 +1393,25 @@ var PX=(function(){
         const land=rank>=landCut;
         const reveal=sweep===null || cell.lonOffset < sweep.value;
         const filled=!land && rank<(reveal?fNew:fOld);
-        cell.circle.setAttribute('class',land?'globe-land-dot':filled?'globe-fill-1':'globe-empty');
-        cell.circle.style.fill=filled?fillCol:'';
+        const cls=land?'globe-land-dot':filled?'globe-fill-1':'globe-empty';
+        const fc=filled?fillCol:'';
         const born=Math.max(0,Math.min(1,(elapsed-1.0-cell.hash*.045)/1.2));
-        cell.circle.style.opacity=land?born:'';
-        cell.text.style.opacity=land?born:'';
-        const showLandSymbol=land&&cell.hash%9!==0;
+        const op=land?String(born):'';
+        const showLandSymbol=false;  /* 지구본 통화 기호 제거(12-06 사용자) */
         const symReveal=sv===null || (dir>0 ? cell.lonOffset < sv : cell.lonOffset > sv);
-        cell.text.textContent=showLandSymbol?(symReveal?sym:psym):'';
-        cell.text.style.display=showLandSymbol?'':'none';
-        cell.text.classList.toggle('globe-land-symbol',showLandSymbol);
-        cell.text.classList.remove('globe-coast-dot');
-        cell.text.classList.remove('globe-fill-arrow');
+        const tx=showLandSymbol?(symReveal?sym:psym):'';
+        /* 바뀐 칸만 화면에 쓴다(매 프레임 수천 번 쓰던 것이 버벅임의 원인) */
+        const C=cell.__c||(cell.__c={});
+        if(C.cls!==cls){cell.circle.setAttribute('class',cls);C.cls=cls}
+        if(C.fc!==fc){cell.circle.style.fill=fc;C.fc=fc}
+        if(C.op!==op){cell.circle.style.opacity=op;cell.text.style.opacity=op;C.op=op}
+        if(C.tx!==tx){cell.text.textContent=tx;C.tx=tx}
+        if(C.sh!==showLandSymbol){cell.text.style.display=showLandSymbol?'':'none';cell.text.classList.toggle('globe-land-symbol',showLandSymbol);cell.text.classList.remove('globe-coast-dot');cell.text.classList.remove('globe-fill-arrow');C.sh=showLandSymbol}
       });
     };
     const start=performance.now();
     const reduced=reduceMotion.matches;
-    /* 날짜는 하루씩 올라가고(06-08 → 06-22, 15일), 개수도 그 사이에 점점 올라가며 칸이 그만큼 채워진다. 실제 측정은 06-08·06-15·06-22 세 날(0·2,448·9,384)뿐이고, 사이 날은 올라가는 중간값이다 */
+    /* 날짜는 하루씩 올라가고(06-08 · 06-22, 15일), 개수도 그 사이에 점점 올라가며 칸이 그만큼 채워진다. 실제 측정은 06-08·06-15·06-22 세 날(0·2,448·9,384)뿐이고, 사이 날은 올라가는 중간값이다 */
     const VAL=[0,2448,9384];
     const ease=x=>x<0?0:x>1?1:(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
     const T0=3.0, N=14, D0=7;
@@ -1440,11 +1447,11 @@ var PX=(function(){
         sp.style.color='rgb('+Math.round(L)+','+Math.round(L)+','+Math.round(L)+')';
         sp.style.opacity=al*Math.max(0,Math.min(1,(2.6-ar)/.9));
       }
-      cnt.textContent=Math.round(v).toLocaleString('en-US');
-      /* 숫자·채워지는 칸 색: 흰색 → 주황, 9,384까지 가는 길에 점점 변한다 */
-      cnt.style.color=SCOL(r);
+      let vd;if(v<9340){vd=Math.round(v);window.__tcr=null}else{if(window.__tcr==null||elapsed<window.__tcr)window.__tcr=elapsed;vd=9384-Math.round(44*Math.exp(-1.4*(elapsed-window.__tcr)))}cnt.textContent=vd.toLocaleString('en-US');
+      /* 숫자·채워지는 칸 색: 흰색 · 주황, 9,384까지 가는 길에 점점 변한다 */
+      var r2=vd/VAL[2];cnt.style.color=SCOL(r2);
       const center=12-(reduced?0:elapsed*95/320*180/Math.PI);
-      classify(center,r,r,null,r,elapsed);
+      var uu=Math.max(0,(r2-.9)/.1),fr=r2<.9?r2:.9+.1*Math.pow(uu,14);classify(center,fr,fr,null,r2,elapsed);
     };
     const frame=()=>{if(!PNL.classList.contains('on')||RUN!==window.__PX1)return;
       paint(Math.max(0,(performance.now()-start)/1000));
