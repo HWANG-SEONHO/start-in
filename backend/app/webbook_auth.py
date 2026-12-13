@@ -59,6 +59,8 @@ svg{display:block}
 .state>span+span{border-left:1px solid var(--line)}
 .chip{height:40px!important;margin:0 8px;background:#38383e;border-radius:8px;color:var(--text)}
 .switch{width:40px;height:22px;border-radius:11px;background:#4a4a52;position:relative}
+.switch.on{background:#12a05c}
+.switch.on::after{left:21px}
 .switch::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#f4f4f6}
 .state b{color:var(--text);font-size:17px}
 .stage{min-height:100vh;margin-left:88px;display:flex;align-items:center;justify-content:center;padding:96px 24px 110px}
@@ -164,14 +166,14 @@ input{height:60px;font-size:18px}button{height:64px;font-size:18px}}
 <script>document.documentElement.classList.add('m')</script>
 <nav class="side" aria-hidden="true">
 <div class="mark">W</div>
-<span><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></i>Home</span>
-<span class="on"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></i>Samples</span>
+<span class="on"><i><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></i>Home</span>
+<span><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></i>Samples</span>
 <span><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>Review</span>
 <span><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i>History</span>
 <span><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></i>Settings</span>
 </nav>
 <div class="bar title" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Webbook · Sign-in scenario<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
-<div class="bar state" aria-hidden="true"><span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>24h session</span><span><i class="switch"></i><b>Locked</b></span><span>? Help</span></div>
+<div class="bar state" aria-hidden="true"><span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>24h session</span><span><i class="switch on"></i><b>Locked</b></span><span>? Help</span></div>
 <main class="stage">
 <div class="flow" role="img" aria-label="Webbook → Samples → Review → Lock">
 <div class="mod" style="--c:#f5c342;--d:#93782f" aria-hidden="true"><div class="node"><svg viewBox="0 0 24 24"><path d="M2 5.5C4.6 4.3 7.7 4.3 11 6v14c-3.3-1.7-6.4-1.7-9-.5zM22 5.5C19.4 4.3 16.3 4.3 13 6v14c3.3-1.7 6.4-1.7 9-.5z"/></svg><div class="clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="hh" d="M12 12l4 2.5"/><path class="mh" d="M12 12V6.5"/></svg></div></div><div class="name">Webbook<em>1</em></div><div class="desc">Open the library</div></div>
@@ -198,7 +200,7 @@ mods.forEach(m=>{const b=document.createElement('b');b.className='op';b.textCont
 mods.forEach((m,i)=>{m.classList.add('lit');if(i<3){m.classList.add('done');links[i].classList.add('on')}});toCard.classList.add('on');
 lock.addEventListener('animationend',e=>{if(e.animationName==='shake')lock.classList.remove('bad')});
 function fail(text){lock.classList.remove('run','bad');lock.querySelector('.op').textContent='!';void lock.offsetWidth;lock.classList.add('bad');message.textContent=text}
-form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;message.textContent='';lock.classList.remove('bad','ok');lock.classList.add('run');const t=Date.now();try{const r=await fetch('/b/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passcode:field.value})});const data=await r.json().catch(()=>({}));await wait(450-(Date.now()-t));if(!r.ok){fail(data.detail||'Sign-in failed.');return}field.value='';lock.classList.remove('run');lock.querySelector('.op').textContent='1';lock.classList.add('ok');card.classList.add('ok');await wait(500);const a=card.getBoundingClientRect(),b=lock.querySelector('.node').getBoundingClientRect();card.style.setProperty('--fly',`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.08)`);card.classList.add('leave');await wait(550);lock.classList.add('got');await wait(500);location.reload()}catch{fail('Check your connection and try again.')}finally{button.disabled=false}});
+form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;message.textContent='';lock.classList.remove('bad','ok');lock.classList.add('run');const t=Date.now();try{const r=await fetch('/b/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passcode:field.value})});const data=await r.json().catch(()=>({}));await wait(450-(Date.now()-t));if(!r.ok){fail(data.detail||'Sign-in failed.');return}field.value='';lock.classList.remove('run');lock.querySelector('.op').textContent='1';lock.classList.add('ok');card.classList.add('ok');location.reload()}catch{fail('Check your connection and try again.')}finally{button.disabled=false}});
 </script></html>"""
 
 
@@ -284,8 +286,21 @@ def _secure_cookie(request: Request) -> bool:
     return request.url.hostname not in {'localhost', '127.0.0.1', 'testserver'}
 
 
+def _login_counts() -> tuple[int, int] | None:
+    """기억해 둔 웹북 목록에서 실제 샘플 수와 신규등록 수를 센다(목록이 아직 없으면 None)."""
+    for key, state in list(github_cache.items()):
+        if len(key) == 3 and key[2] == 'catalog.json' and isinstance(state, dict) and 'data' in state:
+            assets = state['data'].get('assets', [])
+            return len(assets), sum(1 for item in assets if item.get('status', 'review') == 'review')
+    return None
+
+
 def _login_page() -> HTMLResponse:
-    return HTMLResponse(LOGIN_PAGE, headers={'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'})
+    html = LOGIN_PAGE
+    counts = _login_counts()
+    if counts:
+        html = html.replace('Samples<em>192</em>', f'Samples<em>{counts[0]}</em>').replace('Review<em>6</em>', f'Review<em>{counts[1]}</em>')
+    return HTMLResponse(html, headers={'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'})
 
 
 @router.post('/b/auth/login')
