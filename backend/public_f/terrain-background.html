@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>배경 효과 883번 · 데이터 능선</title>
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.has('motion')) document.documentElement.classList.add('motion-on');
+    if (params.has('background-only')) document.documentElement.classList.add('background-only');
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <style>
+    /* ----- 설정 ----- */
+    :root { color-scheme: dark; font-family: Pretendard, sans-serif; background: #0759a3; color: #ffffff; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { background: linear-gradient(155deg, #0875c9 0%, #0759a3 54%, #064786 100%); }
+    html.background-only, html.background-only body { background: #030406 !important; }
+    html.background-only .copy { display: none; }
+    html.background-only .terrain { z-index: 0; }
+    html.background-only .page::after {
+      content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgba(7,9,13,.12) 0%, rgba(7,9,13,.08) 50%, rgba(7,9,13,.06) 100%);
+    }
+    .page { position: relative; width: 100%; height: 100svh; min-height: 520px; overflow: hidden; isolation: isolate; }
+    .terrain { position: absolute; inset: 0; overflow: hidden; }
+    .terrain canvas { display: block; }
+    .copy { position: absolute; z-index: 2; left: clamp(28px, 8vw, 148px); top: clamp(72px, 15vh, 170px); width: min(540px, 82vw); pointer-events: none; }
+    h1 { margin: 0 0 18px; font-size: clamp(46px, 6.5vw, 92px); line-height: 1.04; font-weight: 700; letter-spacing: 0; word-break: keep-all; }
+    p { margin: 0; max-width: 410px; color: #ffffff; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.65; word-break: keep-all; }
+    @media (max-width: 699px) {
+      .page { min-height: 600px; }
+      .copy { top: max(68px, 9svh); left: 26px; width: calc(100% - 52px); }
+      h1 { font-size: clamp(40px, 11vw, 56px); margin-bottom: 12px; }
+      p { max-width: 330px; font-size: 16px; line-height: 1.55; }
+      .terrain canvas { transform: translateY(-140px) scale(1.6); transform-origin: center bottom; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="terrain" id="terrain" aria-hidden="true"></div>
+    <div class="copy"><h1>데이터 능선</h1><p>빛의 점들이 고도를 따라 흐르고, 능선 위로 짧은 신호가 솟습니다.</p></div>
+  </main>
+  <script type="module">
+    // ----- 설정 -----
+    const PALETTE = 'ember';
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+const { AddEquation, BufferAttribute, BufferGeometry, CustomBlending, LineSegments, OneFactor, PerspectiveCamera, Plane, Points, Raycaster, Scene, ShaderMaterial, Vector2, Vector3, Vector4, WebGLRenderer, ZeroFactor } = THREE;
+/**
+ * Colour presets for the hero's data terrain. `ember` matches the rest of the page; `ocean` is a cool
+ * blue-teal alternative. Pick one in `data/site.ts` → `hero.scene`, or add your own here.
+ */
+const PALETTES = {
+  ember: {
+    low: "#5c1022",
+    lowAlt: "#47105a",
+    mid: "#b8261b",
+    high: "#ff6420",
+    peak: "#ffbd72",
+    hot: "#fff1dd",
+    pin: "#ffe3c6",
+    pinAlt: "#3ddc97",
+    spray: "#ffb070",
+    glow: ["rgba(255, 102, 36, 0.30)", "rgba(206, 34, 22, 0.10)"],
+  },
+  ocean: {
+    low: "#07304d",
+    lowAlt: "#06403b",
+    mid: "#0d7fb2",
+    high: "#2cc1f2",
+    peak: "#8fe7ff",
+    hot: "#ecfcff",
+    pin: "#cde8ff",
+    pinAlt: "#36f0b0",
+    spray: "#7fe1ff",
+    glow: ["rgba(48, 166, 255, 0.30)", "rgba(20, 84, 196, 0.10)"],
+  },
+};
+
+
+/**
+ * GLSL for the data terrain. Every layer (dots, pin stems, pin heads, sparks) evaluates the same
+ * height field, so pins stand exactly on the moving surface. Colours are written premultiplied and
+ * added to the canvas without touching its alpha: the scene is pure light over the page.
+ */
+
+// Simplex noise 3D: Ian McEwan, Stefan Gustavson (Ashima Arts), MIT License, the Ashima Arts webgl-noise source
+const NOISE = /* glsl */ `
+vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 permute(vec4 x) { return mod289(((x * 34.0) + 10.0) * x); }
+vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+float snoise(vec3 v) {
+  const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i = floor(v + dot(v, C.yyy));
+  vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz);
+  vec3 l = 1.0 - g;
+  vec3 i1 = min(g.xyz, l.zxy);
+  vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + C.xxx;
+  vec3 x2 = x0 - i2 + C.yyy;
+  vec3 x3 = x0 - D.yyy;
+  i = mod289(i);
+  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  float n_ = 0.142857142857;
+  vec3 ns = n_ * D.wyz - D.xzx;
+  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+  vec4 x_ = floor(j * ns.z);
+  vec4 y_ = floor(j - 7.0 * x_);
+  vec4 x = x_ * ns.x + ns.yyyy;
+  vec4 y = y_ * ns.x + ns.yyyy;
+  vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy);
+  vec4 b1 = vec4(x.zw, y.zw);
+  vec4 s0 = floor(b0) * 2.0 + 1.0;
+  vec4 s1 = floor(b1) * 2.0 + 1.0;
+  vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+  vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+  vec3 p0 = vec3(a0.xy, h.x);
+  vec3 p1 = vec3(a0.zw, h.y);
+  vec3 p2 = vec3(a1.xy, h.z);
+  vec3 p3 = vec3(a1.zw, h.w);
+  vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.5 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+  m = m * m;
+  return 105.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+}
+`;
+
+/** The height field: a peak with a rounded top and long slopes, a shoulder, and hills flowing toward the viewer. */
+const TERRAIN = /* glsl */ `
+uniform float uTime;
+uniform float uRise;
+uniform vec2 uPeak;
+uniform float uPeakAmp;
+uniform vec3 uMouse;
+uniform float uPixelRatio;
+uniform float uProj;
+${NOISE}
+float hash11(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+
+uniform vec4 uQuiet;
+/** 1 outside the text area, ~0 inside it (soft edges), from a clip-space position. */
+float quietFade(vec4 clip) {
+  vec2 n = clip.xy / clip.w;
+  float inX = smoothstep(uQuiet.x - 0.14, uQuiet.x + 0.02, n.x) * (1.0 - smoothstep(uQuiet.z - 0.02, uQuiet.z + 0.14, n.x));
+  float inY = smoothstep(uQuiet.y - 0.14, uQuiet.y + 0.02, n.y) * (1.0 - smoothstep(uQuiet.w - 0.02, uQuiet.w + 0.14, n.y));
+  float header = smoothstep(0.6, 0.78, n.y);   // stay out from under the header
+  return (1.0 - 0.94 * inX * inY) * (1.0 - header);
+}
+
+float terrain(vec2 p) {
+  vec2 d = p - uPeak;
+  float top = exp(-(d.x * d.x) / 4.2 - (d.y * d.y) / 5.0);
+  float base = exp(-(d.x * d.x) / 26.0 - (d.y * d.y) / 20.0);
+  float sk = d.y + 0.3 * d.x;
+  float shoulder = exp(-(sk * sk) / 3.4) * smoothstep(-1.0, 3.0, d.x) * exp(-max(d.x - 2.0, 0.0) * 0.2);
+  float breathe = 1.0 + 0.045 * sin(uTime * 0.55);
+  float h = uPeakAmp * breathe * (0.6 * top + 0.5 * base + 0.3 * shoulder);
+  float n1 = snoise(vec3(p.x * 0.15, p.y * 0.15 - uTime * 0.09, uTime * 0.035));
+  float n2 = snoise(vec3(p.x * 0.36 + 11.0, p.y * 0.36 - uTime * 0.15, uTime * 0.06));
+  h += n1 * 0.7 + n2 * 0.2;
+  h += 0.28 * sin(p.x * 0.2 + p.y * 0.12 + uTime * 0.22);
+  vec2 m = p - uMouse.xy;
+  float md = dot(m, m);
+  h += uMouse.z * 0.75 * exp(-md / 2.2) * (0.8 + 0.2 * sin(sqrt(md) * 3.4 - uTime * 4.2));
+  return h * uRise - 0.6 * (1.0 - uRise);
+}
+`;
+
+const PIN_STATE = /* glsl */ `
+uniform float uPinScale;
+void pinState(float idx, out vec2 base, out float len, out float grow, out float alpha, out float kind, out float flash) {
+  float cycle = 5.5 + hash11(idx + 0.37) * 4.5;
+  float tt = uTime + hash11(idx + 4.1) * cycle;
+  float ci = mod(floor(tt / cycle), 997.0);
+  float local = fract(tt / cycle);
+  float s = idx * 7.31 + ci * 19.17;
+  float r1 = hash11(s + 0.11);
+  float r2 = hash11(s + 1.23);
+  float r3 = hash11(s + 2.37);
+  float r4 = hash11(s + 3.41);
+  float r5 = hash11(s + 4.53);
+  float ang = r1 * 6.2831853;
+  float rad = r5 < 0.3 ? 3.0 + r2 * 7.5 : sqrt(r2) * 2.8;
+  base = uPeak + vec2(cos(ang) * rad * 1.35, sin(ang) * rad * 0.75);
+  float nearPeak = exp(-rad * rad / 9.0);
+  len = (0.6 + 1.9 * nearPeak) * (0.55 + 0.55 * r3) * uPinScale;
+  grow = 1.0 - pow(1.0 - clamp(local / 0.16, 0.0, 1.0), 3.0);
+  alpha = smoothstep(0.0, 0.03, local) * (1.0 - smoothstep(0.8, 0.93, local));
+  kind = step(r4, 0.27);
+  flash = smoothstep(0.14, 0.17, local) * (1.0 - smoothstep(0.17, 0.3, local));
+}
+`;
+
+/* ------------------------------------------------------------------ dots */
+
+const dotVert = /* glsl */ `
+${TERRAIN}
+attribute vec3 aMeta; // x: position across the row (-1..1), y: depth (0 near .. 1 far), z: random
+uniform float uSize;
+uniform float uMinPx;
+uniform vec3 cLow;
+uniform vec3 cLowAlt;
+uniform vec3 cMid;
+uniform vec3 cHigh;
+uniform vec3 cPeak;
+uniform vec3 cHot;
+varying vec3 vColor;
+varying float vAlpha;
+varying float vSoft;
+varying float vHot;
+
+void main() {
+  vec2 p = position.xz;
+  float h = terrain(p);
+  vec4 mv = modelViewMatrix * vec4(p.x, h, p.y, 1.0);
+  gl_Position = projectionMatrix * mv;
+
+  float hn = clamp((h + 0.4) / (uPeakAmp + 1.0), 0.0, 1.0);
+  vec3 low = mix(cLow, cLowAlt, smoothstep(0.1, -0.8, aMeta.x));
+  vec3 c = mix(low, cMid, smoothstep(0.05, 0.38, hn));
+  c = mix(c, cHigh, smoothstep(0.32, 0.62, hn));
+  c = mix(c, cPeak, smoothstep(0.6, 0.86, hn));
+  c = mix(c, cHot, smoothstep(0.86, 1.0, hn));
+
+  vec2 dp = p - uPeak;
+  float glow = exp(-dot(dp, dp) / 26.0);
+  vec2 dm = p - uMouse.xy;
+  float mouse = uMouse.z * exp(-dot(dm, dm) / 1.8);
+  float bright = 0.32 + 0.95 * hn + 0.4 * glow + 0.8 * mouse + 0.3 * (1.0 - aMeta.y);
+
+  float fade = smoothstep(1.0, 0.72, abs(aMeta.x));
+  fade *= smoothstep(1.0, 0.68, aMeta.y);
+  fade *= smoothstep(0.0, 0.035, aMeta.y);
+  float appear = smoothstep(0.0, 0.3, uRise * 1.3 - aMeta.y * 0.3);
+
+  float depth = max(-mv.z, 0.1);
+  float px = uSize * (0.8 + 0.55 * hn + 0.2 * aMeta.z) * uProj / depth;
+  float tiny = clamp(px / uMinPx, 0.0, 1.0);
+  vAlpha = fade * appear * (0.6 + 0.4 * aMeta.z) * pow(tiny, 1.2);
+  vSoft = 1.0 - smoothstep(1.5, 4.0, px);
+  vColor = c * bright;
+  vHot = smoothstep(0.72, 0.98, hn);
+  gl_PointSize = max(px * (1.0 + 1.4 * vHot), uMinPx);
+}
+`;
+
+const dotFrag = /* glsl */ `
+varying vec3 vColor;
+varying float vAlpha;
+varying float vSoft;
+varying float vHot;
+void main() {
+  vec2 uv = gl_PointCoord * 2.0 - 1.0;
+  float r2 = dot(uv, uv);
+  if (r2 > 1.0) discard;
+  float r = sqrt(r2);
+  // hot dots are drawn larger: a small core inside a soft halo
+  float edge = mix(1.0, 0.42, vHot);
+  float core = 1.0 - smoothstep(edge * (0.5 - 0.4 * vSoft), edge, r);
+  float halo = vHot * exp(-r2 * 5.0) * 0.32 * (1.0 - r2);
+  float a = (core + halo) * vAlpha;
+  gl_FragColor = vec4(vColor * a, 0.0);
+}
+`;
+
+/* ------------------------------------------------------------------ pins */
+
+const stemVert = /* glsl */ `
+${TERRAIN}
+${PIN_STATE}
+attribute vec2 aPin; // x: pin index, y: 0 at the base, 1 at the top
+uniform vec3 cPin;
+uniform vec3 cPinAlt;
+varying vec3 vColor;
+varying float vAlpha;
+varying float vEnd;
+void main() {
+  vec2 base; float len; float grow; float alpha; float kind; float flash;
+  pinState(aPin.x, base, len, grow, alpha, kind, flash);
+  float y = terrain(base) + 0.04 + len * grow * aPin.y;
+  vec4 mv = modelViewMatrix * vec4(base.x, y, base.y, 1.0);
+  gl_Position = projectionMatrix * mv;
+  vEnd = aPin.y;
+  vAlpha = alpha * smoothstep(0.65, 1.0, uRise) * quietFade(gl_Position);
+  vColor = mix(cPin, cPinAlt, kind);
+}
+`;
+
+const stemFrag = /* glsl */ `
+varying vec3 vColor;
+varying float vAlpha;
+varying float vEnd;
+void main() {
+  float a = vAlpha * (0.06 + 0.6 * vEnd * vEnd);
+  gl_FragColor = vec4(vColor * a, 0.0);
+}
+`;
+
+const headVert = /* glsl */ `
+${TERRAIN}
+${PIN_STATE}
+attribute float aIndex;
+uniform float uHeadSize;
+uniform vec3 cPin;
+uniform vec3 cPinAlt;
+varying vec3 vColor;
+varying float vAlpha;
+void main() {
+  vec2 base; float len; float grow; float alpha; float kind; float flash;
+  pinState(aIndex, base, len, grow, alpha, kind, flash);
+  float y = terrain(base) + 0.04 + len * grow;
+  vec4 mv = modelViewMatrix * vec4(base.x, y, base.y, 1.0);
+  gl_Position = projectionMatrix * mv;
+  float px = uHeadSize * uProj / max(-mv.z, 0.1) * (1.0 + 0.8 * flash);
+  gl_PointSize = max(px, 6.0 * uPixelRatio);
+  vAlpha = alpha * smoothstep(0.65, 1.0, uRise) * (0.86 + 0.14 * sin(uTime * 2.6 + aIndex * 1.7)) * quietFade(gl_Position);
+  vColor = mix(cPin, cPinAlt, kind) * (1.0 + 1.1 * flash);
+}
+`;
+
+const headFrag = /* glsl */ `
+varying vec3 vColor;
+varying float vAlpha;
+void main() {
+  vec2 uv = gl_PointCoord * 2.0 - 1.0;
+  float r2 = dot(uv, uv);
+  if (r2 > 1.0) discard;
+  float r = sqrt(r2);
+  float core = 1.0 - smoothstep(0.2, 0.32, r);
+  float halo = exp(-r2 * 6.0) * 0.5 * (1.0 - r2);
+  gl_FragColor = vec4(vColor * (core + halo) * vAlpha, 0.0);
+}
+`;
+
+/* ------------------------------------------------------------------ sparks */
+
+const sprayVert = /* glsl */ `
+${TERRAIN}
+attribute float aSeed;
+uniform vec3 cSpray;
+varying vec3 vColor;
+varying float vAlpha;
+varying float vSoft;
+void main() {
+  float cycle = 3.2 + hash11(aSeed + 0.7) * 3.4;
+  float tt = uTime + hash11(aSeed + 2.9) * cycle;
+  float ci = mod(floor(tt / cycle), 997.0);
+  float local = fract(tt / cycle);
+  float s = aSeed * 3.17 + ci * 11.3;
+  float a = hash11(s) * 6.2831853;
+  float rr = sqrt(hash11(s + 1.7)) * 2.3;
+  vec2 base = uPeak + vec2(cos(a) * rr * 1.3, sin(a) * rr * 0.8);
+  float rise = (0.5 + 2.6 * hash11(s + 3.3)) * (1.0 - pow(1.0 - local, 2.0));
+  vec3 pos = vec3(base.x + sin(local * 3.0 + s) * 0.25, terrain(base) + 0.12 + rise, base.y + cos(local * 2.0 + s) * 0.15);
+  vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+  gl_Position = projectionMatrix * mv;
+  float size = 0.022 + 0.06 * pow(hash11(s + 5.1), 4.0);
+  float px = size * uProj / max(-mv.z, 0.1);
+  gl_PointSize = max(px, 1.5 * uPixelRatio);
+  vAlpha = smoothstep(0.0, 0.12, local) * (1.0 - smoothstep(0.55, 1.0, local)) * smoothstep(0.7, 1.0, uRise) * quietFade(gl_Position);
+  vSoft = smoothstep(5.0, 16.0, px);
+  vColor = cSpray;
+}
+`;
+
+const sprayFrag = /* glsl */ `
+varying vec3 vColor;
+varying float vAlpha;
+varying float vSoft;
+void main() {
+  vec2 uv = gl_PointCoord * 2.0 - 1.0;
+  float r2 = dot(uv, uv);
+  if (r2 > 1.0) discard;
+  float r = sqrt(r2);
+  float a = (1.0 - smoothstep(0.45 - 0.4 * vSoft, 1.0, r)) * vAlpha * (1.0 - 0.55 * vSoft);
+  gl_FragColor = vec4(vColor * a, 0.0);
+}
+`;
+
+
+
+
+/** Where the CSS light behind the peak goes: centre as fractions of the box, size as a fraction of its width. */
+const Z_NEAR = 5;
+const Z_FAR = -22;
+
+function layoutFor(width, height) {
+  const aspect = width / Math.max(height, 1);
+  if (aspect >= 1.15) {
+    return {
+      key: "wide",
+      fov: 29,
+      cam: new Vector3(0, 2.6, 12),
+      look: new Vector3(1.4, 1.5, -4),
+      peak: new Vector2(3.9, -4.6),
+      peakAmp: 4.2,
+      spacing: 0.055,
+      rowGap: 0.3,
+      size: 0.044,
+      pins: 38,
+      spray: 520,
+      pinScale: 1,
+      glowSize: 0.62,
+      quiet: [-1.2, -1.2, -0.14, 1.2],
+    };
+  }
+  if (width >= 700) {
+    // tablets in portrait: the text takes the top half, the field rises under it
+    return {
+      key: "tall",
+      fov: 46,
+      cam: new Vector3(0, 3.6, 14.5),
+      look: new Vector3(0.3, 5.1, -4),
+      peak: new Vector2(0.9, -4.2),
+      peakAmp: 3.0,
+      spacing: 0.065,
+      rowGap: 0.32,
+      size: 0.036,
+      pins: 30,
+      spray: 380,
+      pinScale: 0.8,
+      glowSize: 1.1,
+      quiet: [-1.2, -0.08, 1.2, 1.2],
+    };
+  }
+  // phones: the field sits below the logo row
+  return {
+    key: "phone",
+    fov: 52,
+    cam: new Vector3(0, 3.6, 14.5),
+    look: new Vector3(0.3, 6.6, -4),
+    peak: new Vector2(0.6, -4.2),
+    peakAmp: 2.6,
+    spacing: 0.075,
+    rowGap: 0.36,
+    size: 0.042,
+    pins: 22,
+    spray: 260,
+    pinScale: 0.7,
+    glowSize: 1.3,
+    quiet: [-1.2, -0.36, 1.2, 1.2],
+  };
+}
+
+/** Small seeded PRNG, so the field looks the same on every load. */
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rgb(hex) {
+  const v = parseInt(hex.replace("#", ""), 16);
+  return new Vector3(((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255);
+}
+
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
+/** Rows of dots across the field, each a little wider than the view at its depth. */
+function buildDots(l, aspect) {
+  const rand = mulberry32(7);
+  const tanHalf = Math.tan((l.fov * Math.PI) / 360);
+  const lookDepth = l.cam.z - l.look.z;
+  const pos = [];
+  const meta = [];
+  for (let z = Z_NEAR; z >= Z_FAR; z -= l.rowGap) {
+    const depth = l.cam.z - z;
+    const hw = Math.min(depth * tanHalf * aspect * 1.18 + 2.0, 28);
+    const cx = l.cam.x + (l.look.x - l.cam.x) * (depth / lookDepth);
+    const n = Math.max(2, Math.round((2 * hw) / l.spacing));
+    const row = (Z_NEAR - z) / (Z_NEAR - Z_FAR);
+    for (let i = 0; i <= n; i++) {
+      const u = (i / n) * 2 - 1;
+      pos.push(cx + u * hw, 0, z);
+      meta.push(u, row, rand());
+    }
+  }
+  const g = new BufferGeometry();
+  g.setAttribute("position", new BufferAttribute(new Float32Array(pos), 3));
+  g.setAttribute("aMeta", new BufferAttribute(new Float32Array(meta), 3));
+  return g;
+}
+
+function buildPins(count) {
+  const stems = new BufferGeometry();
+  const stemPin = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    stemPin.set([i, 0, i, 1], i * 4);
+  }
+  stems.setAttribute("position", new BufferAttribute(new Float32Array(count * 6), 3));
+  stems.setAttribute("aPin", new BufferAttribute(stemPin, 2));
+
+  const heads = new BufferGeometry();
+  heads.setAttribute("position", new BufferAttribute(new Float32Array(count * 3), 3));
+  heads.setAttribute("aIndex", new BufferAttribute(Float32Array.from({ length: count }, (_, i) => i), 1));
+  return { stems, heads };
+}
+
+function buildSpray(count) {
+  const g = new BufferGeometry();
+  g.setAttribute("position", new BufferAttribute(new Float32Array(count * 3), 3));
+  g.setAttribute("aSeed", new BufferAttribute(Float32Array.from({ length: count }, (_, i) => i + 1), 1));
+  return g;
+}
+
+/** Pure light: colours are added to the canvas, its alpha stays 0, so nothing ever darkens the page. */
+const LIGHT = {
+  transparent: true,
+  depthWrite: false,
+  depthTest: false,
+  blending: CustomBlending,
+  blendEquation: AddEquation,
+  blendSrc: OneFactor,
+  blendDst: OneFactor,
+  blendEquationAlpha: AddEquation,
+  blendSrcAlpha: ZeroFactor,
+  blendDstAlpha: OneFactor,
+};
+
+function createTerrain(container, options) {
+  const { palette, reduced, onGlow } = options;
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+  renderer.setClearColor(0x000000, 0);
+  const canvas = renderer.domElement;
+  canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none";
+  container.appendChild(canvas);
+
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(34, 1, 0.1, 120);
+  const raycaster = new Raycaster();
+  const ground = new Plane(new Vector3(0, 1, 0), -1);
+  const hit = new Vector3();
+
+  const U = {
+    uTime: { value: reduced ? 16 : 0 },
+    uRise: { value: reduced ? 1 : 0 },
+    uPeak: { value: new Vector2() },
+    uPeakAmp: { value: 3.4 },
+    uMouse: { value: new Vector3(0, 0, 0) },
+    uPixelRatio: { value: 1 },
+    uProj: { value: 1 },
+    uSize: { value: 0.032 },
+    uMinPx: { value: 1.2 },
+    uPinScale: { value: 1 },
+    uHeadSize: { value: 0.17 },
+    uQuiet: { value: new Vector4(-2, -2, -2, -2) },
+    cLow: { value: rgb(palette.low) },
+    cLowAlt: { value: rgb(palette.lowAlt) },
+    cMid: { value: rgb(palette.mid) },
+    cHigh: { value: rgb(palette.high) },
+    cPeak: { value: rgb(palette.peak) },
+    cHot: { value: rgb(palette.hot) },
+    cPin: { value: rgb(palette.pin) },
+    cPinAlt: { value: rgb(palette.pinAlt) },
+    cSpray: { value: rgb(palette.spray) },
+  };
+
+  const materials = [
+    new ShaderMaterial({ uniforms: U, vertexShader: dotVert, fragmentShader: dotFrag, ...LIGHT }),
+    new ShaderMaterial({ uniforms: U, vertexShader: stemVert, fragmentShader: stemFrag, ...LIGHT }),
+    new ShaderMaterial({ uniforms: U, vertexShader: headVert, fragmentShader: headFrag, ...LIGHT }),
+    new ShaderMaterial({ uniforms: U, vertexShader: sprayVert, fragmentShader: sprayFrag, ...LIGHT }),
+  ];
+
+  let layout = null;
+  let objects = [];
+  let width = 1;
+  let height = 1;
+
+  const place = () => {
+    if (!layout) return;
+    camera.fov = layout.fov;
+    camera.aspect = width / height;
+    camera.position.copy(layout.cam);
+    camera.lookAt(layout.look);
+    camera.updateProjectionMatrix();
+    // the CSS light sits behind the peak's upper slopes
+    const p = new Vector3(layout.peak.x, layout.peakAmp * 0.9, layout.peak.y).project(camera);
+    onGlow?.({ x: (p.x + 1) / 2, y: (1 - p.y) / 2, size: layout.glowSize });
+  };
+
+  const rebuild = () => {
+    objects.forEach((o) => {
+      scene.remove(o);
+      o.geometry.dispose();
+    });
+    const l = layoutFor(width, height);
+    layout = l;
+    (U.uPeak.value).copy(l.peak);
+    U.uPeakAmp.value = l.peakAmp;
+    U.uSize.value = l.size;
+    U.uPinScale.value = l.pinScale;
+    (U.uQuiet.value).set(...l.quiet);
+    const pins = buildPins(l.pins);
+    objects = [
+      new Points(buildDots(l, width / height), materials[0]),
+      new LineSegments(pins.stems, materials[1]),
+      new Points(pins.heads, materials[2]),
+      new Points(buildSpray(l.spray), materials[3]),
+    ];
+    objects.forEach((o) => {
+      o.frustumCulled = false;
+      scene.add(o);
+    });
+  };
+
+  const resize = () => {
+    const w = Math.max(1, container.clientWidth);
+    const h = Math.max(1, container.clientHeight);
+    const dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 1.5 : 1.75);
+    const before = layout?.key;
+    width = w;
+    height = h;
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    U.uPixelRatio.value = dpr;
+    U.uMinPx.value = 1.2 * dpr;
+    if (!layout || layoutFor(w, h).key !== before) rebuild();
+    place();
+    U.uProj.value = (h * dpr) / 2 / Math.tan((camera.fov * Math.PI) / 360);
+    if (reduced) render();
+  };
+
+  // animation state
+  let raf = 0;
+  let last = 0;
+  let active = true;
+  let playing = reduced;
+  let rise = 1;
+  let scroll = 0;
+  const pointer = { x: 0, y: 0, inside: false };
+  const look = { x: 0, y: 0 };
+  const mouse = new Vector3(0, 0, 0);
+
+  const render = () => renderer.render(scene, camera);
+
+  const frame = (now) => {
+    raf = requestAnimationFrame(frame);
+    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+    last = now;
+    if (!layout) return;
+    U.uTime.value += dt * 2.2;
+    if (playing && rise < 1) rise = Math.min(1, rise + dt / 2.6);
+    U.uRise.value = easeOutCubic(rise);
+
+    // the camera drifts with the pointer and glides in with the scroll
+    look.x += (pointer.x - look.x) * 0.04;
+    look.y += (pointer.y - look.y) * 0.04;
+    camera.position.set(
+      layout.cam.x + look.x * 0.7,
+      layout.cam.y + look.y * 0.32 - scroll * 0.35,
+      layout.cam.z - scroll * 1.8,
+    );
+    camera.lookAt(layout.look);
+
+    // the field bulges under the pointer
+    let targetStrength = 0;
+    if (pointer.inside) {
+      raycaster.setFromCamera(new Vector2(pointer.x, pointer.y), camera);
+      if (raycaster.ray.intersectPlane(ground, hit) && hit.z > Z_FAR + 3 && hit.z < Z_NEAR) {
+        mouse.x += (hit.x - mouse.x) * 0.18;
+        mouse.y += (hit.z - mouse.y) * 0.18;
+        targetStrength = 1;
+      }
+    }
+    mouse.z += (targetStrength - mouse.z) * 0.05;
+    (U.uMouse.value).copy(mouse);
+    render();
+  };
+
+  const start = () => {
+    if (reduced || raf || !active) return;
+    last = 0;
+    raf = requestAnimationFrame(frame);
+  };
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  };
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(container);
+  resize();
+
+  const onLost = (e) => {
+    e.preventDefault();
+    stop();
+  };
+  const onRestored = () => (reduced ? render() : start());
+  canvas.addEventListener("webglcontextlost", onLost);
+  canvas.addEventListener("webglcontextrestored", onRestored);
+
+  if (reduced) render();
+  else start();
+
+  return {
+    setPlay(v) {
+      playing = playing || v;
+    },
+    setActive(v) {
+      active = v;
+      if (v) start();
+      else stop();
+    },
+    setPointer(x, y, inside) {
+      pointer.x = x;
+      pointer.y = y;
+      pointer.inside = inside;
+    },
+    setScroll(p) {
+      scroll = Math.min(1, Math.max(0, p));
+    },
+    dispose() {
+      stop();
+      ro.disconnect();
+      canvas.removeEventListener("webglcontextlost", onLost);
+      canvas.removeEventListener("webglcontextrestored", onRestored);
+      objects.forEach((o) => o.geometry.dispose());
+      materials.forEach((m) => m.dispose());
+      renderer.dispose();
+      renderer.forceContextLoss();
+      canvas.remove();
+    },
+  };
+}
+
+    const node = document.getElementById('terrain');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('motion-on');
+    const api = createTerrain(node, { palette: PALETTES[PALETTE], reduced });
+    api.setPlay(true);
+    let active = true;
+    const io = new IntersectionObserver(([entry]) => { active = entry.isIntersecting; api.setActive(active && !document.hidden); });
+    io.observe(node);
+    document.addEventListener('visibilitychange', () => api.setActive(active && !document.hidden));
+    let pointer = { x: 0.1, y: -0.1, dir: 1, lastInput: performance.now() };
+    function idle(now) {
+      if (!document.hidden && !reduced && now - pointer.lastInput > 3000) {
+        const t = now * 0.00022;
+        pointer.x = Math.cos(t) * 0.56;
+        pointer.y = Math.sin(t * 0.83) * 0.34;
+        api.setPointer(pointer.x, pointer.y, true);
+      }
+      requestAnimationFrame(idle);
+    }
+    addEventListener('pointermove', e => {
+      pointer.lastInput = performance.now();
+      const r = node.getBoundingClientRect();
+      api.setPointer((e.clientX-r.left)/r.width*2-1, -((e.clientY-r.top)/r.height*2-1), true);
+    }, { passive: true });
+    addEventListener('pointerleave', () => api.setPointer(0, 0, false));
+    requestAnimationFrame(idle);
+    addEventListener('pagehide', () => { io.disconnect(); api.dispose(); }, { once: true });
+  </script>
+</body>
+</html>

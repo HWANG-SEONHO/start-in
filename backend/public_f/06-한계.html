@@ -7,7 +7,8 @@
 :root{--bg:#07090d;--ink:#f1f4f8;--sub:#9aa4b2;--dim:#5b6575;--line:#1a212c;--y:#ffd21f;--o:#ff7a2f}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
-#stg{position:absolute;left:50%;top:50%;width:1920px;height:808px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;overflow:hidden}
+#terrain-bg{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:0;pointer-events:none;filter:brightness(.25)}
+#stg{position:absolute;left:50%;top:50%;z-index:1;width:1920px;height:808px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;overflow:hidden}
 /* 왼쪽: 큰 단어 */
 .hd{position:absolute;left:96px;top:118px;width:520px}
 .kw{font-size:132px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--y)}
@@ -17,13 +18,13 @@ html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font
 .note{margin-top:30px;font-size:23px;line-height:1.7;color:var(--sub);max-width:420px}
 .rail{position:absolute;left:96px;bottom:92px;font-size:17px;color:var(--dim);letter-spacing:.02em}
 /* 오른쪽: 네 줄 */
-.ls{position:absolute;left:700px;right:96px;top:96px;bottom:96px;display:grid;grid-template-rows:repeat(4,1fr);border-top:1px solid var(--line)}
+.ls{position:absolute;left:550px;right:96px;top:96px;bottom:96px;display:grid;grid-template-rows:repeat(4,1fr);border-top:1px solid var(--line)}
 .it{position:relative;display:grid;grid-template-columns:64px 1fr 300px;align-items:center;column-gap:28px;border-bottom:1px solid var(--line);padding:0 8px;transition:opacity .5s ease}
 .it:before{content:"";position:absolute;left:0;top:-1px;height:1px;width:var(--w,0%);background:rgba(241,244,248,.55);transition:width .7s cubic-bezier(.2,.7,.2,1)}
 .it .n{font-size:19px;font-weight:700;color:var(--dim);letter-spacing:.04em;align-self:center}
 .it h3{font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
 .it p{margin-top:8px;font-size:22px;line-height:1.6;color:var(--sub);text-wrap:pretty}
-.it .f{justify-self:end;text-align:right;font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink);transform:translateX(var(--fx,0px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.it .f{justify-self:end;text-align:right;font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
 .it .f small{font-size:22px;font-weight:700;margin-left:4px;color:var(--sub)}
 .it .f.o{color:var(--o)}
 .it .f s{text-decoration:none;font-size:22px;font-weight:700;color:var(--sub);margin:0 6px}
@@ -31,7 +32,7 @@ html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font
 /* 마우스: 올린 줄만 또렷, 나머지는 살짝 흐리게 */
 .ls.hov .it{opacity:.42}
 .ls.hov .it.on{opacity:1}
-.it.on{--w:100%;--fx:-8px}
+.it.on{--w:100%}
 /* 처음 한 번만 조용히 */
 /* 등장은 body.go 때만(발표 사이트가 6장에 들어올 때 다시 켬) */
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -78,11 +79,12 @@ body:not(.go) .dg .ds,body:not(.go) .dg,body:not(.go) .it .f>*{transition:none}
 .it.on .sp{opacity:1}
 /* 웹북 text-031 TrueFocus: 올린 줄의 숫자를 초점 괄호가 감쌈 */
 .it .f{position:relative}
-.it .f:before{content:'';position:absolute;left:-18px;right:-14px;top:-14px;bottom:-12px;pointer-events:none;opacity:0;transform:scale(1.18);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);background:linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) left top/16px 2px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) left top/2px 16px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) right top/16px 2px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) right top/2px 16px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) left bottom/16px 2px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) left bottom/2px 16px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) right bottom/16px 2px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) right bottom/2px 16px no-repeat}
-.it.on .f:before{opacity:1;transform:none}
+.it .f:before{content:'';position:absolute;left:-18px;right:-14px;top:-14px;bottom:-12px;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) left top/16px 2px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) left top/2px 16px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) right top/16px 2px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) right top/2px 16px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) left bottom/16px 2px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) left bottom/2px 16px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) right bottom/16px 2px no-repeat,linear-gradient(rgba(241,244,248,.75),rgba(241,244,248,.75)) right bottom/2px 16px no-repeat}
+.it.on .f:before{opacity:1}
 body.pt .it .f:before{display:none}
 @media(prefers-reduced-motion:reduce){.bw,.it>*,.dg,.it .f>*{opacity:1!important;filter:none;transform:none}.dg .ds{transform:translateY(calc(var(--n)*-1.12em))}.ls:before,.it:after{width:100%}}
 </style></head><body>
+<iframe id="terrain-bg" src="terrain-background.html?motion=on&amp;background-only=1" title="" aria-hidden="true" tabindex="-1"></iframe>
 <div id="stg">
  <div class="hd">
   <div class="kw">한계<i>.</i></div>
@@ -90,7 +92,7 @@ body.pt .it .f:before{display:none}
   <p class="note">확인한 것만 말하고,<br>못 한 것은 숙제로 둡니다.</p>
  </div>
  <section class="ls" id="ls">
-  <article class="it"><span class="n">01</span><div><h3>경보는 교체 지시가 아님</h3><p>경보 디스크 중 실제 고장은 약 2%임. 교체 여부는 점검 결과를 보고 담당자가 판단함.</p></div><div class="f"><small>약</small>2<small>%</small><u>경보 중 실제 고장</u></div></article>
+  <article class="it"><span class="n">01</span><div><h3>경보는 교체 지시가 아님</h3><p>경보 디스크 중 실제 고장은 약 2%임. 교체 여부는 점검 결과를 보고 담당자가 판단함.</p></div><div class="f"><small>약</small>&nbsp;2<small>%</small><u>경보 중 실제 고장</u></div></article>
   <article class="it"><span class="n">02</span><div><h3>미리 찾지 못한 고장도 있음</h3><p>실제 고장 792건 중 모델은 502건, 단순 규칙은 238건을 찾았음. 모델도 290건을 놓쳤음.</p></div><div class="f o">290<small>건</small><u>모델도 놓친 고장</u></div></article>
   <article class="it"><span class="n">03</span><div><h3>검증 범위에 한계가 있음</h3><p>시간 순서 시험 네 번에서 모두 이겼음. 오차 범위는 어림 계산이며 자료를 줄여 쓴 영향과 종류별 성능은 미확인임.</p></div><div class="f"><span style="font-size:44px">네 번</span><small>모두 승</small><u>시간 순서 시험</u></div></article>
   <article class="it"><span class="n">04</span><div><h3>다른 자료에서 우세하지 않았음</h3><p>공개 슈퍼컴퓨터 작업 기록 비교 결과는 3승 6무 7패였음.</p></div><div class="f">3<small>승</small> 6<small>무</small> 7<small>패</small><u>공개 자료 비교</u></div></article>

@@ -1281,9 +1281,9 @@ var st=document.createElement('style');st.textContent=
 'body:not(.pt) #desk .win.keep{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important;z-index:3!important}body:not(.pt) #desk .win.bg:not(.keep){opacity:0!important}'+
 'body:not(.pt) #flow{visibility:hidden}body.pt #vf{display:none}'+
 /* 왼쪽 글 아래: 반도체 칩이 꽂힌 기판 */
-'#vf{position:absolute;left:40px;width:479px;top:608px;height:calc(180px + var(--xh,0px));z-index:24}'+
+'#vf{position:absolute;left:40px;width:479px;top:608px;bottom:20px;z-index:24}'+
 '#vf .sc{position:absolute;width:13px;height:13px;border-radius:50%;z-index:6;background:radial-gradient(circle at 36% 30%,#f1f3f7,#9aa0ab 55%,#555b66);box-shadow:0 0 0 2.5px #8a6a2c,0 2px 4px rgba(0,0,0,.8)}#vf .sc:before,#vf .sc:after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;border-radius:1px;background:#23262d}#vf .sc:after{transform:rotate(90deg)}#up .ic i{display:none!important}'+
-'#vf .pcb{position:absolute}#vf .pcb>img{position:absolute;left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}'+
+'#vf .pcb{position:absolute;left:0;bottom:0;transform-origin:0 100%}#vf .pcb>img{position:absolute;left:0;top:0;width:100%;height:100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}'+
 '#vf .p{position:absolute;border-radius:5px;cursor:pointer;box-sizing:border-box;background:rgba(3,5,9,.42);transition:box-shadow .35s,background .35s,transform .35s}#vf .p.ok{background:rgba(255,196,60,.16);box-shadow:0 0 0 1.5px #d9a42c,0 0 9px 1px rgba(255,190,50,.55),inset 0 0 8px rgba(255,200,70,.4)}'+
 '#vf .p.on{background:color-mix(in srgb,var(--tile) 16%,transparent);box-shadow:0 0 0 1.5px var(--tile),0 0 18px 3px var(--tile),inset 0 0 12px color-mix(in srgb,var(--tile) 70%,transparent);animation:vpulse 1.4s ease-in-out infinite;z-index:3}@keyframes vpulse{50%{box-shadow:0 0 0 1.5px var(--tile),0 0 7px 1px var(--tile),inset 0 0 5px var(--tile)}}'+
 '#vf .nm{position:absolute;padding:2.5px 6px;border-radius:4px;background:rgba(5,8,13,.94);transform:translate(-50%,-50%);font:800 11px/1 '+S+';color:#7d879a;white-space:nowrap;pointer-events:none;z-index:4}#vf .nm.ok{color:#ffe29a}#vf .nm.on{color:var(--tile);text-shadow:0 0 7px var(--tile);font-size:11.5px}'+
@@ -1291,18 +1291,40 @@ var st=document.createElement('style');st.textContent=
 '#vf .card{position:absolute;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 12px;border-radius:8px;background:rgba(5,8,13,.9);border:1px solid color-mix(in srgb,var(--tile,#59606e) 70%,transparent);font-family:'+S+';color:#fff;z-index:4;pointer-events:none;overflow:hidden}#vf .card small{display:block;font:700 10.5px/1.3 '+S+';color:#9aa5b8;white-space:nowrap}#vf .card b{display:block;margin-top:4px;font:900 18px/1.2 '+S+';white-space:nowrap}#vf .card em{display:block;margin-top:4px;font:800 12px/1.3 Consolas,'+S+';font-style:normal;color:#ffd21f;white-space:nowrap}';
 document.head.appendChild(st);
 var box=document.createElement('div');box.id='vf';document.getElementById('stg').appendChild(box);
-var KY=1,GOLD='#ffd04a',IW=1659,IH=948,last=-1,built=false,N={},pcb,sv,card,K=1;
+var GOLD='#ffd04a',IW=1659,IH=948,last=-1,built=false,N={},pcb,sv,card;
+// 하나의 좌표계에 기판·신호선·이름표·클릭 영역을 올리고 묶음 전체를 같은 배율로 확대한다.
+var baseWidth=400,K=baseWidth/IW,baseHeight=IH*K;
+function fitBoard(){
+  if(!pcb || !box.clientWidth || !box.clientHeight)return;
+  var zoom=Math.min(box.clientWidth/baseWidth,box.clientHeight/baseHeight);
+  pcb.style.transform='scale('+zoom+')';
+}
+addEventListener('resize',fitBoard);
+if(window.ResizeObserver)new ResizeObserver(fitBoard).observe(box);
 /* 사진 속 칩 자리 [x,y,w,h,줄] · 이름표 줄 높이 */
-var P={dsk:[727,105,204,176,1],sch:[956,102,204,176,1],snd:[1192,102,204,176,1],tkt:[238,355,204,176,2],scr:[484,355,204,176,2],cmp:[725,354,204,176,2],trn:[957,353,204,176,2],db:[1202,354,204,176,2],doc:[242,606,204,176,3],apv:[485,605,204,176,3],msg:[725,605,204,176,3],log:[963,605,204,176,3],ext:[1204,605,204,176,3]},LY={1:304,2:558,3:814};
+var P={
+ dsk:[739,107,178,169,1],sch:[975,106,168,164,1],snd:[1199,111,192,155,1],
+ tkt:[257,358,170,165,2],scr:[501,354,171,172,2],cmp:[737,352,182,174,2],trn:[975,355,168,166,2],db:[1198,349,214,181,2],
+ doc:[260,612,171,159,3],apv:[503,609,167,155,3],msg:[746,609,164,163,3],log:[978,604,170,173,3],ext:[1217,607,182,162,3]
+},LY={1:303,2:556,3:810};
 var BADGE={sch:'1회',dsk:'1,146대',snd:'2개',db:'1,147줄',scr:'1,146대',tkt:'12대',doc:'12건',apv:'사람이 누름 · 1건',msg:'2건',log:'저장',trn:'완료',cmp:'63.4% 대 30.1%',ext:'주소만 바꿈'};
 function src(k){var e=ND[k];if(!e)return null;var l=e.querySelector('.l');return {tile:getComputedStyle(e).getPropertyValue('--tile').trim()||'#60a5fa',name:l.childNodes[0].textContent.trim()}}
-function build(){if(typeof ND==='undefined'||!ND.sch)return false;var bh=box.clientHeight;if(!bh)return false;box.innerHTML='';N={};
- K=400/IW;KY=bh/IH;var w=400,h=bh;pcb=document.createElement('div');pcb.className='pcb';pcb.style.cssText='left:'+(0)+'px;top:0px;width:'+w+'px;height:'+h+'px';
- pcb.innerHTML='<img src="pc/board.png" alt="반도체 칩이 꽂힌 기판">';box.appendChild(pcb);
- sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 '+IW+' '+IH);sv.setAttribute('preserveAspectRatio','none');pcb.appendChild(sv);
- Object.keys(P).forEach(function(k){var d=src(k);if(!d)return;var r=P[k],el=document.createElement('div'),nm=document.createElement('span');el.className='p';el.style.cssText='left:'+r[0]*K+'px;top:'+r[1]*KY+'px;width:'+r[2]*K+'px;height:'+r[3]*KY+'px';el.style.setProperty('--tile',GOLD);el.title=d.name;el.onclick=function(){go(ORD[k])};
-  nm.className='nm';nm.textContent=d.name;nm.style.cssText='left:'+(r[0]+r[2]/2)*K+'px;top:'+LY[r[4]]*KY+'px';nm.style.setProperty('--tile',GOLD);pcb.appendChild(el);pcb.appendChild(nm);N[k]={el:el,nm:nm,r:r,x:r[0]+r[2]/2,y:r[1]+r[3]/2,tile:GOLD,name:d.name}});
- card=document.createElement('div');card.className='card';card.style.cssText='left:'+258*K+'px;top:'+45*KY+'px;width:'+(400*K)+'px;height:'+(289*KY)+'px';pcb.appendChild(card);
+function build(){
+ if(typeof ND==='undefined'||!ND.sch||!box.clientHeight)return false;
+ pcb=document.createElement('div');
+ pcb.className='pcb';
+ pcb.style.width=baseWidth+'px';
+ pcb.style.height=baseHeight+'px';
+ pcb.innerHTML='<img src="pc/board-straight.svg" alt="반도체 칩이 꽂힌 기판">';
+ box.appendChild(pcb);
+ fitBoard();
+ sv=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ sv.setAttribute('viewBox','0 0 '+IW+' '+IH);
+ sv.setAttribute('preserveAspectRatio','xMidYMid meet');
+ pcb.appendChild(sv);
+ Object.keys(P).forEach(function(k){var d=src(k);if(!d)return;var r=P[k],el=document.createElement('div'),nm=document.createElement('span');el.className='p';el.style.cssText='left:'+r[0]*K+'px;top:'+r[1]*K+'px;width:'+r[2]*K+'px;height:'+r[3]*K+'px';el.style.setProperty('--tile',GOLD);el.title=d.name;el.onclick=function(){go(ORD[k])};
+  nm.className='nm';nm.textContent=d.name;nm.style.cssText='left:'+(r[0]+r[2]/2)*K+'px;top:'+LY[r[4]]*K+'px';nm.style.setProperty('--tile',GOLD);pcb.appendChild(el);pcb.appendChild(nm);N[k]={el:el,nm:nm,r:r,x:r[0]+r[2]/2,y:r[1]+r[3]/2,tile:GOLD,name:d.name}});
+ card=document.createElement('div');card.className='card';card.style.cssText='left:'+258*K+'px;top:'+45*K+'px;width:'+(400*K)+'px;height:'+(289*K)+'px';pcb.appendChild(card);
  return true}
 var FROM={sch:'dsk',snd:'sch',db:'snd',trn:'db',cmp:'trn',scr:'cmp',tkt:'scr',doc:'tkt',apv:'doc',msg:'apv',log:'msg',ext:'log'};
 function wire(a,b,col,dash){var A=N[a],B=N[b];if(!A||!B)return '';var d,ay=A.y,by=B.y;
@@ -1323,11 +1345,11 @@ function paint(s){var all=s===ORD.all,keys=Object.keys(ORD),k=keys.find(function
   for(var j=0;j<14;j++){var an=j/14*6.283+(j%3)*.2,r0=C[2]*.52,r1=C[2]*(.85+(j%4)*.14),dl=((j*7)%14)/10;
    html+='<circle r="'+(5+(j%3)*2)+'" fill="'+(j%3?'#ffd966':'#fffbe8')+'" opacity="0"><animate attributeName="cx" values="'+(cx+Math.cos(an)*r0)+';'+(cx+Math.cos(an)*r1)+'" dur="1.4s" begin="'+dl+'s" repeatCount="indefinite"/><animate attributeName="cy" values="'+(cy2+Math.sin(an)*r0)+';'+(cy2+Math.sin(an)*r1)+'" dur="1.4s" begin="'+dl+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="'+dl+'s" repeatCount="indefinite"/></circle>'}}
  var ex=k==='ext',allw=k==='all'||ex,lp=k==='loop';
- if(lp){var back='M'+N.log.x+' '+(N.log.r[1]+N.log.r[3])+'V902H143V'+N.dsk.y+'H'+N.dsk.r[0];
+ if(lp){var back='M'+N.log.x+' '+(N.log.r[1]+N.log.r[3])+'V896H146V'+N.dsk.y+'H'+N.dsk.r[0];
   html+='<path d="'+back+'" fill="none" stroke="#c8922c" stroke-width="7" opacity=".75" stroke-linejoin="round"/>';
   html+='<g filter="url(#wjit)">';for(var wr=0;wr<2;wr++)[[34,'#ff9d1a',.22,''],[13,'#ffd45a',.95,''],[6,'#fffbe8',1,'']].forEach(function(L,j){var len=16-j*4,f0=len;html+='<path d="'+back+'" pathLength="100" fill="none" stroke="'+L[1]+'" stroke-width="'+L[0]+'" opacity="'+L[2]+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+len+' 200" style="'+L[3]+'"><animate attributeName="opacity" values="'+L[2]+';'+(L[2]*.35).toFixed(2)+';'+L[2]+';'+(L[2]*.6).toFixed(2)+';'+L[2]+'" dur=".22s" repeatCount="indefinite"/><animate attributeName="stroke-dashoffset" from="'+f0+'" to="'+(f0-160)+'" dur="6.72s" begin="'+(-3.36*wr)+'s" repeatCount="indefinite"/></path>'});html+='</g>'}
- if(allw){var ring='M'+N.dsk.x+' '+N.dsk.y+'H'+N.snd.x+'V'+N.db.y+'H'+N.tkt.x+'V'+N.doc.y+'H'+(ex?N.ext.x:N.log.x)+'V902H143V'+N.dsk.y+'Z';
-  var cn=3,du=5.2;if(ex){var pl=function(d){var t=d.match(/[MHVZ][^MHVZ]*/g),x=0,y=0,L=0,sx=0,sy=0;t.forEach(function(c){var o=c[0],q=c.slice(1).trim().split(/\s+/).map(Number);if(o=='M'){x=q[0];y=q[1];sx=x;sy=y}else if(o=='H'){L+=Math.abs(q[0]-x);x=q[0]}else if(o=='V'){L+=Math.abs(q[0]-y);y=q[0]}else{L+=Math.hypot(sx-x,sy-y)}});return L},rA='M'+N.dsk.x+' '+N.dsk.y+'H'+N.snd.x+'V'+N.db.y+'H'+N.tkt.x+'V'+N.doc.y+'H'+N.log.x+'V902H143V'+N.dsk.y+'Z';du=5.2*pl(ring)/pl(rA)}
+ if(allw){var ring='M'+N.dsk.x+' '+N.dsk.y+'H'+N.snd.x+'V'+N.db.y+'H'+N.tkt.x+'V'+N.doc.y+'H'+(ex?N.ext.x:N.log.x)+'V896H146V'+N.dsk.y+'Z';
+  var cn=3,du=5.2;if(ex){var pl=function(d){var t=d.match(/[MHVZ][^MHVZ]*/g),x=0,y=0,L=0,sx=0,sy=0;t.forEach(function(c){var o=c[0],q=c.slice(1).trim().split(/\s+/).map(Number);if(o=='M'){x=q[0];y=q[1];sx=x;sy=y}else if(o=='H'){L+=Math.abs(q[0]-x);x=q[0]}else if(o=='V'){L+=Math.abs(q[0]-y);y=q[0]}else{L+=Math.hypot(sx-x,sy-y)}});return L},rA='M'+N.dsk.x+' '+N.dsk.y+'H'+N.snd.x+'V'+N.db.y+'H'+N.tkt.x+'V'+N.doc.y+'H'+N.log.x+'V896H146V'+N.dsk.y+'Z';du=5.2*pl(ring)/pl(rA)}
   html+='<path d="'+ring+'" fill="none" stroke="#ffcf4d" stroke-width="7" opacity=".85" stroke-linejoin="round"/>';
   html+='<g filter="url(#wjit)">';for(var r=0;r<cn;r++){[[34,'#ff9d1a',.22,''],[13,'#ffd45a',.95,''],[6,'#fffbe8',1,'']].forEach(function(L,j){var len=12-j*3.5;html+='<path d="'+ring+'" pathLength="100" fill="none" stroke="'+L[1]+'" stroke-width="'+L[0]+'" opacity="'+L[2]+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+len+' '+(100-len)+'" style="'+L[3]+'"><animate attributeName="stroke-dashoffset" from="'+(len-100*r/cn)+'" to="'+(len-100*r/cn-100)+'" dur="'+du+'s" repeatCount="indefinite"/></path>'})};html+='</g>';
   if(ex){var C0=[N.ext.x,N.ext.y];html+='<circle cx="'+C0[0]+'" cy="'+C0[1]+'" r="20" fill="none" stroke="#ffc233" stroke-width="6" opacity="0"><animate attributeName="r" values="20;'+(IW*.28)+'" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="3.2s" repeatCount="indefinite"/></circle>'}}
@@ -1336,9 +1358,8 @@ function paint(s){var all=s===ORD.all,keys=Object.keys(ORD),k=keys.find(function
  var seq=['dsk','sch','snd','db','trn','cmp','scr','tkt','doc','apv','msg','log','ext'];seq.forEach(function(n,i){if(N[n]){N[n].el.style.setProperty('--wd',(i*(allw?.22:.2))+'s')}});
  var c=N[k];card.style.setProperty('--tile',GOLD);
  card.innerHTML=c?'<b>'+c.name+'</b><em>'+(BADGE[k]||'')+'</em>':'<b>'+(k==='loop'?'다시 돎':'매주 자동')+'</b><em>토 06:00 ↻</em>';[].forEach.call(card.children,function(e){var w=card.clientWidth-24;if(w>0&&e.scrollWidth>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/e.scrollWidth).toFixed(1)+'px'})}
-var hh=0;
 setInterval(function(){if(typeof step==='undefined'||typeof ORD==='undefined')return;
- if(!built||Math.abs(box.clientHeight-hh)>2){built=build();if(!built)return;hh=box.clientHeight;last=-1}
+ if(!built){built=build();if(!built)return;last=-1}
  if(step!==last){last=step;paint(step)}
  var w=ST[step]&&ST[step].w,ph=phase(),keep=!document.body.classList.contains('pt')&&w&&!(ph.win&&ph.u<ph.F);
  Object.keys(WE).forEach(function(k){var el=WE[k],on=keep&&k===w;if(on&&!el.classList.contains('keep')){el.classList.remove('bg');if(UPD[k])try{UPD[k](WP[k].zo,WP[k])}catch(e){}}el.classList.toggle('keep',!!on)})},60);
@@ -1377,7 +1398,10 @@ function cable(d,w){function p(col,sw,ex){return '<path d="'+d+'" fill="none" st
 function layout(){var t=document.getElementById('ttl'),r1=document.querySelector('#hd .r1');if(!t||!t.firstElementChild||document.body.classList.contains('pt'))return;
  var S=stg.getBoundingClientRect(),k=S.width/1920,a=t.firstElementChild.getBoundingClientRect(),h=r1.getBoundingClientRect();
  var L=(a.left-S.left)/k,R=(a.right-S.left)/k,cy=((h.top+h.bottom)/2-S.top)/k,tp=parseFloat(stg.style.getPropertyValue('--tp'))||0;
- var vf=document.getElementById('vf'),ly=vf&&vf.clientHeight?Math.round(vf.offsetTop+vf.clientHeight/2+vf.clientHeight*(0.470-0.5)):0;
+ if(!k)return;
+ var vf=document.querySelector('#vf .pcb'),board=vf&&vf.getBoundingClientRect();
+ // 연결선도 확대 후 실제 단자 위치에 맞춘다.
+ var ly=board && board.height?Math.round((board.top-S.top+board.height*.47)/k):0;
  var key=[L,R,cy,tp,ly].map(Math.round).join();if(key===sig||!R)return;sig=key;
  var mid=L>200,px=Math.max(R+50,mid?0:1130);
  if(ly){var q='M-12 148C8 148 17 158 17 180V'+(ly-24)+'C17 '+(ly-8)+' 25 '+ly+' 43 '+ly;
@@ -1390,6 +1414,8 @@ function layout(){var t=document.getElementById('ttl'),r1=document.querySelector
  cab.innerHTML='<clipPath id="mclip"><rect x="0" y="-40" width="1920" height="'+(top+41)+'"/></clipPath><g clip-path="url(#mclip)">'+cable(d,7.4)+'</g>'+
   '<image href="pc/dp.png" x="'+dx+'" y="'+dy+'" width="44" height="'+(509*k)+'" style="filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))"/>';
  dp.style.display='none';sock.style.cssText='left:'+(dx-62)+'px;top:'+dy+'px';}
+addEventListener('resize',layout);
+if(window.ResizeObserver)new ResizeObserver(layout).observe(document.getElementById('vf'));
 setInterval(layout,150);
 })();
 /* 키캡 주황: 지난 단계는 약하게, 지금은 또렷하게. 초록 체크 없음 */

@@ -860,11 +860,11 @@ iframe.hero4{opacity:.4;filter:blur(1px) saturate(.85)}
 
 .bgsel{position:absolute;top:10px;right:12px;z-index:60;display:flex;gap:6px;align-items:center;font:12px/1 sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 8px;border-radius:8px}.bgsel b{cursor:pointer;padding:4px 8px;border:1px solid #888;border-radius:5px;font-weight:600}.bgsel b.on{background:#ffd21f;color:#000;border-color:#ffd21f}
 
-/* 12-05 사용자: 배경 영상 30% 더 어둡게(검은 바탕 위 투명도) */
+/* 배경 영상은 80%로 보이게 두고 장면별 검정 덮개로 글자 대비를 유지 */
 video.vbg{opacity:.15!important}
 /* 12-05: 누를 수 없는 장식 화살표라 뺌(다른 장면에도 없음) */
 #next{display:none!important}
-</style></head><body>
+</style><script src="background-settings.js"></script></head><body>
 <div id="hd"><b>04 방법</b><span id="pg"></span></div>
 <div id="cap"></div>
 <div id="dots"></div>
@@ -1205,10 +1205,6 @@ panels.forEach(function(p,i){
  n.style.display='flex';n.style.flexDirection=cs.flexDirection;n.style.gap=cs.gap==='normal'?'0':cs.gap;n.style.alignItems=cs.alignItems;n.style.justifyContent=cs.justifyContent;n.style.flexWrap=cs.flexWrap;
  kids.forEach(function(k){n.appendChild(k)});
  r.appendChild(n);g.appendChild(l);g.appendChild(r);p.appendChild(g);p.classList.add('hx');
- [].slice.call(p.querySelectorAll(':scope>video.vbg,:scope>.vshade,:scope>.bgimg')).forEach(function(e){if(e.classList.contains('bgimg')&&e.nextElementSibling&&e.nextElementSibling.tagName==='I')e.nextElementSibling.remove();e.remove()});
- var BGP={"2": ["p49809", "p4733", "p197486"], "3": ["p1844", "p28975", "p66810"], "4": ["p14900", "p12716", "p2151"], "5": ["p23008", "p23759", "p141056"], "6": ["p1310", "p69625", "p215475"], "7": ["p204306", "p122881", "p31251"], "8": ["p81241", "x6450803", "p197489"], "9": ["p12543", "p40813", "x4941455"], "10": ["p107240", "p8256", "p107243"], "11": ["p8252", "p69952", "p1035"], "12": ["p202987", "p107425", "p86866"], "13": ["p846", "p49375", "p111281"], "14": ["p88921", "p88223", "p3639"], "15": ["p91744", "p220942", "p21985"], "16": ["p3593", "p1383", "p36510"]};var bv=document.createElement('video');bv.className='vbg';bv.src='video/bg/'+BGP[i+1][0]+'.mp4';var BRI={"p49809":0.16,"p1035":0.27,"p107240":0.6,"p107243":0.47,"p107425":0.28,"p111281":0.74,"p122881":0.35,"p12543":0.25,"p12716":0.69,"p1310":0.25,"p1383":0.31,"p141056":0.36,"p14900":0.7,"p18241":0.3,"p1844":0.26,"p192281":0.3,"p197486":0.21,"p197489":0.27,"p202987":0.47,"p204306":0.77,"p2151":0.56,"p215475":0.24,"p21985":1.0,"p220942":0.4,"p22609":0.3,"p23008":0.26,"p23759":0.64,"p28975":0.21,"p289855":0.2,"p31251":1.0,"p34608":0.2,"p3593":0.27,"p3639":0.27,"p36510":0.41,"p40813":0.33,"p4733":0.87,"p49375":0.47,"p58013":0.41,"p59291":0.31,"p66810":0.35,"p69625":0.26,"p69952":0.25,"p81241":0.3,"p8252":0.2,"p8256":0.24,"p846":0.28,"p86866":0.43,"p88223":0.26,"p88921":0.36,"p91744":0.4,"x4941455":0.48,"x6450803":0.31};function setBri(k){bv.style.setProperty('filter','brightness('+BRI[k]+') saturate(.85)','important')}setBri(BGP[i+1][0]);bv.muted=true;bv.loop=true;bv.playsInline=true;bv.preload="metadata";bv.setAttribute('aria-hidden','true');
- var sel=document.createElement('div');sel.className='bgsel';sel.innerHTML='배경 '+BGP[i+1].map(function(k,n){return '<b data-k="'+k+'">'+(n+1)+'</b>'}).join('');sel.addEventListener('click',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k)return;bv.src='video/bg/'+k+'.mp4';setBri(k);bv.play().catch(function(){});[].forEach.call(sel.querySelectorAll('b'),function(x){x.classList.toggle('on',x===e.target)})});sel.firstChild&&sel.querySelector('b').classList.add('on');p.appendChild(sel);
- var bs=document.createElement('i');bs.className='vshade';p.insertBefore(bs,p.firstChild);p.insertBefore(bv,p.firstChild);
  HXG[i]=makeGlitch(l.querySelector('.kt'),l.querySelector('.kt'),'kick');
  
 });
